@@ -1,0 +1,21 @@
+﻿<Window x:Class="Picture_Sorter_v_2_0_0_0.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Picture_Sorter_v_2_0_0_0"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="400" Width="429">
+    <Grid>
+        <DockPanel>
+            <Label Content="Unsorted Files Path" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top"/>
+            <TextBox HorizontalAlignment="Left" Margin="0,14,0,0" TextWrapping="Wrap" Text="C:/Path/To/Files/To/Copy" VerticalAlignment="Top" Width="180" MaxWidth="180" Height="22"/>
+            <Button Content="Pick Path" HorizontalAlignment="Left" Margin="5,15,0,0" VerticalAlignment="Top"/>
+        </DockPanel>
+        <DockPanel Margin="0,29,0,-29">
+            <Label Content="Sorted Files Path" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top"/>
+            <TextBox HorizontalAlignment="Left" Margin="0,14,0,0" TextWrapping="Wrap" Text="C:/Path/To/Files/To/Copy" VerticalAlignment="Top" Width="180" MaxWidth="180" Height="22"/>
+            <Button Content="Pick Path" HorizontalAlignment="Left" Margin="5,15,0,0" VerticalAlignment="Top"/>
+        </DockPanel>
+    </Grid>
+</Window>
