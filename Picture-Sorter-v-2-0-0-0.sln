@@ -7,6 +7,13 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Picture-Sorter-v-2-0-0-0", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DebugLogger", "DebugLogger\DebugLogger.csproj", "{86A18B77-3B6B-26BC-A738-4061BDDB6E81}"
 EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "Installer", "Installer\Installer.vdproj", "{52B20422-474D-5734-629F-99A1F7DE9787}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
+	ProjectSection(SolutionItems) = preProject
+		Resources\Ico\16741.ico = Resources\Ico\16741.ico
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +28,8 @@ Global
 		{86A18B77-3B6B-26BC-A738-4061BDDB6E81}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{86A18B77-3B6B-26BC-A738-4061BDDB6E81}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{86A18B77-3B6B-26BC-A738-4061BDDB6E81}.Release|Any CPU.Build.0 = Release|Any CPU
+		{52B20422-474D-5734-629F-99A1F7DE9787}.Debug|Any CPU.ActiveCfg = Debug
+		{52B20422-474D-5734-629F-99A1F7DE9787}.Release|Any CPU.ActiveCfg = Release
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

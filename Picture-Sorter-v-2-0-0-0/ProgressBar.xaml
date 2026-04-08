@@ -7,7 +7,7 @@
         Closing="WindowCloseHandler"
         mc:Ignorable="d"
         ResizeMode="CanMinimize"
-        Title="ProgressBar" Height="Auto" Width="Auto" SizeToContent="WidthAndHeight">
+        Title="ProgressBar" Height="Auto" Width="Auto" SizeToContent="WidthAndHeight" Icon="/16741.ico">
     <Grid Height="118" Width="387" x:Name="MainGrid">
         <ProgressBar x:Name="Progress" HorizontalAlignment="Center" Height="29" Margin="0,77,0,0" VerticalAlignment="Top" Width="360" Foreground="#FF008618"/>
         <Label x:Name="Label" Content="Label" HorizontalAlignment="Center" Margin="0,10,0,0" VerticalAlignment="Top" Height="62" Width="360" Background="White"/>
