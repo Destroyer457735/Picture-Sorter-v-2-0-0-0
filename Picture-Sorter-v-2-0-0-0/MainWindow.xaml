@@ -3,19 +3,82 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:Picture_Sorter_v_2_0_0_0"
+        xmlns:local="clr-namespace:Picture_Sorter_v_2_0_0_0" xmlns:system="clr-namespace:System;assembly=netstandard"
         mc:Ignorable="d"
-        Title="MainWindow" Height="400" Width="429">
-    <Grid>
-        <DockPanel>
-            <Label Content="Unsorted Files Path" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top"/>
-            <TextBox HorizontalAlignment="Left" Margin="0,14,0,0" TextWrapping="Wrap" Text="C:/Path/To/Files/To/Copy" VerticalAlignment="Top" Width="180" MaxWidth="180" Height="22"/>
-            <Button Content="Pick Path" HorizontalAlignment="Left" Margin="5,15,0,0" VerticalAlignment="Top"/>
-        </DockPanel>
-        <DockPanel Margin="0,29,0,-29">
-            <Label Content="Sorted Files Path" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top"/>
-            <TextBox HorizontalAlignment="Left" Margin="0,14,0,0" TextWrapping="Wrap" Text="C:/Path/To/Files/To/Copy" VerticalAlignment="Top" Width="180" MaxWidth="180" Height="22"/>
-            <Button Content="Pick Path" HorizontalAlignment="Left" Margin="5,15,0,0" VerticalAlignment="Top"/>
-        </DockPanel>
-    </Grid>
+        DataContext="{Binding RelativeSource={RelativeSource Self}}"
+        Title="Picture Sorter v2.0.0.0" Height="442" Width="422">
+    <Window.Resources>
+        <system:Double x:Key="Scale50">0.5</system:Double>
+        <system:Double x:Key="Scale75">0.75</system:Double>
+        <system:Double x:Key="Scale100">1</system:Double>
+        <system:Double x:Key="Scale125">1.25</system:Double>
+        <system:Double x:Key="Scale150">1.5</system:Double>
+        <system:Double x:Key="Scale175">1.75</system:Double>
+        <system:Double x:Key="Scale200">2</system:Double>
+    </Window.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+        <Grid Margin="0,0,0,-6" x:Name="MainGrid">
+            <StackPanel>
+                <DockPanel>
+                    <Menu DockPanel.Dock="Top">
+                        <MenuItem Header="_Folders">
+                            <MenuItem Header="_Select Unsorted Folder" Click="PickCopyPath_Click"/>
+                            <MenuItem Header="_Select Destination Folder" Click="PickDestinationPath_Click"/>
+                        </MenuItem>
+                        <MenuItem Header="_Scale">
+                            <MenuItem Header="_50%" Command="{Binding SetWindowScaleCommand}" CommandParameter="{StaticResource Scale50}"/>
+                            <MenuItem Header="_75%" Command="{Binding SetWindowScaleCommand}" CommandParameter="{StaticResource Scale75}"/>
+                            <MenuItem Header="_100%" Command="{Binding SetWindowScaleCommand}" CommandParameter="{StaticResource Scale100}"/>
+                            <MenuItem Header="_125%" Command="{Binding SetWindowScaleCommand}" CommandParameter="{StaticResource Scale125}"/>
+                            <MenuItem Header="_150%" Command="{Binding SetWindowScaleCommand}" CommandParameter="{StaticResource Scale150}"/>
+                            <MenuItem Header="_175%" Command="{Binding SetWindowScaleCommand}" CommandParameter="{StaticResource Scale175}"/>
+                            <MenuItem Header="_200%" Command="{Binding SetWindowScaleCommand}" CommandParameter="{StaticResource Scale200}"/>
+                        </MenuItem>
+                    </Menu>
+                    <StackPanel></StackPanel>
+                </DockPanel>
+                <TabControl HorizontalAlignment="Left" Margin="10,10,0,0" Width="262">
+                    <TabItem Header="Unsorted Files">
+                        <DockPanel Background="#FFE5E5E5" Height="50">
+                            <TextBox x:Name="CopyPathTextBox" HorizontalAlignment="Left" Margin="10,14,0,0" TextWrapping="Wrap" Text="C:/Path/To/Files/To/Copy" VerticalAlignment="Top" Width="180" MaxWidth="180" Height="22"/>
+                            <Button Content="Pick Path" HorizontalAlignment="Left" Margin="5,15,0,0" VerticalAlignment="Top" Click="PickCopyPath_Click"/>
+                        </DockPanel>
+                    </TabItem>
+                    <TabItem Header="Folder to Sort in">
+                        <DockPanel Background="#FFE5E5E5" Height="50">
+                            <TextBox x:Name="DestinationPathTextBox" HorizontalAlignment="Left" Margin="10,14,0,0" TextWrapping="Wrap" Text="C:/Path/To/Files/To/Paste" VerticalAlignment="Top" Width="180" MaxWidth="180" Height="22"/>
+                            <Button Content="Pick Path" HorizontalAlignment="Left" Margin="5,15,0,0" VerticalAlignment="Top" Click="PickDestinationPath_Click"/>
+                        </DockPanel>
+                    </TabItem>
+                </TabControl>
+                <Expander HorizontalAlignment="Left" Header="Settings" VerticalAlignment="Top" Margin="10,10,0,0">
+                    <Grid Background="#FFE5E5E5">
+                        <StackPanel>
+                            <CheckBox x:Name="dontCreateEmptiesBool" Content="Don't Create Empty Folders" Margin="10,10,0,0"/>
+                            <Label Content="Metadata Sort Method" Margin="10,10,0,0"/>
+                            <ComboBox x:Name="metadataTypeDropdown" Margin="10,0,0,0">
+                                <ComboBoxItem Content="Created"/>
+                                <ComboBoxItem Content="Modified"/>
+                            </ComboBox>
+                            <CheckBox x:Name="createLogFileBool" Content="Create Log File" Margin="10,10,0,0"/>
+                            <CheckBox x:Name="sortByVarianceOfLaplacia" Content="(Pictures) Sort Blurry Pictures Into Seperate Folder" Margin="10,10,0,0"/>
+                            <Label x:Name="varianceThresholdLabel" Content="Variance Threshold: " Margin="10,10,0,0"/>
+                            <Slider x:Name="varianceThresoldSlider" Minimum="1" Maximum="500" ValueChanged="VarianceThreshold_ValueChanged" Margin="10,0,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Expander>
+                <Button RenderTransformOrigin="0.5,0.5" Content="Sort Files" HorizontalAlignment="Left" Margin="10,10,0,0" Height="26" Background="DarkGray" Width="67" Click="Sort_Click">
+                    <Button.RenderTransform>
+                        <TransformGroup>
+                            <ScaleTransform ScaleY="1"/>
+                            <SkewTransform/>
+                            <RotateTransform/>
+                            <TranslateTransform/>
+                        </TransformGroup>
+                    </Button.RenderTransform>
+                </Button>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+
 </Window>
