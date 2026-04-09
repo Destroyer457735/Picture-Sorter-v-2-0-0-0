@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using System.Diagnostics;
 using System.IO;
 using System.Text;
 using System.Windows;
@@ -8,19 +9,28 @@ using System.Windows.Documents;
 using System.Windows.Forms;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using CommunityToolkit;
 using CommunityToolkit.Mvvm.Input;
+using DebugLogger;
 using ImageMagick;
 using Microsoft.VisualBasic.Logging;
 using Microsoft.WindowsAPICodePack.Dialogs;
 using OpenCvSharp;
 using Prism;
 using Prism.Commands;
-using DebugLogger;
-
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+/*
+TODO:
+    Create option to get image type from magic number instead of extension.
+    Create option to get date from file name.
+    Add more icons to buttons.
+    Create live log viewer.
+    Create option to rename file if duplicate is found.
+*/
 namespace Picture_Sorter_v_2_0_0_0
 {
     /// <summary>
@@ -90,6 +100,7 @@ namespace Picture_Sorter_v_2_0_0_0
         string currentWorkingDirectory;
         public DebugLogger.Log.LogFile log;
         public double trueVarianceValue;
+        Stopwatch mainStopwatch;
         public struct Month
         {
             public string name;
@@ -285,78 +296,112 @@ namespace Picture_Sorter_v_2_0_0_0
                         }
                         if (sortByVarainceOfLaplaciaChecked)
                         {
-                            Directory.CreateDirectory(destinationPathTextBoxText + "/" + currentYear.ToString() + "/" + months[i].name + "/Clear/");
-                            Directory.CreateDirectory(destinationPathTextBoxText + "/" + currentYear.ToString() + "/" + months[i].name + "/Blurry/");
+                            Directory.CreateDirectory(destinationPathTextBoxText + "\\" + currentYear.ToString() + "\\" + months[i].name + "/Clear/");
+                            Directory.CreateDirectory(destinationPathTextBoxText + "\\" + currentYear.ToString() + "\\" + months[i].name + "/Blurry/");
                         }
                         else
                         {
-                            Directory.CreateDirectory(destinationPathTextBoxText + "/" + currentYear.ToString() + "/" + months[i].name);
+                            Directory.CreateDirectory(destinationPathTextBoxText + "\\" + currentYear.ToString() + "\\" + months[i].name);
                         }
 
                         for (int k = 0; k < pathListsByMonth[i].paths.Count; k++)
                         {
+                            log.WriteLine("_________FILE_________");
                             currentFileBeingCopied = System.IO.Path.GetFileName(pathListsByMonth[i].paths[k]);
-                            currentFileBeingCopiedPath = copyPathTextBoxText + "/";
-                            currentWorkingDirectory = destinationPathTextBoxText + "/" + currentYear.ToString() + "/" + months[i].name + "/";
-                            string from = copyPathTextBoxText + "/" + System.IO.Path.GetFileName(pathListsByMonth[i].paths[k]);
-                            log.WriteLine($"From: {from}");
+                            currentFileBeingCopiedPath = copyPathTextBoxText + "\\";
+                            currentWorkingDirectory = destinationPathTextBoxText + "\\" + currentYear.ToString() + "\\" + months[i].name + "\\";
+                            string from = copyPathTextBoxText + "\\" + System.IO.Path.GetFileName(pathListsByMonth[i].paths[k]);
+                            log.WriteLine($"Copying From: {from}");
+                            log.WriteLine(File.Exists(from) ? "The specified file exists." : "The specified file doesn't exist!");
                             bool isImage = imageExtensions.Any(s => s.Equals(System.IO.Path.GetExtension(from), StringComparison.OrdinalIgnoreCase));
-                            bool isUnsupportedImage = imageExtensions.Any(s => s.Equals(System.IO.Path.GetExtension(from), StringComparison.OrdinalIgnoreCase));
+                            bool isUnsupportedImage = unsuportedImageExtensions.Any(s => s.Equals(System.IO.Path.GetExtension(from), StringComparison.OrdinalIgnoreCase));
                             bool isBlurry = false;
                             if (sortByVarainceOfLaplaciaChecked)
                             {
                                 if (isImage)
                                 {
-                                    Mat img = Cv2.ImRead(from, ImreadModes.Color);
-                                    double variance = Variance(img);
-                                    log.WriteLine("Variance of Laplacian: " + variance.ToString());
-                                    if (variance < trueVarianceValue)
-                                        isBlurry = true;
-                                    else
-                                        isBlurry = false;
+                                    try
+                                    {
+                                        log.WriteLine("File is Cv2 supported");
+                                        Mat img = Cv2.ImRead(from, ImreadModes.Color);
+                                        double variance = Variance(img);
+                                        log.WriteLine("Variance of Laplacian: " + variance.ToString());
+                                        if (variance < trueVarianceValue)
+                                            isBlurry = true;
+                                        else
+                                            isBlurry = false;
+                                    } catch (Exception exception)
+                                    {
+                                        isImage = false;
+                                        log.WriteLine("Failed to process image! Setting \"isImage\" and \"isUnsupportedImage\" to false.");
+                                        log.WriteLine("Error: ");
+                                        log.WriteLine(exception.ToString());
+                                    }
                                 }
                                 else if (isUnsupportedImage)
                                 {
-                                    byte[] image = File.ReadAllBytes(from);
-                                    byte[] finalized;
-                                    using (MagickImage imagePNG = new MagickImage(image))
+                                    try 
                                     {
-                                        imagePNG.Format = MagickFormat.Png;
-                                        finalized = imagePNG.ToByteArray();
+                                        log.WriteLine("File is Cv2 Unsupported. Converting to byte array...");
+                                        byte[] image = File.ReadAllBytes(from);
+                                        byte[] finalized;
+                                        using (MagickImage imagePNG = new MagickImage(image))
+                                        {
+                                            imagePNG.Format = MagickFormat.Jpeg;
+                                            var width = imagePNG.Width;
+                                            var height = imagePNG.Height;
+                                            finalized = imagePNG.ToByteArray(); // Note: Optimize this
+                                            if (finalized == null)
+                                                throw new NullReferenceException();
+                                        }
+                                        log.WriteLine("Converted Succesfuly");
+                                        Mat img = Cv2.ImDecode(finalized, ImreadModes.Color);
+                                        //Cv2.ImShow(currentFileBeingCopied, img);
+                                        //System.Windows.MessageBox.Show("Continue?");
+                                        double variance = Variance(img);
+                                        log.WriteLine("Variance of Laplacian: " + variance.ToString());
+                                        if (variance < trueVarianceValue)
+                                            isBlurry = true;
+                                        else
+                                            isBlurry = false;
+                                        }
+                                    catch (Exception exception)
+                                    {
+                                        isImage = false;
+                                        log.WriteLine("Failed to process image! Setting \"isImage\" and \"isUnsupportedImage\" to false.");
+                                        log.WriteLine("Error: ");
+                                        log.WriteLine(exception.ToString());
                                     }
-                                    Mat img = Cv2.ImDecode(finalized, ImreadModes.Color);
-                                    double variance = Variance(img);
-                                    log.WriteLine("Variance of Laplacian: " + variance.ToString());
-                                    if (variance < trueVarianceValue)
-                                        isBlurry = true;
-                                    else
-                                        isBlurry = false;
+                                } else
+                                {
+                                    log.WriteLine("File is not an image");
                                 }
                             }
                             else
                             {
                                 isBlurry = false;
                             }
-                            string to = destinationPathTextBoxText + "/" + currentYear.ToString() + "/" + months[i].name + "/" + (sortByVarainceOfLaplaciaChecked ? (isImage ? (isBlurry ? "Blurry/" : "Clear/") : "") : "") + System.IO.Path.GetFileName(pathListsByMonth[i].paths[k]);
+                            string to = destinationPathTextBoxText + "\\" + currentYear.ToString() + "\\" + months[i].name + "\\" + (sortByVarainceOfLaplaciaChecked ? (isImage | isUnsupportedImage ? (isBlurry ? "Blurry/" : "Clear/") : "") : "") + System.IO.Path.GetFileName(pathListsByMonth[i].paths[k]);
                             if (!File.Exists(to))
                             {
-                                log.WriteLine($"To: {to}");
+                                log.WriteLine($"Copying To: {to}");
                                 log.WriteLine($"Copy Size: {new System.IO.FileInfo(from).Length}");
                                 File.Copy(from, to);
                                 log.WriteLine($"Copy Finished. Setting Metadata.");
-                                File.SetLastWriteTime(to, File.GetLastWriteTime(copyPathTextBoxText + "/" + System.IO.Path.GetFileName(pathListsByMonth[i].paths[k])));
-                                File.SetCreationTime(to, File.GetLastWriteTime(copyPathTextBoxText + "/" + System.IO.Path.GetFileName(pathListsByMonth[i].paths[k])));
+                                File.SetLastWriteTime(to, File.GetLastWriteTime(copyPathTextBoxText + "\\" + System.IO.Path.GetFileName(pathListsByMonth[i].paths[k])));
+                                File.SetCreationTime(to, File.GetLastWriteTime(copyPathTextBoxText + "\\" + System.IO.Path.GetFileName(pathListsByMonth[i].paths[k])));
                                 log.WriteLine($"Metadata Set");
                             }
                             else
                             {
-                                log.WriteLine("Conflicting File Found: " + destinationPathTextBoxText + "/" + months[i].name + "/" + System.IO.Path.GetFileName(pathListsByMonth[i].paths[k]));
+                                log.WriteLine("Conflicting File Found: " + destinationPathTextBoxText + "\\" + months[i].name + "\\" + System.IO.Path.GetFileName(pathListsByMonth[i].paths[k]));
                                 foundConflictingDestinationPath = true;
                             }
                             progress += ((double)100.0 / filePaths.Length);
                             log.WriteLine("True Progress: " + progress.ToString());
                             log.WriteLine("Rounded Progress: " + ((int)Math.Ceiling(progress) <= 100 ? (int)Math.Ceiling(progress) : 100));
                             worker.ReportProgress((int)Math.Ceiling(progress) <= 100 ? (int)Math.Ceiling(progress) : 100);
+                            log.WriteLine("_________FILE_END_________");
                         }
                     }
                 }
@@ -372,22 +417,25 @@ namespace Picture_Sorter_v_2_0_0_0
         }
         private void Worker_ProgressChanged(object sender, ProgressChangedEventArgs e)
         {
+            processingForm.Progress.IsIndeterminate = false;
             processingForm.Progress.Value = e.ProgressPercentage;
             processingForm.Title = $"Progress: {e.ProgressPercentage.ToString()}%";
-            processingForm.Label.Content = $"Progress precentage: {e.ProgressPercentage.ToString()}%\nCopying file: {currentFileBeingCopied}\nCurrent copying directory: {currentFileBeingCopiedPath}\nCurrent working directory: {currentWorkingDirectory}";
+            processingForm.Label.Text = $"Progress precentage: {e.ProgressPercentage.ToString()}%\nCopying file: {currentFileBeingCopied}\nCurrent copying directory: {currentFileBeingCopiedPath}\nCurrent working directory: {currentWorkingDirectory}";
         }
         private void Worker_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
             ProgressBar.isClosable = true;
             processingForm.Close();
             ProgressBar.isClosable = false;
+            mainStopwatch.Stop();
             //Mouse.OverrideCursor = null;
             log.WriteLine("===================================SORT END===================================");
+            log.WriteLine($"Elapsed Time: {mainStopwatch.Elapsed}");
             if (foundConflictingDestinationPath)
             {
                 log.WriteLine("Status: Conflicting File(s) Found");
                 //statusMainLabel.Text = "Conflicting File(s) Found";
-                System.Windows.Forms.MessageBox.Show("Found file(s) that already exist or are named the same.\nMake sure all files have been copied. If not then delete the copied file(s). Rename the main files. Then, try again.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                System.Windows.Forms.MessageBox.Show("Found file(s) that already exist or are named the same.\nMake sure all files have been copied. If not then delete the copied file(s). Rename the main files. Then, try again.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             else if (errored)
             {
@@ -415,7 +463,7 @@ namespace Picture_Sorter_v_2_0_0_0
                 log.WriteLine("Status: Success");
                 System.Windows.Forms.MessageBox.Show("The process has finished successfuly!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-            if ((bool)createLogFileBool.IsChecked)
+            if ((bool)createLogFileBool.IsChecked && !errored)
             {
                 //statusMainLabel.Text = "Writing Log File To Disk...";
                 string path = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments) + "/PictureSorter/" + $"logs/{DateTime.Now.ToString("yyyyMMddHHmmss")}.log";
@@ -434,12 +482,14 @@ namespace Picture_Sorter_v_2_0_0_0
             {
                 //statusMainLabel.Text = "Running...";
                 log.ClearLog();
+                mainStopwatch = Stopwatch.StartNew();
                 trueVarianceValue = varianceThresoldSlider.Value;
                 errored = false;
                 foundConflictingDestinationPath = false;
                 emptyCopyPath = false;
                 emptyPastePath = false;
                 processingForm = new ProgressBar();
+                processingForm.Progress.IsIndeterminate = true;
                 ScaleTransform transform = new ScaleTransform();
                 transform.ScaleX = ScaleX;
                 transform.ScaleY = ScaleY;

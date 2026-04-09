@@ -199,9 +199,9 @@
         "Product"
         {
         "Name" = "8:Microsoft Visual Studio"
-        "ProductName" = "8:PictureSorter v2.0.0.0"
+        "ProductName" = "8:PictureSorter v2.0.0.1"
         "ProductCode" = "8:{F673D1B5-26BA-472B-83BB-DA638875F57D}"
-        "PackageCode" = "8:{4B46A87A-724E-49DA-9478-AFA688D66453}"
+        "PackageCode" = "8:{EEAF3A94-E6AC-411E-B1E8-967779E1D446}"
         "UpgradeCode" = "8:{C98A0FDD-BB30-4E68-BC47-2E01E7A03077}"
         "AspNetVersion" = "8:2.0.50727.0"
         "RestartWWWService" = "11:FALSE"
@@ -323,7 +323,7 @@
         {
             "{970C0BB2-C7D0-45D7-ABFA-7EC378858BC0}:_4B9F7CD33DB64F09A5F296849DE9EBBA"
             {
-            "Name" = "8:Picture Sorter v2.0.0.0"
+            "Name" = "8:Picture Sorter v2.0.0.1"
             "Arguments" = "8:"
             "Description" = "8:"
             "ShowCmd" = "3:1"
@@ -337,7 +337,7 @@
             }
             "{970C0BB2-C7D0-45D7-ABFA-7EC378858BC0}:_EFF8FB4C34E3434FA6BEAEFF2389210E"
             {
-            "Name" = "8:Picture Sorter v2.0.0.0"
+            "Name" = "8:Picture Sorter v2.0.0.1"
             "Arguments" = "8:"
             "Description" = "8:"
             "ShowCmd" = "3:1"

@@ -8,8 +8,10 @@
         mc:Ignorable="d"
         ResizeMode="CanMinimize"
         Title="ProgressBar" Height="Auto" Width="Auto" SizeToContent="WidthAndHeight" Icon="/16741.ico">
-    <Grid Height="118" Width="387" x:Name="MainGrid">
-        <ProgressBar x:Name="Progress" HorizontalAlignment="Center" Height="29" Margin="0,77,0,0" VerticalAlignment="Top" Width="360" Foreground="#FF008618"/>
-        <Label x:Name="Label" Content="Label" HorizontalAlignment="Center" Margin="0,10,0,0" VerticalAlignment="Top" Height="62" Width="360" Background="White"/>
+    <Grid Height="Auto" Width="Auto" x:Name="MainGrid" Margin="10,10,10,10">
+        <StackPanel Height="Auto" Width="Auto">
+            <TextBlock x:Name="Label" Text="Calculating ..." TextWrapping="Wrap" HorizontalAlignment="Left" Margin="0,10,0,0" VerticalAlignment="Top" Width="360" Background="White" MaxWidth="360"/>
+            <ProgressBar x:Name="Progress" HorizontalAlignment="Left" Height="24" Margin="0,10,0,0" Width="360" Foreground="#FF008618" VerticalAlignment="Top"/>
+        </StackPanel>
     </Grid>
 </Window>
