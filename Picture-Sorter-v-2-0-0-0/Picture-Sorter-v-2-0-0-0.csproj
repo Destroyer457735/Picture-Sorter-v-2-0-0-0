@@ -11,7 +11,9 @@
     <Authors>Alec James McKeever</Authors>
     <Company>McKeeverStudios</Company>
     <Product>PictureSorter</Product>
-    <ApplicationIcon>236.ico</ApplicationIcon>
+    <PackageIcon></PackageIcon>
+    <ApplicationIcon>Resources\Ico\236.ico</ApplicationIcon>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
@@ -23,19 +25,32 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="16741.ico" />
-    <None Remove="16771.ico" />
+    <None Remove="Resources\Fonts\Px437_ACM_VGA_8x16.ttf" />
+    <None Remove="Resources\Ico\1025.ico" />
+    <None Remove="Resources\Ico\114.ico" />
+    <None Remove="Resources\Ico\153.ico" />
+    <None Remove="Resources\Ico\154.ico" />
+    <None Remove="Resources\Ico\16741.ico" />
+    <None Remove="Resources\Ico\16771.ico" />
+    <None Remove="Resources\Ico\21.ico" />
+    <None Remove="Resources\Ico\236.ico" />
+    <None Remove="Resources\Ico\302.ico" />
+    <None Remove="Resources\Ico\37219.ico" />
+    <None Remove="Resources\Ico\5323.ico" />
+    <None Remove="Resources\Ico\63010.ico" />
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="236.ico" />
+    <Content Include="Resources\Ico\236.ico" />
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="bincrtr.dll" Version="1.0.1" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="LibHeif.Native" Version="1.15.1" />
-    <PackageReference Include="Magick.NET-Q8-AnyCPU" Version="14.11.1" />
-    <PackageReference Include="Magick.NET.Core" Version="14.11.1" />
+    <PackageReference Include="Magick.NET-Q8-AnyCPU" Version="14.12.0" />
+    <PackageReference Include="Magick.NET.Core" Version="14.12.0" />
+    <PackageReference Include="MetadataExtractor" Version="2.9.3" />
     <PackageReference Include="Microsoft-WindowsAPICodePack-Core-6.0" Version="1.1.8" />
     <PackageReference Include="Microsoft-WindowsAPICodePack-Shell-6.0" Version="1.1.8" />
     <PackageReference Include="OpenCvSharp4" Version="4.13.0.20260330" />
@@ -51,8 +66,72 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="16741.ico" />
-    <Resource Include="16771.ico" />
+    <Resource Include="Resources\Fonts\Px437_ACM_VGA_8x16.ttf">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Ico\1025.ico">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Ico\114.ico">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Ico\153.ico">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Ico\154.ico">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Ico\16741.ico">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Ico\16771.ico">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Ico\21.ico">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Ico\236.ico">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Ico\302.ico">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Ico\37219.ico">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Ico\5323.ico">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Ico\63010.ico">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Properties\Settings.Designer.cs">
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
   </ItemGroup>
 
 </Project>

@@ -3,6 +3,6 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:Picture_Sorter_v_2_0_0_0">
     <Application.Resources>
-         
+        <FontFamily x:Key="VGA_8x16">.\Resources\Fonts\Px437 ACM VGA 8x16</FontFamily>
     </Application.Resources>
 </Application>

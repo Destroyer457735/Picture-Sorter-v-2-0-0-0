@@ -4,9 +4,11 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Picture_Sorter_v_2_0_0_0" xmlns:system="clr-namespace:System;assembly=netstandard"
+        xmlns:Controls="clr-namespace:Picture_Sorter_v_2_0_0_0.Controls"
         mc:Ignorable="d"
-        DataContext="{Binding RelativeSource={RelativeSource Self}}"
-        Title="Picture Sorter v2.0.0.0" Height="442" Width="422">
+        SizeToContent="WidthAndHeight"
+        DataContext="{Binding RelativeSource={RelativeSource Self}}" ResizeMode="CanMinimize"
+        Title="Picture Sorter v2.0.0.0" Height="Auto" Width="Auto" Margin="0,0,-2,0">
     <Window.Resources>
         <system:Double x:Key="Scale50">0.5</system:Double>
         <system:Double x:Key="Scale75">0.75</system:Double>
@@ -17,9 +19,9 @@
         <system:Double x:Key="Scale200">2</system:Double>
     </Window.Resources>
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
-        <Grid Margin="0,0,0,-6" x:Name="MainGrid">
-            <StackPanel>
-                <DockPanel>
+        <Grid x:Name="MainGrid">
+            <DockPanel>
+                <DockPanel DockPanel.Dock="Top">
                     <Menu DockPanel.Dock="Top">
                         <MenuItem Header="_Folders">
                             <MenuItem Header="_Select Unsorted Folder" Click="PickCopyPath_Click"/>
@@ -35,49 +37,134 @@
                             <MenuItem Header="_200%" Command="{Binding SetWindowScaleCommand}" CommandParameter="{StaticResource Scale200}"/>
                         </MenuItem>
                     </Menu>
-                    <StackPanel></StackPanel>
                 </DockPanel>
-                <TabControl HorizontalAlignment="Left" Margin="10,10,0,0" Width="262">
-                    <TabItem Header="Unsorted Files">
-                        <DockPanel Background="#FFE5E5E5" Height="50">
-                            <TextBox x:Name="CopyPathTextBox" TextWrapping="NoWrap" HorizontalAlignment="Left" Margin="10,14,0,0" Text="C:/Path/To/Files/To/Copy" VerticalAlignment="Top" Width="180" MaxWidth="180" Height="22"/>
-                            <Button Content="Pick Path" HorizontalAlignment="Left" Margin="5,15,0,0" VerticalAlignment="Top" Click="PickCopyPath_Click"/>
-                        </DockPanel>
+                <TabControl>
+                    <TabItem>
+                        <TabItem.Header>
+                            <StackPanel Orientation="Horizontal">
+                                <Image Height="auto" Width="16" Source="/Resources/Ico/63010.ico" />
+                                <TextBlock Text="Sorting" Margin="5,0,0,0"/>
+                            </StackPanel>
+                        </TabItem.Header>
+                        <StackPanel Margin="0,0,20,20" MinWidth="300" MinHeight="200">
+                            <TabControl HorizontalAlignment="Left" Margin="10,10,0,0" Width="262">
+                                <TabItem Header="Unsorted Files">
+                                    <DockPanel Background="#FFE5E5E5" Height="50">
+                                        <TextBox x:Name="CopyPathTextBox" TextWrapping="NoWrap" HorizontalAlignment="Left" Margin="10,14,0,0" Text="C:/Path/To/Files/To/Copy" VerticalAlignment="Top" Width="180" MaxWidth="180" Height="22"/>
+                                        <Button Content="Pick Path" HorizontalAlignment="Left" Margin="5,15,0,0" VerticalAlignment="Top" Click="PickCopyPath_Click"/>
+                                    </DockPanel>
+                                </TabItem>
+                                <TabItem Header="Folder to Sort in">
+                                    <DockPanel Background="#FFE5E5E5" Height="50">
+                                        <TextBox x:Name="DestinationPathTextBox" TextWrapping="NoWrap" HorizontalAlignment="Left" Margin="10,14,0,0" Text="C:/Path/To/Files/To/Paste" VerticalAlignment="Top" Width="180" MaxWidth="180" Height="22"/>
+                                        <Button Content="Pick Path" HorizontalAlignment="Left" Margin="5,15,0,0" VerticalAlignment="Top" Click="PickDestinationPath_Click"/>
+                                    </DockPanel>
+                                </TabItem>
+                            </TabControl>
+                            <Button RenderTransformOrigin="0.5,0.5" Content="Sort Files" HorizontalAlignment="Left" Margin="10,10,0,0" Height="26" Background="DarkGray" Width="67" Click="Sort_Click">
+                                <Button.RenderTransform>
+                                    <TransformGroup>
+                                        <ScaleTransform ScaleY="1"/>
+                                        <SkewTransform/>
+                                        <RotateTransform/>
+                                        <TranslateTransform/>
+                                    </TransformGroup>
+                                </Button.RenderTransform>
+                            </Button>
+                        </StackPanel>
                     </TabItem>
-                    <TabItem Header="Folder to Sort in">
-                        <DockPanel Background="#FFE5E5E5" Height="50">
-                            <TextBox x:Name="DestinationPathTextBox" TextWrapping="NoWrap" HorizontalAlignment="Left" Margin="10,14,0,0" Text="C:/Path/To/Files/To/Paste" VerticalAlignment="Top" Width="180" MaxWidth="180" Height="22"/>
-                            <Button Content="Pick Path" HorizontalAlignment="Left" Margin="5,15,0,0" VerticalAlignment="Top" Click="PickDestinationPath_Click"/>
-                        </DockPanel>
+                    <TabItem>
+                        <TabItem.Header>
+                            <StackPanel Orientation="Horizontal">
+                                <Image Height="auto" Width="16" Source="/Resources/Ico/114.ico" />
+                                <TextBlock Text="Settings" Margin="5,0,0,0"/>
+                            </StackPanel>
+                        </TabItem.Header>
+                        <TabControl>
+                            <TabItem>
+                                <TabItem.Header>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Image Height="auto" Width="16" Source="/Resources/Ico/153.ico" />
+                                        <TextBlock Text="General" Margin="5,0,0,0"/>
+                                    </StackPanel>
+                                </TabItem.Header>
+                                <StackPanel Margin="0,0,20,20" MinHeight="200" MinWidth="300">
+                                    <CheckBox x:Name="dontCreateEmptiesBool" Content="Don't Create Empty Folders?" Margin="10,10,0,0"/>
+                                    <CheckBox x:Name="renameIfDuplicateFound" Content="Rename File if Duplicate is Found?" Margin="10,10,0,10"/>
+                                    <Separator/>
+                                    <Label Content="Metadata Sort Method" Margin="10,0,0,0"/>
+                                    <ComboBox x:Name="metadataTypeDropdown" Margin="10,0,0,10" MaxWidth="200" HorizontalAlignment="Left" VerticalAlignment="Top" Width="200">
+                                        <ComboBoxItem Content="Created"/>
+                                        <ComboBoxItem Content="Modified"/>
+                                    </ComboBox>
+                                    <Separator/>
+                                </StackPanel>
+                            </TabItem>
+                            <TabItem>
+                                <TabItem.Header>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Image Height="auto" Width="16" Source="/Resources/Ico/5323.ico" />
+                                        <TextBlock Text="Debug" Margin="5,0,0,0"/>
+                                    </StackPanel>
+                                </TabItem.Header>
+                                <StackPanel Margin="0,0,20,20" MinHeight="200" MinWidth="300">
+                                    <CheckBox x:Name="createLogFileBool" Content="Create Log File" Margin="10,10,0,0"/>
+                                    <CheckBox x:Name="liveLoggingBool" Content="Create Log Viewer When Sorting" Margin="10,10,0,0"/>
+                                    <Button x:Name="showLiveLogger" Content="Show Live Logger" Margin="10,10,10,0" Click="ShowLiveLogger_Click"/>
+                                    <Button x:Name="hideLiveLogger" Content="Hide Live Logger" Margin="10,10,10,0" Click="HideLiveLogger_Click"/>
+                                    <Button x:Name="clearLogger" Content="Clear Live Logger" Margin="10,10,10,0" Click="ClearLiveLogger_Click"/>
+                                </StackPanel>
+                            </TabItem>
+                            <TabItem>
+                                <TabItem.Header>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Image Height="auto" Width="16" Source="/Resources/Ico/63010.ico" />
+                                        <TextBlock Text="Image Options"/>
+                                    </StackPanel>
+                                </TabItem.Header>
+                                <StackPanel Margin="0,0,20,20" MinHeight="200" MinWidth="300">
+                                    <CheckBox x:Name="recieveImageMetadata" Content="Use Image Metadata When Available?" Margin="10,10,0,10"/>
+                                    <CheckBox x:Name="sortByVarianceOfLaplacia" Content="Sort Blurry Images Into Seperate Folder?" Margin="10,0,0,10"/>
+                                    <Separator/>
+                                    <Label x:Name="varianceThresholdLabel" Content="Variance Threshold: " Margin="10,0,0,0"/>
+                                    <Slider x:Name="varianceThresoldSlider" Minimum="0" Maximum="2000" ValueChanged="VarianceThreshold_ValueChanged" Margin="10,0,0,10" Width="300" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    <DockPanel>
+                                        <Label Content="Range: " Margin="10,0,0,0"/>
+                                        <TextBox x:Name="varianceThresholdMin" HorizontalAlignment="Left" MaxWidth="50" MinWidth="50" Text="0" TextChanged="VarianceThresholdMin_TextChanged" PreviewTextInput="VarianceThresholdMin_TextComposition"/>
+                                        <TextBox x:Name="varianceThresholdMax" HorizontalAlignment="Left" MaxWidth="50" MinWidth="50" Text="2000" Margin="10,0,0,0" TextChanged="varianceThresholdMax_TextChanged" PreviewTextInput="VarianceThresholdMin_TextComposition"/>
+                                    </DockPanel>
+                                    <Button Content="Select Image" Margin="0,10,0,0" Click="SelectImageVariance_Click"/>
+                                    <Separator/>
+                                </StackPanel>
+                            </TabItem>
+                            <TabItem>
+                                <TabItem.Header>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Image Height="auto" Width="16" Source="/Resources/Ico/153.ico" />
+                                        <TextBlock Text="Presets" Margin="5,0,0,0"/>
+                                    </StackPanel>
+                                </TabItem.Header>
+                                <StackPanel Margin="0,0,20,20" MinHeight="200" MinWidth="300">
+
+                                    <Grid Margin="10,10,10,10" HorizontalAlignment="Left" MaxHeight="300" MinHeight="300" MinWidth="300" MaxWidth="600" VerticalAlignment="Top" Background="LightGray">
+                                        <Border BorderBrush="Gray" BorderThickness="1,1,1,1">
+                                            <ScrollViewer HorizontalScrollBarVisibility="Auto">
+                                                <StackPanel x:Name="StackPanel_Presets">
+                                                </StackPanel>
+                                            </ScrollViewer>
+                                        </Border>
+                                    </Grid>
+
+                                    <DockPanel>
+                                        <Button Content="Add Current Settings as Preset" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Stretch" Click="AddSettingsAsPreset"/>
+                                        <Button Content="Save All Presets To Disk" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Stretch" Click="SavePresetsFromMemoryToDisk"/>
+                                    </DockPanel>
+                                </StackPanel>
+                            </TabItem>
+                        </TabControl>
                     </TabItem>
                 </TabControl>
-                <Expander HorizontalAlignment="Left" Header="Settings" VerticalAlignment="Top" Margin="10,10,0,0" Height="221" Width="321">
-                    <Grid Background="#FFE5E5E5">
-                        <StackPanel>
-                            <CheckBox x:Name="dontCreateEmptiesBool" Content="Don't Create Empty Folders" Margin="10,10,0,0"/>
-                            <Label Content="Metadata Sort Method" Margin="10,10,0,0"/>
-                            <ComboBox x:Name="metadataTypeDropdown" Margin="10,0,0,0" MaxWidth="200" HorizontalAlignment="Left" VerticalAlignment="Top" Width="200">
-                                <ComboBoxItem Content="Created"/>
-                                <ComboBoxItem Content="Modified"/>
-                            </ComboBox>
-                            <CheckBox x:Name="createLogFileBool" Content="Create Log File" Margin="10,10,0,0"/>
-                            <CheckBox x:Name="sortByVarianceOfLaplacia" Content="(Pictures) Sort Blurry Pictures Into Seperate Folder" Margin="10,10,0,0"/>
-                            <Label x:Name="varianceThresholdLabel" Content="Variance Threshold: " Margin="10,10,0,0"/>
-                            <Slider x:Name="varianceThresoldSlider" Minimum="1" Maximum="500" ValueChanged="VarianceThreshold_ValueChanged" Margin="10,0,0,0" Width="300" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                        </StackPanel>
-                    </Grid>
-                </Expander>
-                <Button RenderTransformOrigin="0.5,0.5" Content="Sort Files" HorizontalAlignment="Left" Margin="10,10,0,0" Height="26" Background="DarkGray" Width="67" Click="Sort_Click">
-                    <Button.RenderTransform>
-                        <TransformGroup>
-                            <ScaleTransform ScaleY="1"/>
-                            <SkewTransform/>
-                            <RotateTransform/>
-                            <TranslateTransform/>
-                        </TransformGroup>
-                    </Button.RenderTransform>
-                </Button>
-            </StackPanel>
+            </DockPanel>
         </Grid>
     </ScrollViewer>
 

@@ -1,0 +1,16 @@
+﻿<UserControl x:Class="Picture_Sorter_v_2_0_0_0.Controls.SettingPresetItem"
+             x:Name="root"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Picture_Sorter_v_2_0_0_0.Controls"
+             mc:Ignorable="d" 
+             d:DesignHeight="20" d:DesignWidth="400">
+    <DockPanel>
+        <TextBox x:Name ="NameTextBox" MinWidth="100" Text="Preset Name" HorizontalAlignment="Left" TextChanged="NameChanged"/>
+        <Button Content="Use Preset" HorizontalAlignment="Left" Margin="5,0,0,0" Click="LoadThisPreset"/>
+        <Button Content="Destroy Preset" HorizontalAlignment="Left" Margin="5,0,0,0" Click="Destroy"/>
+        <Button Content="Save Settings Here" HorizontalAlignment="Left" Margin="5,0,0,0" Click="SaveSettingsHere"/>
+    </DockPanel>
+</UserControl>

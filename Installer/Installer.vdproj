@@ -15,7 +15,7 @@
     {
         "Entry"
         {
-        "MsmKey" = "8:_7C7ED1134C4A4054879F244F0B4D5999"
+        "MsmKey" = "8:_D177B4D78BBD4410A0F63EA476EA18AD"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -122,9 +122,52 @@
         }
         "File"
         {
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_D177B4D78BBD4410A0F63EA476EA18AD"
+            {
+            "SourcePath" = "8:..\\Picture-Sorter-v-2-0-0-0\\Resources\\Ico\\154.ico"
+            "TargetName" = "8:154.ico"
+            "Tag" = "8:"
+            "Folder" = "8:_800D605B5C954D008FF4B0C7D600228E"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
         }
         "FileType"
         {
+            "{5EB83D71-FA18-4901-BE56-DE22E13CC478}:_28E9CF0AF99A4D32B4E7D41D730C84EF"
+            {
+            "Name" = "8:.psdb"
+            "Description" = "8:Picture Sorter Database"
+            "Extensions" = "8:.psdb"
+            "MIME" = "8:"
+            "Icon" = "8:_D177B4D78BBD4410A0F63EA476EA18AD"
+            "IconIndex" = "3:0"
+                "Command"
+                {
+                "Command" = "8:_D9F51C776E1F4DA58C3D8AB3A1953833"
+                }
+                "Verbs"
+                {
+                    "{95C0C507-CBF0-42B8-B119-07219E384A4A}:_16B7AF698EC54EF3B8AA5E7D8312D500"
+                    {
+                    "Command" = "8:&Open"
+                    "Verb" = "8:open"
+                    "Arguments" = "8:\"%1\""
+                    "Order" = "3:0"
+                    }
+                }
+            }
         }
         "Folder"
         {
@@ -180,6 +223,50 @@
                     "Property" = "8:_D900E7DE65BA4889B7122BB3B73D7811"
                         "Folders"
                         {
+                            "{9EF0B969-E518-4E46-987F-47570745A589}:_AB483D0DD1714B0790FF77D51A409EF3"
+                            {
+                            "Name" = "8:Resources"
+                            "AlwaysCreate" = "11:FALSE"
+                            "Condition" = "8:"
+                            "Transitive" = "11:FALSE"
+                            "Property" = "8:_AA691ECB40DA459AA6CE63D4328477CA"
+                                "Folders"
+                                {
+                                    "{9EF0B969-E518-4E46-987F-47570745A589}:_800D605B5C954D008FF4B0C7D600228E"
+                                    {
+                                    "Name" = "8:Ico"
+                                    "AlwaysCreate" = "11:FALSE"
+                                    "Condition" = "8:"
+                                    "Transitive" = "11:FALSE"
+                                    "Property" = "8:_2A5803EBC339408BA0DBD6AB77DF3AAC"
+                                        "Folders"
+                                        {
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            "{1525181F-901A-416C-8A58-119130FE478E}:_E4C15C602FC34B1493DB4C094E57E9FB"
+            {
+            "Name" = "8:#1915"
+            "AlwaysCreate" = "11:FALSE"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Property" = "8:AppDataFolder"
+                "Folders"
+                {
+                    "{9EF0B969-E518-4E46-987F-47570745A589}:_3FF3DBFA3B8C43DFA12F098AFB15E423"
+                    {
+                    "Name" = "8:PictureSorter"
+                    "AlwaysCreate" = "11:FALSE"
+                    "Condition" = "8:"
+                    "Transitive" = "11:FALSE"
+                    "Property" = "8:_0C6A829FAF8D449DA37A21D9C6959B41"
+                        "Folders"
+                        {
                         }
                     }
                 }
@@ -201,7 +288,7 @@
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:PictureSorter v2.0.0.1"
         "ProductCode" = "8:{F673D1B5-26BA-472B-83BB-DA638875F57D}"
-        "PackageCode" = "8:{EEAF3A94-E6AC-411E-B1E8-967779E1D446}"
+        "PackageCode" = "8:{66C83627-DC79-466F-AC4F-3CD6C86298B5}"
         "UpgradeCode" = "8:{C98A0FDD-BB30-4E68-BC47-2E01E7A03077}"
         "AspNetVersion" = "8:2.0.50727.0"
         "RestartWWWService" = "11:FALSE"
@@ -285,6 +372,20 @@
                             "Transitive" = "11:FALSE"
                                 "Keys"
                                 {
+                                    "{60EA8692-D2D5-43EB-80DC-7906BF13D6EF}:_304DEC40559C4F31AB7B90E9A2D91867"
+                                    {
+                                    "Name" = "8:PictureSorter"
+                                    "Condition" = "8:"
+                                    "AlwaysCreate" = "11:FALSE"
+                                    "DeleteAtUninstall" = "11:FALSE"
+                                    "Transitive" = "11:FALSE"
+                                        "Keys"
+                                        {
+                                        }
+                                        "Values"
+                                        {
+                                        }
+                                    }
                                 }
                                 "Values"
                                 {
@@ -321,32 +422,32 @@
         }
         "Shortcut"
         {
-            "{970C0BB2-C7D0-45D7-ABFA-7EC378858BC0}:_4B9F7CD33DB64F09A5F296849DE9EBBA"
+            "{970C0BB2-C7D0-45D7-ABFA-7EC378858BC0}:_B5D547883B424E2E9898045BA9CC15FA"
             {
-            "Name" = "8:Picture Sorter v2.0.0.1"
+            "Name" = "8:Picture Sorter V2.1.0.1"
             "Arguments" = "8:"
             "Description" = "8:"
             "ShowCmd" = "3:1"
-            "IconIndex" = "3:32512"
+            "IconIndex" = "3:0"
             "Transitive" = "11:FALSE"
-            "Target" = "8:_7C7ED1134C4A4054879F244F0B4D5999"
+            "Target" = "8:_D9F51C776E1F4DA58C3D8AB3A1953833"
             "Folder" = "8:_0B60890108064FAAA9E9B93513117D92"
-            "WorkingFolder" = "8:_B9096573F1F34506ABFB748AE3A22B73"
-            "Icon" = "8:_7C7ED1134C4A4054879F244F0B4D5999"
+            "WorkingFolder" = "8:_4EFD778756A9415E9C0EA89615FEAE2B"
+            "Icon" = "8:"
             "Feature" = "8:"
             }
-            "{970C0BB2-C7D0-45D7-ABFA-7EC378858BC0}:_EFF8FB4C34E3434FA6BEAEFF2389210E"
+            "{970C0BB2-C7D0-45D7-ABFA-7EC378858BC0}:_F59F50D2497E48359E31E6AE31A9C39D"
             {
-            "Name" = "8:Picture Sorter v2.0.0.1"
+            "Name" = "8:Picture Sorter V2.1.0.1"
             "Arguments" = "8:"
             "Description" = "8:"
             "ShowCmd" = "3:1"
-            "IconIndex" = "3:32512"
+            "IconIndex" = "3:0"
             "Transitive" = "11:FALSE"
-            "Target" = "8:_7C7ED1134C4A4054879F244F0B4D5999"
+            "Target" = "8:_D9F51C776E1F4DA58C3D8AB3A1953833"
             "Folder" = "8:_052754D68D3A4637846B7879A8368B1C"
-            "WorkingFolder" = "8:_B9096573F1F34506ABFB748AE3A22B73"
-            "Icon" = "8:_7C7ED1134C4A4054879F244F0B4D5999"
+            "WorkingFolder" = "8:_4EFD778756A9415E9C0EA89615FEAE2B"
+            "Icon" = "8:"
             "Feature" = "8:"
             }
         }
@@ -748,7 +849,7 @@
         }
         "ProjectOutput"
         {
-            "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_7C7ED1134C4A4054879F244F0B4D5999"
+            "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_D9F51C776E1F4DA58C3D8AB3A1953833"
             {
             "SourcePath" = "8:..\\Picture-Sorter-v-2-0-0-0\\obj\\Release\\net8.0-windows\\apphost.exe"
             "TargetName" = "8:"
@@ -772,7 +873,6 @@
             "OutputGroupCanonicalName" = "8:PublishItems"
             "OutputProjectGuid" = "8:{9BBA77F7-0D2E-4A52-8EF1-A3BE090492B3}"
             "ShowKeyOutput" = "11:TRUE"
-            "PublishProfilePath" = "8:Properties\\PublishProfiles\\FolderProfile.pubxml"
                 "ExcludeFilters"
                 {
                 }
