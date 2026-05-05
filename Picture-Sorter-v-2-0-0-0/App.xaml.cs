@@ -27,7 +27,7 @@ namespace Picture_Sorter_v_2_0_0_0
         public static readonly Binary.BinVersion presetReaderVersion = new Binary.BinVersion(1,0,0,0);
         public static readonly byte[] presetsSection = new byte[8] {(byte)'.',(byte)'d',(byte)'a',(byte)'t',(byte)'a',0x00,0x00,0x00};
         public static readonly Binary.Endian presetReaderEndianness = Binary.littleEndian;
-        
+
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);

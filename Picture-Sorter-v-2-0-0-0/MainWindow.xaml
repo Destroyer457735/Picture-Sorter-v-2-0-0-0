@@ -7,8 +7,9 @@
         xmlns:Controls="clr-namespace:Picture_Sorter_v_2_0_0_0.Controls"
         mc:Ignorable="d"
         SizeToContent="WidthAndHeight"
+        Closing="ClosingHandler"
         DataContext="{Binding RelativeSource={RelativeSource Self}}" ResizeMode="CanMinimize"
-        Title="Picture Sorter v2.1.0.1" Height="Auto" Width="Auto" Margin="0,0,-2,0">
+        Title="Picture Sorter v2.2.0.0" Height="Auto" Width="Auto" Margin="0,0,-2,0">
     <Window.Resources>
         <system:Double x:Key="Scale50">0.5</system:Double>
         <system:Double x:Key="Scale75">0.75</system:Double>

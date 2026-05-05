@@ -26,6 +26,19 @@ namespace DebugLogger
                     Debug.WriteLine(s);
                 }
             }
+            public void WriteBulk(string[] sa)
+            {
+                if (content == null)
+                    content = new List<string>();
+                foreach(string s in sa)
+                {
+                    content.Add(s);
+                    if (writeToDebug)
+                    {
+                        Debug.WriteLine(s);
+                    }
+                }
+            }
             public void WriteToDisk(string path)
             {
                 Debug.WriteLine($"{String.Join("\n", content)}");
