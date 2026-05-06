@@ -450,11 +450,11 @@ namespace Picture_Sorter_v_2_0_0_0
                             date = metadataType == "Created" ? File.GetCreationTime(absoluteCurrentFilePaths[i]) : metadataType == "Modified" ? File.GetLastWriteTime(absoluteCurrentFilePaths[i]) : throw new Exception("Metadata type was empty!");
                         }
 
-                        if (pathListsByMonth[date.Month].paths == null)
+                        if (pathListsByMonth[date.Month - 1].paths == null)
                         {
-                            pathListsByMonth[date.Month].paths = new List<string>();
+                            pathListsByMonth[date.Month - 1].paths = new List<string>();
                         }
-                        pathListsByMonth[date.Month].paths.Add(absoluteCurrentFilePaths[i]);
+                        pathListsByMonth[date.Month - 1].paths.Add(absoluteCurrentFilePaths[i]);
                     }
 
 
