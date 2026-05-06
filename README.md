@@ -1,6 +1,12 @@
 # Picture-Sorter-v-2-0-0-0
 A small program to sort many files into dated folder structure. Mainly created for images and includes options related to them.
 
+Here's an example sorting over 1000 jpgs with blur detection
+https://github.com/user-attachments/assets/59e03228-f58b-4769-8019-8ab5e11a0f92
+
+Here's another example sorting a mix of files including HEIC files.
+https://github.com/user-attachments/assets/f52729e0-3ae1-41d6-8661-bebd43cb8334
+
 # Settings Overview
 ## Sorting Tab
 <img width="328" height="298" alt="Screenshot 2026-05-06 124646" src="https://github.com/user-attachments/assets/9429f9c9-618a-4c9e-a3dc-e1dd04e3b08e" />
