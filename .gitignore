@@ -364,3 +364,4 @@ FodyWeavers.xsd
 
 # Custom
 AdvancedInstaller/AdvancedInstaller-cache/
+AdvancedInstaller/AdvancedInstaller-SetupFiles/

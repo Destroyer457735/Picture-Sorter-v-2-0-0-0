@@ -1,0 +1,139 @@
+15f2359d07c1a1b2f9b96735ae6f8540f1735281
+164b93d798fcc3213f17e74abd00a04a3b96aea0
+19793b28b47adacbfbc8716d0f5d5ec68e1565c3
+60c89b9fa136c84a08886c447de2e170b3deae56
+64d7b3318890d7f25e2414fbb4f440b2babe2ecf
+65cd2d41bcdb75904dab986f9b6b693ee3e1e4c3
+858200568d6894976d28f9802975b81dec2cf0a9
+a6cfecdc2e39f282b5ffa27fbebd964a5dfc6f0d
+b044fc82e24a5e52221430f10c65cfe3c7497a1c
+b5e0ac09ac760f05711921a829814a537ffafc54
+c612abd75867d455147d87b47db416f7c07c176e
+c8c6f345bab79b9d7001b42107a3caa9f6eb5904
+26d572222fbed483f5c4ae313b2d505401e7b9c0 
+4c11a8f6a04445ea3da2c00f3f950c3396114607 
+4cfa39298fa9d5c1ff794623c70e644260271893 
+73411b97391a58d5fb5a106be4f4d111d35e7293 
+9a8c83d52ad06bfce81ffaee2ff54602ef1727af 
+afb8bec41eb4ab0d630b6f6c0c1777124d78e38c 
+b5a13d469d4a1d3d7b35a738e9419729980c47bc 
+c82b106f1c5f1d9b16cff832b22d8ab7e7e9ff74 
+d1c5bc109544c9618d55485dfb058cff9104bbd2 
+d3a588dd36666f118999702ed2ecd04f77a0d870 
+f0d3a70ceaa69fb70811f58254dc738e0f939eac 
+f77db9df70a4a7410a04a413caff281f8f285433 
+1ff0c423042b46cb1d617b81efb715defbe8054d .gitattributes
+8d49b68e452b31ad9c4196f8cfb554a444c0a723 .gitignore
+9491a2fda28342ab358eaf234e1afe0c07a53d62 .gitignore
+0b1ab46358f7cafbe5b715759eab8df8b4267c4b AdvancedInstaller
+35f37bc93b2881816b2e314d1a334a53ca84e358 AdvancedInstaller
+4fa1227b0f1776d5c89592db2406ae06df4dd87e AdvancedInstaller
+7261d44c55cabbdeaec25d1bcb794333aef941fd AdvancedInstaller
+d7a47054d49147730bd7b0e2b2936bce1da0c4c9 AdvancedInstaller
+21c3dc52a7f0dd29e5091134bc26f94ca332c1f3 AdvancedInstaller/AdvancedInstaller-SetupFiles
+4d2f2dd5a5bb40bc4c0de4f6d5a15676b5a80494 AdvancedInstaller/AdvancedInstaller-SetupFiles
+72e0e4d626307c38e2d79a26b8014027933eb2a5 AdvancedInstaller/AdvancedInstaller-SetupFiles
+b6019ebeb1f13570a9fe56b50e2351be96e328f5 AdvancedInstaller/AdvancedInstaller-SetupFiles
+ce6da3079c3bc0d9f58060cb12c64c1f6a0192c1 AdvancedInstaller/AdvancedInstaller-SetupFiles
+4a38716492afb10d2f5604dcad411bda14ac3865 AdvancedInstaller/AdvancedInstaller-SetupFiles/AdvancedInstaller.msi
+622a736bcff9431e78809cef4729e135b7cf0e3b AdvancedInstaller/AdvancedInstaller-SetupFiles/AdvancedInstaller.msi
+990743a9cd4040f829f9405d5ec830475430af0b AdvancedInstaller/AdvancedInstaller-SetupFiles/AdvancedInstaller.msi
+b2ef0048d946756a918c52f19f72ddfa87d88a88 AdvancedInstaller/AdvancedInstaller-SetupFiles/AdvancedInstaller.msi
+cab1849058b3570c2b19a86ee38f08bc6f5b4431 AdvancedInstaller/AdvancedInstaller-SetupFiles/AdvancedInstaller.msi
+1946d6b176e88e4845b86ffc6bc721d2795f2a27 AdvancedInstaller/AdvancedInstaller.aip
+2ca9ea7e5a0618111bd836244f27913dee159e70 AdvancedInstaller/AdvancedInstaller.aip
+7344ef14c80f28bf4ce163cc605c8eafe44d7355 AdvancedInstaller/AdvancedInstaller.aip
+85716b5d03c4c060f87aff9e73c9ab486a897856 AdvancedInstaller/AdvancedInstaller.aip
+65ba22f2e5273dd5ad681ab4882a890075877d07 AdvancedInstaller/AdvancedInstaller.aiproj
+5d68c71ebab35b6dec8ad89b4cc6d9eab0c32a26 DebugLogger
+f9fe3295a4ab8df918ecfaf60b9b49caf096561b DebugLogger
+e52d492e6aa6899fa799fe0e8dc3b43aba78a155 DebugLogger/DebugLogger.csproj
+05031b34383c7c2c51fcafd95c038c778404dc23 DebugLogger/Main.cs
+407365afa7ff5368cec3f6a360e773c117319766 DebugLogger/Main.cs
+d0a3f2e18df35bcc0dd1862a683339227d9453ac DebugLogger/options.ico
+37243281210897cea2f13d54e11badda45d0288a Installer
+3eacf4888a182401a8561a858d7c6dfe6b8f373a Installer
+8ae35017df0347c2557ac3684a3aa6c612a1e69e Installer
+2db4f1057ffcdf326b0171cf5baeef322355e214 Installer/Installer.vdproj
+ec2f7b4f73d4f1793a5dfe7695820db3a591e350 Installer/Installer.vdproj
+ef98c33426ecc2dce5cc1eeea6c890346c02a8af Installer/Installer.vdproj
+f288702d2fa16d3cdf0035b15a9fcbc552cd88e7 LICENSE.txt
+4032e11fae401e3ca0617689521e3cd9148ad916 Picture-Sorter-v-2-0-0-0
+5ea3746045a298a31b40ecc0a0de2fd8cacb1940 Picture-Sorter-v-2-0-0-0
+78e33a6e6d836a5b21eedbd127eb6fe585daeb2f Picture-Sorter-v-2-0-0-0
+848e3f76a33ecc78fd7264723f1e83283f40374a Picture-Sorter-v-2-0-0-0
+96a1c2a4429a9736d4bc2f5d10f7ba9cb8d2e8b2 Picture-Sorter-v-2-0-0-0
+f17d1d8b322e8988d05bb74968312750a727fa21 Picture-Sorter-v-2-0-0-0
+f8614c88804857b63aee6727deb18fd1e5a6b38e Picture-Sorter-v-2-0-0-0
+fb20f9cf30d38f2be35ba13649159b716e4176cb Picture-Sorter-v-2-0-0-0
+1600690682603f1fad45c0924f107908c24b3401 Picture-Sorter-v-2-0-0-0.sln
+4b3aed96f9e449740e373cee2763d0b666b3ddac Picture-Sorter-v-2-0-0-0.sln
+a445e6dfc89c1c2adecae73d6feb52e5efc3eca1 Picture-Sorter-v-2-0-0-0.sln
+c0c0b5f3c1b0c3ebb1750af2fb07599c20a99fc3 Picture-Sorter-v-2-0-0-0.sln
+49cc43e1d8f54e541889767ccf34bebecdf5255f Picture-Sorter-v-2-0-0-0/App.config
+385a8a4af8bcc1b83f9574f551e1c731bace174e Picture-Sorter-v-2-0-0-0/App.xaml
+4ca13d0f3cd0c3f5df18fede1a164e8ab85384aa Picture-Sorter-v-2-0-0-0/App.xaml
+b4b20258f6c47b55e3b750f9c111244625e49bf1 Picture-Sorter-v-2-0-0-0/App.xaml
+63cea6bdb0d93d185a2a19f64ff9b32060427822 Picture-Sorter-v-2-0-0-0/App.xaml.cs
+713c26d7d58a1633c12895058dd37a971cf12c35 Picture-Sorter-v-2-0-0-0/App.xaml.cs
+8973b3353874c207aac03b894c39ebf00ac0665c Picture-Sorter-v-2-0-0-0/App.xaml.cs
+e3c979f8db262f5c3a3596eca935ae5d36f2f070 Picture-Sorter-v-2-0-0-0/App.xaml.cs
+b0ec827578bab22ee9959849b4a2e11ecfc228c0 Picture-Sorter-v-2-0-0-0/AssemblyInfo.cs
+ff8027e326b9a3ba0029733dfb4733d889040f08 Picture-Sorter-v-2-0-0-0/Controls
+92f4f97a274f12bb522510c8add14994eb4d8379 Picture-Sorter-v-2-0-0-0/Controls/SettingPresetItem.xaml
+6398d5855f61866bb87ad49d5b0934121d458daf Picture-Sorter-v-2-0-0-0/Controls/SettingPresetItem.xaml.cs
+03368686b0bc2d64f894234416ea824a6a565973 Picture-Sorter-v-2-0-0-0/LiveLogger.xaml
+6d7519d0749f425c05a1bbd059a7a7012e7c6da6 Picture-Sorter-v-2-0-0-0/LiveLogger.xaml.cs
+3fde2d434fef246c6e66760efe89a7e11ee76b94 Picture-Sorter-v-2-0-0-0/MainWindow.xaml
+6df240badd112d17a1185b21350611aed1a0244c Picture-Sorter-v-2-0-0-0/MainWindow.xaml
+ab898b4f6ec934c9f87d33e3be0920f466047e28 Picture-Sorter-v-2-0-0-0/MainWindow.xaml
+aecfc0a5dbf3c7ddce456312f654f21e68039a72 Picture-Sorter-v-2-0-0-0/MainWindow.xaml
+af9bfb13eefc0d0eb75ba92da7dcf7be873f480b Picture-Sorter-v-2-0-0-0/MainWindow.xaml
+c02b3f2c50dfe1ff719d59a9365c623b990fe113 Picture-Sorter-v-2-0-0-0/MainWindow.xaml
+cb3d279ccaba92a69c4d86cc4f82d3308fdcf5aa Picture-Sorter-v-2-0-0-0/MainWindow.xaml
+d5106b349b4a77be15845be5508196f4eafac02a Picture-Sorter-v-2-0-0-0/MainWindow.xaml
+33216f45cb36c37ec21c11a923185c4ff187cacb Picture-Sorter-v-2-0-0-0/MainWindow.xaml.cs
+5692262f9ec5d72a3b16dbb26ab335f49573fb62 Picture-Sorter-v-2-0-0-0/MainWindow.xaml.cs
+654c69600c447ca6eca969f58acdd4aa3921beaa Picture-Sorter-v-2-0-0-0/MainWindow.xaml.cs
+858eebd4878f44bdd73ba9d2b501283d0d19cf6d Picture-Sorter-v-2-0-0-0/MainWindow.xaml.cs
+89b2089adb47940fece1d840a5a3021a2a6c3187 Picture-Sorter-v-2-0-0-0/MainWindow.xaml.cs
+b07332ca1ecbb40993775cea417f4415eb495475 Picture-Sorter-v-2-0-0-0/MainWindow.xaml.cs
+ddfbe952cb9f0e67e3f1e4e5087f27ab919f4696 Picture-Sorter-v-2-0-0-0/MainWindow.xaml.cs
+09d375c7138848b1bc3da7076aba36d0aa9fd06a Picture-Sorter-v-2-0-0-0/Picture-Sorter-v-2-0-0-0.csproj
+7b87eb5bc5f3d75955a4b9fffaf751425162cd6e Picture-Sorter-v-2-0-0-0/Picture-Sorter-v-2-0-0-0.csproj
+979547bd08a24f4aa47e778c926c8c7fc4b280a4 Picture-Sorter-v-2-0-0-0/Picture-Sorter-v-2-0-0-0.csproj
+cec5586a85f21b6e1f4e99e0a6184fa148cd8054 Picture-Sorter-v-2-0-0-0/Picture-Sorter-v-2-0-0-0.csproj
+d9ce774d6378b7a94182059729a62bfd6170ef30 Picture-Sorter-v-2-0-0-0/Picture-Sorter-v-2-0-0-0.csproj
+1c06b248c42e481e2a60e3f31c5b1d5c91c765da Picture-Sorter-v-2-0-0-0/ProgressBar.xaml
+886e8fd8467a5d499128a0b6e056fa8e9e00ff35 Picture-Sorter-v-2-0-0-0/ProgressBar.xaml
+c89a2303a0b454a2f969d2ee78b2d503e3b8382e Picture-Sorter-v-2-0-0-0/ProgressBar.xaml
+fb73bfa0d4e36b610e21193b0d3178b0229a5ddc Picture-Sorter-v-2-0-0-0/ProgressBar.xaml
+ebc7566acd07b0bd4dbe3b90f5d2080ac31407ad Picture-Sorter-v-2-0-0-0/ProgressBar.xaml.cs
+90d2b7524642a76ab4c203a50836f8bfa820712e Picture-Sorter-v-2-0-0-0/Properties
+431fb126c04356309463b296dc21fb95531794a9 Picture-Sorter-v-2-0-0-0/Properties/Resources.Designer.cs
+1af7de150c99c12dd67a509fe57c10d63e4eeb04 Picture-Sorter-v-2-0-0-0/Properties/Resources.resx
+928c6b74d41a66676381fdcd804ca0b489bf1e1f Picture-Sorter-v-2-0-0-0/Properties/Settings.Designer.cs
+049245f401462e7e3dfbb96385e122ca467a9dab Picture-Sorter-v-2-0-0-0/Properties/Settings.settings
+f24c1733164b4e04f3715470c72ef23e80026d5b Picture-Sorter-v-2-0-0-0/Resources
+577b24a6c757d5f5672097039651cae021472658 Picture-Sorter-v-2-0-0-0/Resources/Fonts
+1809d4773c475ec453556dc34cf584981e354b43 Picture-Sorter-v-2-0-0-0/Resources/Fonts/Px437_ACM_VGA_8x16.ttf
+ea3a9d7fef37a68a986bb8f8755d8476eda8906d Picture-Sorter-v-2-0-0-0/Resources/Ico
+ed98384e886adfddee3335ab9e854eafe3132bc3 Picture-Sorter-v-2-0-0-0/Resources/Ico/1025.ico
+0e263497eb95b758729c045c1ac0471d04ca5beb Picture-Sorter-v-2-0-0-0/Resources/Ico/114.ico
+985dcd039e5957e88bfdcd793bde5a9050a81ba8 Picture-Sorter-v-2-0-0-0/Resources/Ico/153.ico
+74f65a61fe01f92372dddb441ac609968c3963a7 Picture-Sorter-v-2-0-0-0/Resources/Ico/154.ico
+599ae10c83ce12d87c72c73782faaddf7346717a Picture-Sorter-v-2-0-0-0/Resources/Ico/16741.ico
+50f533dea1b3add3194b57e28f5468215ee455fa Picture-Sorter-v-2-0-0-0/Resources/Ico/16771.ico
+a00353dfc79131d9b35930ec96f1d90c71af913b Picture-Sorter-v-2-0-0-0/Resources/Ico/21.ico
+e21cbf8ed7326b2f755961426e9c09e7b5e26e62 Picture-Sorter-v-2-0-0-0/Resources/Ico/236.ico
+86a95746e09454ca95c755a85c550080326c8f71 Picture-Sorter-v-2-0-0-0/Resources/Ico/302.ico
+10367e91cc7ce8fc0ca4724f3b0490aa9c6db442 Picture-Sorter-v-2-0-0-0/Resources/Ico/37219.ico
+d636d2b8443354f8208b83d75aa475cc8e01507f Picture-Sorter-v-2-0-0-0/Resources/Ico/5323.ico
+20b6f03fc947914d903e5d67e5758f4e52fce600 Picture-Sorter-v-2-0-0-0/Resources/Ico/63010.ico
+a31371ed179053238ca7eae8daa61f2854b3ee18 README.md
+33e5bae038835ad4c650000a390657584041e384 Resources
+971678e9c94dee46f1584d633f2d2f155858662b Resources
+02f9c41485186ddbf66bfe6e48b236e607c57dba Resources/Ico
+0bc9f334f4383ab1a240b7cb7ee926fa9359c80e Resources/Ico
+0c03319045afe6b6b2f5cdb6faacb96305815a5b Resources/Ico/278.ico
+e69de29bb2d1d6434b8b29ae775ad8c2e48c5391 Resources/presets.psdb
