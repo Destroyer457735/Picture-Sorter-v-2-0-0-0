@@ -11,6 +11,13 @@
     <Grid Height="Auto" Width="Auto" x:Name="MainGrid" Margin="10,10,10,10">
         <StackPanel Height="Auto" Width="Auto">
             <TextBlock x:Name="Label" Text="Calculating ..." TextWrapping="Wrap" HorizontalAlignment="Left" Margin="0,10,0,0" VerticalAlignment="Top" Width="360" Background="White" MaxWidth="360"/>
+            <Separator/>
+            <TextBlock Text="Thread Information:"/>
+            <ScrollViewer MaxHeight="200" MaxWidth="600" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" Background="LightGray">
+                <StackPanel Height="Auto" Width="Auto">
+                    <TextBlock x:Name="ThreadInfo" Text="No Thread Information ..." TextWrapping="Wrap" HorizontalAlignment="Left" Margin="0,10,0,0" VerticalAlignment="Top" Width="360" Background="LightGray" MaxWidth="360"/>
+                </StackPanel>
+            </ScrollViewer>
             <ProgressBar x:Name="Progress" HorizontalAlignment="Left" Height="24" Margin="0,10,0,0" Width="360" Foreground="#FF008618" VerticalAlignment="Top"/>
         </StackPanel>
     </Grid>

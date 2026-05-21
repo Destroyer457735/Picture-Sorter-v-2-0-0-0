@@ -9,7 +9,7 @@
         SizeToContent="WidthAndHeight"
         Closing="ClosingHandler"
         DataContext="{Binding RelativeSource={RelativeSource Self}}" ResizeMode="CanMinimize"
-        Title="Picture Sorter v2.2.0.1" Height="Auto" Width="Auto" Margin="0,0,-2,0">
+        Title="Picture Sorter v2.2.1.0" Height="Auto" Width="Auto" Margin="0,0,-2,0">
     <Window.Resources>
         <system:Double x:Key="Scale50">0.5</system:Double>
         <system:Double x:Key="Scale75">0.75</system:Double>
@@ -27,6 +27,7 @@
                         <MenuItem Header="_Folders">
                             <MenuItem Header="_Select Unsorted Folder" Click="PickCopyPath_Click"/>
                             <MenuItem Header="_Select Destination Folder" Click="PickDestinationPath_Click"/>
+                            <MenuItem Header="_Sort Files"/>
                         </MenuItem>
                         <MenuItem Header="_Scale">
                             <MenuItem Header="_50%" Command="{Binding SetWindowScaleCommand}" CommandParameter="{StaticResource Scale50}"/>
@@ -37,17 +38,52 @@
                             <MenuItem Header="_175%" Command="{Binding SetWindowScaleCommand}" CommandParameter="{StaticResource Scale175}"/>
                             <MenuItem Header="_200%" Command="{Binding SetWindowScaleCommand}" CommandParameter="{StaticResource Scale200}"/>
                         </MenuItem>
+                        <MenuItem Header="Advanced">
+                            <MenuItem Header="_Show/Hide Developer Options" Click="HideShowAdvancedSettings"/>
+                            <MenuItem Header="_Show Live Logger" Click="ShowLiveLogger_Click"/>
+                            <MenuItem Header="_Hide Live Logger" Click="HideLiveLogger_Click"/>
+                            <MenuItem Header="_Clear Live Logger" Click="ClearLiveLogger_Click"/>
+                        </MenuItem>
                     </Menu>
                 </DockPanel>
                 <TabControl>
                     <TabItem>
                         <TabItem.Header>
-                            <StackPanel Orientation="Horizontal">
+                            <StackPanel Orientation="Horizontal" ToolTip="Essential settings for sorting by date" ToolTipService.InitialShowDelay="250">
                                 <Image Height="auto" Width="16" Source="/Resources/Ico/63010.ico" />
                                 <TextBlock Text="Sorting" Margin="5,0,0,0"/>
                             </StackPanel>
                         </TabItem.Header>
                         <StackPanel Margin="0,0,20,20" MinWidth="300" MinHeight="200">
+                            <Expander Margin="10,0,20,0">
+                                <Expander.Header>
+                                    <TextBlock Text="About"/>
+                                </Expander.Header>
+                                <TextBlock Background="LightGray">
+                                    <Run>This tab contains the required options for sorting.</Run>
+                                    <LineBreak/><LineBreak/>
+                                    <Run FontWeight="SemiBold">Unsorted Files: </Run>
+                                    <Run>The path to the unsorted files.</Run>
+                                    <LineBreak/>
+                                    <Run FontWeight="SemiBold">Destination Folder: </Run>
+                                    <Run>The destination path to sort to.</Run>
+                                    <LineBreak/><LineBreak/>
+                                    <Run FontWeight="SemiBold">Don't Create Empty Folders: </Run>
+                                    <Run>Determines if the program may create empty folders.</Run>
+                                    <LineBreak/>
+                                    <Run FontWeight="SemiBold">Rename File if Duplicate is Found: </Run>
+                                    <LineBreak/>
+                                    <Run>True: Rename a file if a duplicate is found in the same directory.</Run>
+                                    <LineBreak/>
+                                    <Run>False: Don't copy the file if a duplicate is found and warn the user.</Run>
+                                    <LineBreak/><LineBreak/>
+                                    <Run FontWeight="SemiBold">Metadata Source: </Run>
+                                    <LineBreak/>
+                                    <Run>Created: Get the date the file was created for sorting.</Run>
+                                    <LineBreak/>
+                                    <Run>Modified: Get the last modified date for sorting.</Run>
+                                </TextBlock>
+                            </Expander>
                             <TabControl HorizontalAlignment="Left" Margin="10,10,0,0" Width="262">
                                 <TabItem Header="Unsorted Files">
                                     <DockPanel Background="#FFE5E5E5" Height="50">
@@ -55,14 +91,23 @@
                                         <Button Content="Pick Path" HorizontalAlignment="Left" Margin="5,15,0,0" VerticalAlignment="Top" Click="PickCopyPath_Click"/>
                                     </DockPanel>
                                 </TabItem>
-                                <TabItem Header="Folder to Sort in">
+                                <TabItem Header="Destination Folder">
                                     <DockPanel Background="#FFE5E5E5" Height="50">
                                         <TextBox x:Name="DestinationPathTextBox" TextWrapping="NoWrap" HorizontalAlignment="Left" Margin="10,14,0,0" Text="C:/Path/To/Files/To/Paste" VerticalAlignment="Top" Width="180" MaxWidth="180" Height="22"/>
                                         <Button Content="Pick Path" HorizontalAlignment="Left" Margin="5,15,0,0" VerticalAlignment="Top" Click="PickDestinationPath_Click"/>
                                     </DockPanel>
                                 </TabItem>
                             </TabControl>
-                            <Button RenderTransformOrigin="0.5,0.5" Content="Sort Files" HorizontalAlignment="Left" Margin="10,10,0,0" Height="26" Background="DarkGray" Width="67" Click="Sort_Click">
+                            <CheckBox x:Name="dontCreateEmptiesBool" Content="Don't Create Empty Folders" Margin="10,10,0,0"/>
+                                <CheckBox x:Name="renameIfDuplicateFound" Content="Rename File if Duplicate is Found" Margin="10,10,0,10"/>
+                                <Separator/>
+                                <Label Content="Metadata Source" Margin="10,0,0,0"/>
+                                <ComboBox x:Name="metadataTypeDropdown" Margin="10,0,0,10" MaxWidth="200" HorizontalAlignment="Left" VerticalAlignment="Top" Width="200">
+                                    <ComboBoxItem Content="Created"/>
+                                    <ComboBoxItem Content="Modified"/>
+                                </ComboBox>
+                                <Separator/>
+                                <Button RenderTransformOrigin="0.5,0.5" Content="Sort Files" HorizontalAlignment="Left" Margin="10,10,0,0" Height="26" Background="DarkGray" Width="67" Click="Sort_Click">
                                 <Button.RenderTransform>
                                     <TransformGroup>
                                         <ScaleTransform ScaleY="1"/>
@@ -76,7 +121,7 @@
                     </TabItem>
                     <TabItem>
                         <TabItem.Header>
-                            <StackPanel Orientation="Horizontal">
+                            <StackPanel Orientation="Horizontal" ToolTip="Optional settings" ToolTipService.InitialShowDelay="250">
                                 <Image Height="auto" Width="16" Source="/Resources/Ico/114.ico" />
                                 <TextBlock Text="Settings" Margin="5,0,0,0"/>
                             </StackPanel>
@@ -85,47 +130,33 @@
                             <TabItem>
                                 <TabItem.Header>
                                     <StackPanel Orientation="Horizontal">
-                                        <Image Height="auto" Width="16" Source="/Resources/Ico/153.ico" />
-                                        <TextBlock Text="General" Margin="5,0,0,0"/>
-                                    </StackPanel>
-                                </TabItem.Header>
-                                <StackPanel Margin="0,0,20,20" MinHeight="200" MinWidth="300">
-                                    <CheckBox x:Name="dontCreateEmptiesBool" Content="Don't Create Empty Folders?" Margin="10,10,0,0"/>
-                                    <CheckBox x:Name="renameIfDuplicateFound" Content="Rename File if Duplicate is Found?" Margin="10,10,0,10"/>
-                                    <Separator/>
-                                    <Label Content="Metadata Sort Method" Margin="10,0,0,0"/>
-                                    <ComboBox x:Name="metadataTypeDropdown" Margin="10,0,0,10" MaxWidth="200" HorizontalAlignment="Left" VerticalAlignment="Top" Width="200">
-                                        <ComboBoxItem Content="Created"/>
-                                        <ComboBoxItem Content="Modified"/>
-                                    </ComboBox>
-                                    <Separator/>
-                                </StackPanel>
-                            </TabItem>
-                            <TabItem>
-                                <TabItem.Header>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Image Height="auto" Width="16" Source="/Resources/Ico/5323.ico" />
-                                        <TextBlock Text="Debug" Margin="5,0,0,0"/>
-                                    </StackPanel>
-                                </TabItem.Header>
-                                <StackPanel Margin="0,0,20,20" MinHeight="200" MinWidth="300">
-                                    <CheckBox x:Name="createLogFileBool" Content="Create Log File" Margin="10,10,0,0"/>
-                                    <CheckBox x:Name="liveLoggingBool" Content="Create Log Viewer When Sorting" Margin="10,10,0,0"/>
-                                    <Button x:Name="showLiveLogger" Content="Show Live Logger" Margin="10,10,10,0" Click="ShowLiveLogger_Click"/>
-                                    <Button x:Name="hideLiveLogger" Content="Hide Live Logger" Margin="10,10,10,0" Click="HideLiveLogger_Click"/>
-                                    <Button x:Name="clearLogger" Content="Clear Live Logger" Margin="10,10,10,0" Click="ClearLiveLogger_Click"/>
-                                </StackPanel>
-                            </TabItem>
-                            <TabItem>
-                                <TabItem.Header>
-                                    <StackPanel Orientation="Horizontal">
                                         <Image Height="auto" Width="16" Source="/Resources/Ico/63010.ico" />
                                         <TextBlock Text="Image Options"/>
                                     </StackPanel>
                                 </TabItem.Header>
                                 <StackPanel Margin="0,0,20,20" MinHeight="200" MinWidth="300">
-                                    <CheckBox x:Name="recieveImageMetadata" Content="Use Image Metadata When Available?" Margin="10,10,0,10"/>
-                                    <CheckBox x:Name="sortByVarianceOfLaplacia" Content="Sort Blurry Images Into Seperate Folder?" Margin="10,0,0,10"/>
+                                    
+                                    <Expander Margin="10,0,20,0">
+                                        <Expander.Header>
+                                            <TextBlock Text="About"/>
+                                        </Expander.Header>
+                                        <TextBlock Background="LightGray">
+                                            <Run>This tab contains options for images during sorting.</Run>
+                                            <LineBreak/>
+                                            <Run>These options aren't required for sorting.</Run>
+                                            <LineBreak/><LineBreak/>
+                                            <Run FontWeight="SemiBold">Use Image Metadata When Available: </Run>
+                                            <LineBreak/>
+                                            <Run>When handling images take the date taken directly from the image metadata when sorting.</Run>
+                                            <LineBreak/><LineBreak/>
+                                            <Run FontWeight="SemiBold">Sort Blurry Images Into Seperate Folder: </Run>
+                                            <LineBreak/>
+                                            <Run>Whether the program should sort images that are blurry into folder based of a variance threshold.</Run>
+                                        </TextBlock>
+                                    </Expander>
+                                    
+                                    <CheckBox x:Name="recieveImageMetadata" Content="Use Image Metadata When Available" Margin="10,10,0,10"/>
+                                    <CheckBox x:Name="sortByVarianceOfLaplacia" Content="Sort Blurry Images Into Seperate Folder" Margin="10,0,0,10"/>
                                     <Separator/>
                                     <Label x:Name="varianceThresholdLabel" Content="Variance Threshold: " Margin="10,0,0,0"/>
                                     <Slider x:Name="varianceThresoldSlider" Minimum="0" Maximum="2000" ValueChanged="VarianceThreshold_ValueChanged" Margin="10,0,0,10" Width="300" HorizontalAlignment="Left" VerticalAlignment="Top"/>
@@ -146,7 +177,18 @@
                                     </StackPanel>
                                 </TabItem.Header>
                                 <StackPanel Margin="0,0,20,20" MinHeight="200" MinWidth="300">
-
+                                    <Expander Margin="10,0,20,0">
+                                        <Expander.Header>
+                                            <TextBlock Text="About"/>
+                                        </Expander.Header>
+                                        <TextBlock Background="LightGray">
+                                            <Run>This tab is used for managing presets.</Run>
+                                            <LineBreak/>
+                                            <Run>To add the current settings as a preset select "Add Current Settings as Preset".</Run>
+                                            <LineBreak/>
+                                            <Run>When adding presets and/or removing presets; Make sure to select "Save All Presets To Disk".</Run>
+                                        </TextBlock>
+                                    </Expander>
                                     <Grid Margin="10,10,10,10" HorizontalAlignment="Left" MaxHeight="300" MinHeight="300" MinWidth="300" MaxWidth="600" VerticalAlignment="Top" Background="LightGray">
                                         <Border BorderBrush="Gray" BorderThickness="1,1,1,1">
                                             <ScrollViewer HorizontalScrollBarVisibility="Auto">
@@ -160,6 +202,21 @@
                                         <Button Content="Add Current Settings as Preset" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Stretch" Click="AddSettingsAsPreset"/>
                                         <Button Content="Save All Presets To Disk" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Stretch" Click="SavePresetsFromMemoryToDisk"/>
                                     </DockPanel>
+                                </StackPanel>
+                            </TabItem>
+                            <TabItem x:Name="Debug_TabItem">
+                                <TabItem.Header>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Image Height="auto" Width="16" Source="/Resources/Ico/5323.ico" />
+                                        <TextBlock Text="Debug" Margin="5,0,0,0"/>
+                                    </StackPanel>
+                                </TabItem.Header>
+                                <StackPanel Margin="0,0,20,20" MinHeight="200" MinWidth="300">
+                                    <CheckBox x:Name="createLogFileBool" Content="Create Log File" Margin="10,10,0,0"/>
+                                    <CheckBox x:Name="liveLoggingBool" Content="Create Log Viewer When Sorting" Margin="10,10,0,0"/>
+                                    <Button x:Name="showLiveLogger" Content="Show Live Logger" Margin="10,10,10,0" Click="ShowLiveLogger_Click"/>
+                                    <Button x:Name="hideLiveLogger" Content="Hide Live Logger" Margin="10,10,10,0" Click="HideLiveLogger_Click"/>
+                                    <Button x:Name="clearLogger" Content="Clear Live Logger" Margin="10,10,10,0" Click="ClearLiveLogger_Click"/>
                                 </StackPanel>
                             </TabItem>
                         </TabControl>

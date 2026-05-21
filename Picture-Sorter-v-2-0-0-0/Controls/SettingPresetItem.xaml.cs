@@ -100,7 +100,7 @@ namespace Picture_Sorter_v_2_0_0_0.Controls
             //}
             NameTextBox.Text = Encoding.UTF8.GetString(((Span<byte>)presetData.Name).ToArray()).TrimEnd('\0');
         }
-
+#pragma warning disable CS8629
         private void SaveSettingsHere(object sender, RoutedEventArgs e)
         {
             try

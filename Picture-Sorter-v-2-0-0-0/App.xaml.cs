@@ -77,9 +77,13 @@ namespace Picture_Sorter_v_2_0_0_0
                 {
                     MessageBox.Show($"Error loading presets.\n\n{ex}");
                 }
-
             };
             mainWindow.Show();
+#if RELEASE
+            mainWindow.Debug_TabItem.Visibility = Visibility.Collapsed;
+#else
+            mainWindow.Debug_TabItem.Visibility = Visibility.Visible;
+#endif
         }
         public unsafe void LoadPresetDataFromFile(string path)
         {
@@ -89,7 +93,7 @@ namespace Picture_Sorter_v_2_0_0_0
             byte[] dataFinalized = dataSet.GetDataInSection(presetsSection);
 
             Span<MainWindow.SettingsPreset> presetStructData = MemoryMarshal.Cast<byte, MainWindow.SettingsPreset>(dataFinalized);
-            MainWindow window = Window.GetWindow(App.Current.MainWindow) as MainWindow;
+            MainWindow window = Window.GetWindow(App.Current.MainWindow) as MainWindow ?? throw new NullReferenceException();
             foreach (MainWindow.SettingsPreset presetdata in presetStructData)
             {
                 SettingPresetItem preset = new SettingPresetItem();

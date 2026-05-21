@@ -37,7 +37,7 @@ namespace Picture_Sorter_v_2_0_0_0
         {
             InitializeComponent();
         }
-        public void WriteLine(string text, Brush brush = null)
+        public void WriteLine(string text, Brush? brush = null)
         {
             if(brush == null)
             {

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
@@ -36,6 +37,9 @@ using Prism.Commands;
 using static System.Net.Mime.MediaTypeNames;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using static Microsoft.WindowsAPICodePack.Shell.PropertySystem.SystemProperties.System;
+#pragma warning disable CS8629
+#pragma warning disable CS8625
+#pragma warning disable CS8618
 /*
 TODO:
     Create option to get image type from magic number instead of extension.
@@ -150,6 +154,8 @@ namespace Picture_Sorter_v_2_0_0_0
         public bool progressCalculating = false;
         public bool workerBusy = false;
         public List<BrushedLog> logBuffer = new List<BrushedLog>();
+        public int threadCount = 10;
+        public int workingThreadAmount = 0;
 
         public struct Month
         {
@@ -182,6 +188,27 @@ namespace Picture_Sorter_v_2_0_0_0
                 year = _year;
             }
         }
+
+        public struct ThreadProgress
+        {
+            public int threadID;
+            public string workingPathCopy;
+            public string workingPathPaste;
+            public string workingFileCopy;
+            public string workingFilePaste;
+            public string status;
+            public bool isEmpty;
+
+            public override string ToString()
+            {
+                if (isEmpty)
+                    return "Empty Thread";
+                return $"Thread: {threadID.ToString()}\nStatus: {status}\nCopying Path: \"{workingPathCopy}\"\nCopying File: \"{workingFileCopy}\"\nDestinaition Path: \"{workingPathPaste}\"\nDestination File Name: \"{workingFilePaste}\"\n========================";
+            }
+        }
+
+        public ThreadProgress[] workingThreads;
+        public bool[] availableWorkingThreads;
 
         public Month[] months = new Month[]
         {
@@ -281,6 +308,12 @@ namespace Picture_Sorter_v_2_0_0_0
         }
         private async void Worker_DoWork()
         {
+            workingThreads = new ThreadProgress[threadCount];
+            for(int i = 0; i<threadCount; i++)
+            {
+                workingThreads[i].isEmpty = true;
+            }
+            availableWorkingThreads = Enumerable.Repeat(true,threadCount).ToArray();
             workerBusy = true;
             progressCalculating = true;
             sharedProgress = 0;
@@ -310,7 +343,7 @@ namespace Picture_Sorter_v_2_0_0_0
                 {
                     long now = Environment.TickCount;
                     Debug.WriteLine("THREAD : " + Thread.CurrentThread.ManagedThreadId);
-                    if (now - lastUpdate > 50) // ~20 fps max
+                    if (now - lastUpdate > 50)
                     {
                         lastUpdate = now;
                         UI_Updates++;
@@ -457,58 +490,6 @@ namespace Picture_Sorter_v_2_0_0_0
                         pathListsByMonth[date.Month - 1].paths.Add(absoluteCurrentFilePaths[i]);
                     }
 
-
-
-                    //for (int i = 0; i < pathListsByMonth.Length; i++)
-                    //{
-                    //    WriteLineGeneral("Month: " + months[i].name);
-                    //    pathListsByMonth[i].paths = new List<string>();
-                    //    for (int k = 0; k < absoluteCurrentFilePaths.Length; k++)
-                    //    {
-                    //        if (processedIndexes.Contains(k))
-                    //        {
-                    //            continue;
-                    //        }
-                    //        DateTime imageMetadataRead;
-                    //        DateTime date;
-                    //        try
-                    //        {
-
-                    //            var directories = ImageMetadataReader.ReadMetadata(absoluteCurrentFilePaths[k]);
-                    //            var subIfdDirectory = directories.OfType<ExifSubIfdDirectory>().FirstOrDefault();
-                    //            var dateTime = subIfdDirectory?.GetDescription(ExifDirectoryBase.TagDateTimeOriginal);
-
-                    //            if (DateTime.TryParseExact(dateTime, "yyyy:MM:dd HH:mm:ss",
-                    //                System.Globalization.CultureInfo.InvariantCulture,
-                    //                System.Globalization.DateTimeStyles.None, out imageMetadataRead) && dateTime != String.Empty)
-                    //            {
-                    //                date = imageMetadataRead;
-                    //                WriteLineGeneral($"Recovered Metadata Successfuly");
-                    //            }
-                    //            else
-                    //            {
-                    //                date = metadataType == "Created" ? File.GetCreationTime(filePaths[i]) : metadataType == "Modified" ? File.GetLastWriteTime(filePaths[i]) : throw new Exception("Metadata type was empty!");
-                    //                WriteLineGeneral($"Couldn't Parse Metadata");
-                    //            }
-                    //        }
-                    //        catch (ImageProcessingException)
-                    //        {
-                    //            WriteLineGeneral($"Couldn't get metadata from file as a image. Assuming it is not an image.", Brushes.Yellow);
-                    //            date = metadataType == "Created" ? File.GetCreationTime(filePaths[i]) : metadataType == "Modified" ? File.GetLastWriteTime(filePaths[i]) : throw new Exception("Metadata type was empty!");
-                    //        }
-
-                    //        if (date.Month == months[i].number)
-                    //        {
-                    //            WriteLineGeneral("File Path: " + absoluteCurrentFilePaths[k]);
-                    //            WriteLineGeneral("File Name: " + System.IO.Path.GetFileName(absoluteCurrentFilePaths[k]));
-                    //            pathListsByMonth[i].paths.Add(absoluteCurrentFilePaths[k]);
-                    //            processedIndexes.Add(k);
-                    //        }
-                    //    }
-                    //    WriteLineGeneral("Computed Entries: " + pathListsByMonth[i].paths.Count);
-                    //}
-
-
                     logBuffer.Add(new BrushedLog() { content = $"-----------------Begining Copy Phase-----------------" });
                     logBuffer.Add(new BrushedLog() { content = $"Sorting By Variance of the Laplacia: {sortByVarainceOfLaplaciaChecked}" });
                     if (sortByVarainceOfLaplaciaChecked)
@@ -544,7 +525,7 @@ namespace Picture_Sorter_v_2_0_0_0
                             System.IO.Directory.CreateDirectory(destinationPathTextBoxText + "\\" + currentYear.ToString() + "\\" + months[i].name);
                         }
 
-                        var semaphore = new SemaphoreSlim(30);
+                        var semaphore = new SemaphoreSlim(threadCount);
                         List<System.Threading.Tasks.Task> tasks = new List<System.Threading.Tasks.Task>();
 
                         for (int d = 0; d < pathListsByMonth[i].paths.Count; d++)
@@ -555,11 +536,26 @@ namespace Picture_Sorter_v_2_0_0_0
 
                             tasks.Add(System.Threading.Tasks.Task.Run(async () =>
                             {
-
                                 int semaphoreCount;
                                 await semaphore.WaitAsync();
+                                ThreadProgress threadProgress = new ThreadProgress();
+                                int threadProgressIndex = 0;
+                                threadProgressIndex = Array.FindIndex(availableWorkingThreads, val => val);
+                                availableWorkingThreads[threadProgressIndex] = false;
+                                workingThreads[threadProgressIndex] = threadProgress;
+
+                                
                                 try
                                 {
+                                    workingThreads[threadProgressIndex].threadID = Environment.CurrentManagedThreadId;
+                                    workingThreads[threadProgressIndex].workingPathCopy = "undefined";
+                                    workingThreads[threadProgressIndex].workingPathPaste = "undefined";
+                                    workingThreads[threadProgressIndex].workingFileCopy = "undefined";
+                                    workingThreads[threadProgressIndex].workingFilePaste = "undefined";
+                                    workingThreads[threadProgressIndex].status = "Calculating..";
+                                    workingThreads[threadProgressIndex].isEmpty = false;
+                                    workingThreadAmount++;
+
                                     List<BrushedLog> brushedLogs = new List<BrushedLog>();
                                     brushedLogs.Add(new BrushedLog { content = "_________FILE_________" });
                                     sharedProgress = (int)Math.Ceiling(progress) <= 100 ? (int)Math.Ceiling(progress) : 100;
@@ -573,8 +569,12 @@ namespace Picture_Sorter_v_2_0_0_0
                                     bool isUnsupportedImage = unsuportedImageExtensions.Any(s => s.Equals(System.IO.Path.GetExtension(from), StringComparison.OrdinalIgnoreCase));
                                     bool isBlurry = false;
 
+                                    workingThreads[threadProgressIndex].workingPathCopy = System.IO.Path.GetDirectoryName(from) ?? throw new NullReferenceException();
+                                    workingThreads[threadProgressIndex].workingPathCopy = System.IO.Path.GetFileName(from);
+
                                     if (sortByVarainceOfLaplaciaChecked)
                                     {
+                                        workingThreads[threadProgressIndex].status = "Determining Blurriness...";
                                         Stopwatch stopwatch = Stopwatch.StartNew();
                                         if (isImage)
                                         {
@@ -607,6 +607,7 @@ namespace Picture_Sorter_v_2_0_0_0
                                                 using (MagickImage imagePNG = new MagickImage(image))
                                                 {
                                                     imagePNG.Format = MagickFormat.Jpeg;
+                                                    imagePNG.Quality = 85;
                                                     var width = imagePNG.Width;
                                                     var height = imagePNG.Height;
                                                     finalized = imagePNG.ToByteArray(); // Note: Optimize this
@@ -644,6 +645,9 @@ namespace Picture_Sorter_v_2_0_0_0
                                         isBlurry = false;
                                     }
                                     string to = destinationPathTextBoxText + "\\" + currentYear.ToString() + "\\" + months[icapture].name + "\\" + (sortByVarainceOfLaplaciaChecked ? (isImage | isUnsupportedImage ? (isBlurry ? "Blurry\\" : "Clear\\") : "") : "") + System.IO.Path.GetFileName(pathListsByMonth[icapture].paths[k]);
+                                    
+                                    workingThreads[threadProgressIndex].status = "Copying File...";
+
                                     Stopwatch copyStopwatch = Stopwatch.StartNew();
                                     if (!File.Exists(to))
                                     {
@@ -659,7 +663,7 @@ namespace Picture_Sorter_v_2_0_0_0
                                     {
                                         if (renameDuplicates)
                                         {
-                                            string toRootPath = System.IO.Path.GetDirectoryName(to);
+                                            string toRootPath = System.IO.Path.GetDirectoryName(to) ?? throw new NullReferenceException();
 
                                             int count = 0;
                                             while (File.Exists(toRootPath + "\\" + System.IO.Path.GetFileNameWithoutExtension(pathListsByMonth[icapture].paths[k]) + $"({count})" + System.IO.Path.GetExtension(pathListsByMonth[icapture].paths[k])))
@@ -667,6 +671,8 @@ namespace Picture_Sorter_v_2_0_0_0
                                                 count++;
                                             }
                                             to = toRootPath + "\\" + System.IO.Path.GetFileNameWithoutExtension(pathListsByMonth[icapture].paths[k]) + $"({count})" + System.IO.Path.GetExtension(pathListsByMonth[icapture].paths[k]);
+                                            workingThreads[threadProgressIndex].workingPathPaste = System.IO.Path.GetDirectoryName(to) ?? throw new NullReferenceException();
+                                            workingThreads[threadProgressIndex].workingFilePaste = System.IO.Path.GetFileName(to);
 
                                             brushedLogs.Add(new BrushedLog { content = $"Copying To: {to}" });
                                             brushedLogs.Add(new BrushedLog { content = $"Copy Size: {new System.IO.FileInfo(from).Length}" });
@@ -698,9 +704,17 @@ namespace Picture_Sorter_v_2_0_0_0
                                 catch (Exception ex)
                                 {
                                     Debug.WriteLine(ex);
+                                    exception = ex;
+                                    errored = true;
+                                    WriteLineGeneral(ex.ToString(), Brushes.Red);
+                                    Worker_RunWorkerCompleted();
+                                    return;
                                 }
                                 finally
                                 {
+                                    workingThreads[threadProgressIndex].isEmpty = true;
+                                    availableWorkingThreads[threadProgressIndex] = true;
+                                    workingThreadAmount--;
                                     semaphoreCount = semaphore.Release();
                                 }
                             }));
@@ -799,13 +813,24 @@ namespace Picture_Sorter_v_2_0_0_0
         private void Sort_Click(object sender, RoutedEventArgs e)
         {
             log.writeToDebug = false;
+            PerformanceCounter cpuCounter;
+            PerformanceCounter ramCounter;
+            PerformanceCounter diskCounter;
 
+            cpuCounter = new PerformanceCounter("Processor", "% Processor Time", "_Total");
+            ramCounter = new PerformanceCounter("Memory", "Available MBytes");
+            diskCounter = new PerformanceCounter("PhysicalDisk", "% Disk Time", "_Total");
             progressUpdater.Tick += (e1,e2) =>
             {
                 processingForm.Progress.IsIndeterminate = false;
                 processingForm.Progress.Value = sharedProgress;
                 processingForm.Title = $"Progress: {sharedProgress.ToString()}%";
-                processingForm.Label.Text = $"Progress precentage: {sharedProgress.ToString()}%\nCopying file: {currentFileBeingCopied}\nCurrent copying directory: {currentFileBeingCopiedPath}\nCurrent working directory: {currentWorkingDirectory}";
+                processingForm.Label.Text = $"Progress precentage: {sharedProgress.ToString()}%\n" +
+                $"Working Threads: {workingThreadAmount}\n" +
+                $"CPU Usage: {cpuCounter.NextValue()}%\n" +
+                $"Memory Usage: {ramCounter.NextValue()} MB\n" +
+                $"Disk Usage: {diskCounter.NextValue()}%";
+                processingForm.ThreadInfo.Text = $"========================\n" + $"{string.Join("\n", workingThreads.Select(s => s.ToString()))}";
             };
 
             loggerUpdater.Tick += UpdateLiveLogger;
@@ -1097,6 +1122,18 @@ namespace Picture_Sorter_v_2_0_0_0
                     e.Cancel = true;
                 }
             }
+        }
+
+        private void HideShowAdvancedSettings(object sender, RoutedEventArgs e)
+        {
+            if(Debug_TabItem.Visibility == Visibility.Visible)
+            {
+                Debug_TabItem.Visibility = Visibility.Collapsed;
+            } else
+            {
+                Debug_TabItem.Visibility = Visibility.Visible;
+            }
+
         }
     }
 }
