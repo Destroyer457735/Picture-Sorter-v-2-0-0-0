@@ -1,10 +1,13 @@
 ﻿using System;
+using System.Buffers;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
+using System.Runtime;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
@@ -37,17 +40,13 @@ using Prism.Commands;
 using static System.Net.Mime.MediaTypeNames;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using static Microsoft.WindowsAPICodePack.Shell.PropertySystem.SystemProperties.System;
+
 #pragma warning disable CS8629
 #pragma warning disable CS8625
 #pragma warning disable CS8618
 /*
 TODO:
-    Create option to get image type from magic number instead of extension.
-    Create option to get date from file name.
-    Add more icons to buttons.
-    Create live log viewer.
-    //Create option to rename file if duplicate is found.
-    //Create button to get variance of laplacian from image directly.
+    Add caching for sha256 and varinace threshold.
 */
 namespace Picture_Sorter_v_2_0_0_0
 {
@@ -83,7 +82,7 @@ namespace Picture_Sorter_v_2_0_0_0
         }
 
         [StructLayout(LayoutKind.Sequential, Pack = 1)]
-        public unsafe struct SettingsPreset
+        public unsafe struct SettingsPreset_1_0_0_0
         {
             public Byte512 Name;
             public Byte1024 UnsortedFilesPath;
@@ -101,11 +100,81 @@ namespace Picture_Sorter_v_2_0_0_0
             public double VarianceThreshold;
             public double VarianceMin;
             public double VarianceMax;
+
+            //public ushort MaxThreads;
+        }
+
+        public unsafe struct SettingsPreset
+        {
+            public byte[] Name;
+            public byte[] UnsortedFilesPath;
+            public byte[] DestinationPath;
+            public MetadataSortType sortType;
+
+            public bool DontCreateEmpties;
+            public bool RenameFileIfDuplicate;
+
+            public bool CreateLogFile;
+            public bool CreateLogViewer;
+
+            public bool UseImageMetadata;
+            public bool SortBlurryImages;
+            public double VarianceThreshold;
+            public double VarianceMin;
+            public double VarianceMax;
+
+            public int MaxThreads;
+
+            public byte[] ToByteArray(Binary.Endian endianness)
+            {
+                return Binary.SmartConvertByteArrayToBytes(Name, endianness)
+                    .Concat(Binary.SmartConvertByteArrayToBytes(UnsortedFilesPath, endianness))
+                    .Concat(Binary.SmartConvertByteArrayToBytes(DestinationPath,endianness))
+                    .Concat([(byte)sortType])
+                    .Concat(Binary.ConvertBoolArrayToByteArray(new bool[6] { DontCreateEmpties, RenameFileIfDuplicate, CreateLogFile, CreateLogViewer, UseImageMetadata, SortBlurryImages }))
+                    .Concat(Binary.ConvertValueToBytes(VarianceThreshold, endianness))
+                    .Concat(Binary.ConvertValueToBytes(VarianceMin, endianness))
+                    .Concat(Binary.ConvertValueToBytes(VarianceMax, endianness))
+                    .Concat(Binary.ConvertValueToBytes(MaxThreads, endianness)).ToArray();
+            }
+
+            public void ReadFromLegacyVersion(SettingsPreset_1_0_0_0 preset)
+            {
+                this.Name = new byte[512];
+                for(int i = 0; i<512; i++)
+                    this.Name[i] = preset.Name[i];
+
+                this.UnsortedFilesPath = new byte[1024];
+                for (int i = 0; i < 1024; i++)
+                    this.UnsortedFilesPath[i] = preset.UnsortedFilesPath[i];
+
+                this.DestinationPath = new byte[1024];
+                for (int i = 0; i < 1024; i++)
+                    this.DestinationPath[i] = preset.DestinationPath[i];
+
+                this.sortType = preset.sortType;
+
+                this.DontCreateEmpties = preset.DontCreateEmpties == 1 ? true : false;
+                this.RenameFileIfDuplicate = preset.RenameFileIfDuplicate == 1 ? true : false;
+
+                this.CreateLogFile = preset.CreateLogFile == 1 ? true : false;
+                this.CreateLogViewer = preset.CreateLogViewer == 1 ? true : false;
+
+                this.UseImageMetadata = preset.UseImageMetadata == 1 ? true : false;
+                this.VarianceThreshold = preset.VarianceThreshold;
+                this.VarianceMin = preset.VarianceMin;
+                this.VarianceMax = preset.VarianceMax;
+            }
         }
 
         private void NumberValidationTextBox(object sender, TextCompositionEventArgs e)
         {
             Regex regex = new Regex("[^0-9.]+");
+            e.Handled = regex.IsMatch(e.Text);
+        }
+        private void IntValidationTextBox(object sender, TextCompositionEventArgs e)
+        {
+            Regex regex = new Regex("[^0-9]+");
             e.Handled = regex.IsMatch(e.Text);
         }
 
@@ -156,6 +225,7 @@ namespace Picture_Sorter_v_2_0_0_0
         public List<BrushedLog> logBuffer = new List<BrushedLog>();
         public int threadCount = 10;
         public int workingThreadAmount = 0;
+        public bool stvcachingEnabled = true;
 
         public struct Month
         {
@@ -328,9 +398,10 @@ namespace Picture_Sorter_v_2_0_0_0
             IProgress<int> progressPrecentage = new Progress<int>();
             int UI_Updates = 0;
             long lastUpdate = 0L;
+            List<App.ShaToVarianceCacheEntry> newStvCacheEntries = new List<App.ShaToVarianceCacheEntry>();
 
-            this.Dispatcher.Invoke(() =>
-            {
+            //this.Dispatcher.Invoke(() =>
+            //{
                 copyPathTextBoxText = CopyPathTextBox.Text;
                 destinationPathTextBoxText = DestinationPathTextBox.Text;
                 metadataType = metadataTypeDropdown.Text;
@@ -353,7 +424,7 @@ namespace Picture_Sorter_v_2_0_0_0
                         processingForm.Label.Text = $"Progress precentage: {value.ToString()}%\nCopying file: {currentFileBeingCopied}\nCurrent copying directory: {currentFileBeingCopiedPath}\nCurrent working directory: {currentWorkingDirectory}";
                     }
                 });
-            });
+            //});
             try
             {
                 logBuffer.Add(new BrushedLog() { content = "===================================NEW SORT INITALIZED===================================" });
@@ -361,18 +432,21 @@ namespace Picture_Sorter_v_2_0_0_0
                 {
                     logBuffer.Add(new BrushedLog() { content = "Error : Copy path was empty. Ending." });
                     emptyCopyPath = true;
+                    Worker_RunWorkerCompleted();
                     return;
                 }
                 if (destinationPathTextBoxText == "" || destinationPathTextBoxText == null)
                 {
                     logBuffer.Add(new BrushedLog() { content = "Error : Destination path was empty. Ending." });
                     emptyPastePath = true;
+                    Worker_RunWorkerCompleted();
                     return;
                 }
                 if (metadataType == "")
                 {
                     logBuffer.Add(new BrushedLog() { content = "Error : Metadata type was not selected. Ending." });
                     emptyMetadataType = true;
+                    Worker_RunWorkerCompleted();
                     return;
                 }
                 logBuffer.Add(new BrushedLog() { content = "-----------------Sorting Files Into Seperate Years-----------------" });
@@ -403,29 +477,29 @@ namespace Picture_Sorter_v_2_0_0_0
                             System.Globalization.DateTimeStyles.None, out imageMetadataRead) && dateTime != String.Empty)
                         {
                             date = imageMetadataRead;
-                            logBuffer.Add(new BrushedLog() { content = $"Recovered Metadata Successfuly" });
+                            //logBuffer.Add(new BrushedLog() { content = $"Recovered Metadata Successfuly" });
                         }
                         else
                         {
                             date = metadataType == "Created" ? File.GetCreationTime(filePaths[i]) : metadataType == "Modified" ? File.GetLastWriteTime(filePaths[i]) : throw new Exception("Metadata type was empty!");
-                            logBuffer.Add(new BrushedLog() { content = $"Couldn't Parse Metadata" });
+                            //logBuffer.Add(new BrushedLog() { content = $"Couldn't Parse Metadata" });
                         }
                     }
                     catch (ImageProcessingException)
                     {
-                        WriteLineGeneral($"Couldn't get metadata from file as a image. Assuming it is not an image.", Brushes.Yellow);
+                        //logBuffer.Add(new BrushedLog() { content = $"Couldn't get metadata from file as a image. Assuming it is not an image.", brush = Brushes.Yellow });
                         date = metadataType == "Created" ? File.GetCreationTime(filePaths[i]) : metadataType == "Modified" ? File.GetLastWriteTime(filePaths[i]) : throw new Exception("Metadata type was empty!");
                     }
                     currentYear = date.Year;
                     if (!foundYears.Contains(currentYear))
                     {
-                        logBuffer.Add(new BrushedLog() { content = $"Found item with different year: {currentYear} File name: {filePaths[i]}" });
+                        //logBuffer.Add(new BrushedLog() { content = $"Found item with different year: {currentYear} File name: {filePaths[i]}" });
                         currentFilePaths.Add(new List<string> { filePaths[i] });
                         foundYears.Add(currentYear);
                     }
                     else
                     {
-                        logBuffer.Add(new BrushedLog() { content = $"Current year: {currentYear} File name: {filePaths[i]}" });
+                        //logBuffer.Add(new BrushedLog() { content = $"Current year: {currentYear} File name: {filePaths[i]}" });
                         currentFilePaths[foundYears.IndexOf(currentYear)].Add(filePaths[i]);
                     }
                 }
@@ -474,7 +548,7 @@ namespace Picture_Sorter_v_2_0_0_0
                             }
                             catch (ImageProcessingException)
                             {
-                                WriteLineGeneral($"Couldn't get metadata from file as a image. Assuming it is not an image.", Brushes.Yellow);
+                                //WriteLineGeneral($"Couldn't get metadata from file as a image. Assuming it is not an image.", Brushes.Yellow);
                                 date = metadataType == "Created" ? File.GetCreationTime(absoluteCurrentFilePaths[i]) : metadataType == "Modified" ? File.GetLastWriteTime(absoluteCurrentFilePaths[i]) : throw new Exception("Metadata type was empty!");
                             }
                         }
@@ -576,66 +650,106 @@ namespace Picture_Sorter_v_2_0_0_0
                                     {
                                         workingThreads[threadProgressIndex].status = "Determining Blurriness...";
                                         Stopwatch stopwatch = Stopwatch.StartNew();
-                                        if (isImage)
+                                        bool stvMatch = false;
+                                        if((isImage || isUnsupportedImage)&&stvcachingEnabled)
                                         {
-                                            try
+                                            using var stream = File.OpenRead(from);
+                                            byte[] sha256 = SHA256.HashData(stream);
+                                            stvMatch = App.stvCache.Any(v => ((Span<byte>)v.hash).ToArray().SequenceEqual(sha256));
+                                            if (stvMatch)
                                             {
-                                                brushedLogs.Add(new BrushedLog { content = "File is Cv2 supported" });
-                                                Mat img = Cv2.ImRead(from, ImreadModes.ReducedGrayscale2);
-                                                double variance = Variance(img);
-                                                brushedLogs.Add(new BrushedLog { content = "Variance of Laplacian: " + variance.ToString() });
+                                                int index = Array.FindIndex(App.stvCache, v => ((Span<byte>)v.hash).ToArray().SequenceEqual(sha256));
+                                                double variance = App.stvCache[index].variance;
                                                 if (variance < trueVarianceValue)
                                                     isBlurry = true;
                                                 else
                                                     isBlurry = false;
                                             }
-                                            catch (Exception exception)
-                                            {
-                                                isImage = false;
-                                                brushedLogs.Add(new BrushedLog { content = "Failed to process image! Setting \"isImage\" and \"isUnsupportedImage\" to false.", brush = Brushes.Red });
-                                                brushedLogs.Add(new BrushedLog { content = "Error: ", brush = Brushes.Red });
-                                                brushedLogs.Add(new BrushedLog { content = exception.ToString(), brush = Brushes.Red });
-                                            }
                                         }
-                                        else if (isUnsupportedImage)
+                                        if (!stvMatch)
                                         {
-                                            try
+                                            if (isImage)
                                             {
-                                                brushedLogs.Add(new BrushedLog { content = "File is Cv2 Unsupported. Converting to byte array..." });
-                                                byte[] image = File.ReadAllBytes(from);
-                                                byte[] finalized;
-                                                using (MagickImage imagePNG = new MagickImage(image))
+                                                try
                                                 {
-                                                    imagePNG.Format = MagickFormat.Jpeg;
-                                                    imagePNG.Quality = 85;
-                                                    var width = imagePNG.Width;
-                                                    var height = imagePNG.Height;
-                                                    finalized = imagePNG.ToByteArray(); // Note: Optimize this
-                                                    if (finalized == null)
-                                                        throw new NullReferenceException();
+                                                    brushedLogs.Add(new BrushedLog { content = "File is Cv2 supported" });
+                                                    Mat img = Cv2.ImRead(from, ImreadModes.ReducedGrayscale2);
+                                                    double variance = Variance(img);
+                                                    brushedLogs.Add(new BrushedLog { content = "Variance of Laplacian: " + variance.ToString() });
+                                                    if (variance < trueVarianceValue)
+                                                        isBlurry = true;
+                                                    else
+                                                        isBlurry = false;
+                                                    if (stvcachingEnabled)
+                                                    {
+                                                        using var stream = File.OpenRead(from);
+                                                        byte[] sha256 = SHA256.HashData(stream);
+                                                        App.Byte32 sha256inline = new App.Byte32();
+                                                        sha256.AsSpan().CopyTo(sha256inline);
+
+                                                        newStvCacheEntries.Add(new App.ShaToVarianceCacheEntry { hash = sha256inline, variance = variance });
+                                                    }
                                                 }
-                                                brushedLogs.Add(new BrushedLog { content = "Converted Succesfuly" });
-                                                Mat img = Cv2.ImDecode(finalized, ImreadModes.ReducedGrayscale2);
-                                                //Cv2.ImShow(currentFileBeingCopied, img);
-                                                //System.Windows.MessageBox.Show("Continue?");
-                                                double variance = Variance(img);
-                                                brushedLogs.Add(new BrushedLog { content = "Variance of Laplacian: " + variance.ToString() });
-                                                if (variance < trueVarianceValue)
-                                                    isBlurry = true;
-                                                else
-                                                    isBlurry = false;
+                                                catch (Exception exception)
+                                                {
+                                                    isImage = false;
+                                                    brushedLogs.Add(new BrushedLog { content = "Failed to process image! Setting \"isImage\" and \"isUnsupportedImage\" to false.", brush = Brushes.Red });
+                                                    brushedLogs.Add(new BrushedLog { content = "Error: ", brush = Brushes.Red });
+                                                    brushedLogs.Add(new BrushedLog { content = exception.ToString(), brush = Brushes.Red });
+                                                }
                                             }
-                                            catch (Exception exception)
+                                            else if (isUnsupportedImage)
                                             {
-                                                isImage = false;
-                                                brushedLogs.Add(new BrushedLog { content = "Failed to process image! Setting \"isImage\" and \"isUnsupportedImage\" to false." });
-                                                brushedLogs.Add(new BrushedLog { content = "Error: " });
-                                                brushedLogs.Add(new BrushedLog { content = exception.ToString() });
+                                                byte[] finalized;
+                                                try
+                                                {
+                                                    brushedLogs.Add(new BrushedLog { content = "File is Cv2 Unsupported. Converting to byte array..." });
+                                                    Stream image = File.OpenRead(from);
+                                                    uint width;
+                                                    uint height;
+                                                    using (MagickImage imagePNG = new MagickImage(image))
+                                                    {
+                                                        imagePNG.Format = MagickFormat.Bgra;
+                                                        imagePNG.Quality = 20;
+                                                        width = imagePNG.Width;
+                                                        height = imagePNG.Height;
+                                                        finalized = ArrayPool<byte>.Shared.Rent((int)(imagePNG.Width * imagePNG.Height * imagePNG.ChannelCount));
+                                                        finalized = imagePNG.ToByteArray(); // Note: Optimize this
+                                                        if (finalized == null)
+                                                            throw new NullReferenceException();
+                                                    }
+                                                    brushedLogs.Add(new BrushedLog { content = "Converted Succesfuly" });
+                                                    Mat img = Mat.FromPixelData((int)height, (int)width, MatType.CV_8UC3, finalized);
+                                                    //Cv2.ImShow(currentFileBeingCopied, img);
+                                                    //System.Windows.MessageBox.Show("Continue?");
+                                                    double variance = Variance(img);
+                                                    brushedLogs.Add(new BrushedLog { content = "Variance of Laplacian: " + variance.ToString() });
+                                                    if (variance < trueVarianceValue)
+                                                        isBlurry = true;
+                                                    else
+                                                        isBlurry = false;
+                                                    if (stvcachingEnabled)
+                                                    {
+                                                        using var stream = File.OpenRead(from);
+                                                        byte[] sha256 = SHA256.HashData(stream);
+                                                        App.Byte32 sha256inline = new App.Byte32();
+                                                        sha256.AsSpan().CopyTo(sha256inline);
+
+                                                        newStvCacheEntries.Add(new App.ShaToVarianceCacheEntry { hash = sha256inline, variance = variance });
+                                                    }
+                                                }
+                                                catch (Exception exception)
+                                                {
+                                                    isImage = false;
+                                                    brushedLogs.Add(new BrushedLog { content = "Failed to process image! Setting \"isImage\" and \"isUnsupportedImage\" to false.", brush = Brushes.Red });
+                                                    brushedLogs.Add(new BrushedLog { content = "Error: ", brush = Brushes.Red });
+                                                    brushedLogs.Add(new BrushedLog { content = exception.ToString(), brush = Brushes.Red });
+                                                }
                                             }
-                                        }
-                                        else
-                                        {
-                                            brushedLogs.Add(new BrushedLog { content = "File is not an image", brush = Brushes.Aqua });
+                                            else
+                                            {
+                                                brushedLogs.Add(new BrushedLog { content = "File is not an image", brush = Brushes.Aqua });
+                                            }
                                         }
                                         stopwatch.Stop();
                                         brushedLogs.Add(new BrushedLog { content = $"Calculation time: {stopwatch.Elapsed} " });
@@ -684,7 +798,7 @@ namespace Picture_Sorter_v_2_0_0_0
                                         }
                                         else
                                         {
-                                            WriteLineGeneral("Conflicting File Found: " + destinationPathTextBoxText + "\\" + months[icapture].name + "\\" + System.IO.Path.GetFileName(pathListsByMonth[icapture].paths[k]), Brushes.Yellow);
+                                            //WriteLineGeneral("Conflicting File Found: " + destinationPathTextBoxText + "\\" + months[icapture].name + "\\" + System.IO.Path.GetFileName(pathListsByMonth[icapture].paths[k]), Brushes.Yellow);
                                             foundConflictingDestinationPath = true;
                                         }
                                     }
@@ -706,7 +820,7 @@ namespace Picture_Sorter_v_2_0_0_0
                                     Debug.WriteLine(ex);
                                     exception = ex;
                                     errored = true;
-                                    WriteLineGeneral(ex.ToString(), Brushes.Red);
+                                    //WriteLineGeneral(ex.ToString(), Brushes.Red);
                                     Worker_RunWorkerCompleted();
                                     return;
                                 }
@@ -720,10 +834,16 @@ namespace Picture_Sorter_v_2_0_0_0
                             }));
                         };
                         await System.Threading.Tasks.Task.WhenAll(tasks);
+                        tasks.Clear();
+                        semaphore.Dispose();
+                        GC.Collect();
+                        GC.WaitForPendingFinalizers();
+                        GC.Collect();
                     }
                 }
                 //System.Windows.Forms.MessageBox.Show(UI_Updates.ToString());
                 //UpdateProgress(100);
+                App.stvCache = App.stvCache.Concat(newStvCacheEntries).ToArray();
                 Worker_RunWorkerCompleted();
             }
             catch (Exception error)
@@ -753,6 +873,13 @@ namespace Picture_Sorter_v_2_0_0_0
             ProgressBar.isClosable = false;
             mainStopwatch.Stop();
             //Mouse.OverrideCursor = null;
+            GCSettings.LargeObjectHeapCompactionMode = GCLargeObjectHeapCompactionMode.CompactOnce;
+            GC.Collect(2, GCCollectionMode.Forced, blocking: true, compacting: true);
+            GC.WaitForPendingFinalizers();
+
+            Process.GetCurrentProcess().MinWorkingSet = Process.GetCurrentProcess().MinWorkingSet;
+
+            App.SaveCache();
             WriteLineGeneral("===================================SORT END===================================");
             WriteLineGeneral($"Elapsed Time: {mainStopwatch.Elapsed}");
             if (foundConflictingDestinationPath)
@@ -780,6 +907,11 @@ namespace Picture_Sorter_v_2_0_0_0
                 //statusMainLabel.Text = "Empty Destination Path";
                 WriteLineGeneral("Status: Empty Destination Path", Brushes.Magenta);
                 System.Windows.Forms.MessageBox.Show("Please enter a destination path.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            else if (emptyMetadataType)
+            {
+                WriteLineGeneral("Status: Empty Metadata Type", Brushes.Magenta);
+                System.Windows.Forms.MessageBox.Show("Please enter a value in metadata source.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             else
             {
@@ -856,6 +988,7 @@ namespace Picture_Sorter_v_2_0_0_0
                 foundConflictingDestinationPath = false;
                 emptyCopyPath = false;
                 emptyPastePath = false;
+                emptyMetadataType = false;
                 processingForm = new ProgressBar();
                 processingForm.Progress.IsIndeterminate = true;
                 ScaleTransform transform = new ScaleTransform();
@@ -883,20 +1016,13 @@ namespace Picture_Sorter_v_2_0_0_0
             {
                 SettingPresetItem preset = new SettingPresetItem();
                 SettingsPreset presetData = new SettingsPreset();
-                byte[] UnsortedPathData = Encoding.UTF8.GetBytes(CopyPathTextBox.Text);
-                for (int i = 0; i<1024; i++)
-                {
-                    presetData.UnsortedFilesPath[i] = (UnsortedPathData.Length - 1 < i ? (byte)0x00 : UnsortedPathData[i]);
-                }
 
-                byte[] SortedPathData = Encoding.UTF8.GetBytes(DestinationPathTextBox.Text);
-                for (int i = 0; i < 1024; i++)
-                {
-                    presetData.DestinationPath[i] = (SortedPathData.Length - 1 < i ? (byte)0x00 : SortedPathData[i]);
-                }
+                presetData.UnsortedFilesPath = Encoding.UTF8.GetBytes(CopyPathTextBox.Text);
 
-                presetData.DontCreateEmpties = (bool)dontCreateEmptiesBool.IsChecked ? (byte)1 : (byte)0;
-                presetData.RenameFileIfDuplicate = (bool)renameIfDuplicateFound.IsChecked ? (byte)1 : (byte)0;
+                presetData.DestinationPath = Encoding.UTF8.GetBytes(DestinationPathTextBox.Text);
+
+                presetData.DontCreateEmpties = (bool)dontCreateEmptiesBool.IsChecked;
+                presetData.RenameFileIfDuplicate = (bool)renameIfDuplicateFound.IsChecked;
 
                 if (Enum.TryParse(metadataTypeDropdown.Text, true, out MetadataSortType sortType))
                     presetData.sortType = sortType;
@@ -906,11 +1032,11 @@ namespace Picture_Sorter_v_2_0_0_0
                     return;
                 }
 
-                presetData.CreateLogFile = (bool)createLogFileBool.IsChecked ? (byte)1 : (byte)0;
-                presetData.CreateLogViewer = (bool)liveLoggingBool.IsChecked ? (byte)1 : (byte)0;
+                presetData.CreateLogFile = (bool)createLogFileBool.IsChecked;
+                presetData.CreateLogViewer = (bool)liveLoggingBool.IsChecked;
 
-                presetData.UseImageMetadata = (bool)recieveImageMetadata.IsChecked ? (byte)1 : (byte)0;
-                presetData.SortBlurryImages = (bool)sortByVarianceOfLaplacia.IsChecked ? (byte)1 : (byte)0;
+                presetData.UseImageMetadata = (bool)recieveImageMetadata.IsChecked;
+                presetData.SortBlurryImages = (bool)sortByVarianceOfLaplacia.IsChecked;
                 presetData.VarianceThreshold = varianceThresoldSlider.Value;
 
                 if (double.TryParse(varianceThresholdMin.Text, out double min))
@@ -928,7 +1054,10 @@ namespace Picture_Sorter_v_2_0_0_0
                     return;
                 }
 
+                presetData.MaxThreads = threadCount;
+
                 preset.presetData = presetData;
+                preset.RefreshData();
                 preset.Margin = new Thickness(5, 0, 0, 0);
 
                 StackPanel_Presets.Children.Add(preset);
@@ -944,7 +1073,7 @@ namespace Picture_Sorter_v_2_0_0_0
             }
         }
 
-        private void SavePresetsFromMemoryToDisk(object sender, RoutedEventArgs e)
+        private void SavePresetsFromMemoryToDisk_READERVERSION_1_0_0_0(object sender, RoutedEventArgs e)
         {
             DebugLogger.Log.LogFile logger = new DebugLogger.Log.LogFile();
             App.liveLogger.ClearConsole();
@@ -976,6 +1105,48 @@ namespace Picture_Sorter_v_2_0_0_0
                 WriteLineGeneralToLogger("Finished with code 0 (0x0)", ref logger);
                 System.Windows.Forms.MessageBox.Show("Saved presets to disk successfuly!", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
             } catch (Exception ex)
+            {
+                WriteLineGeneralToLogger($"[ERROR] {ex}", ref logger, Brushes.Red);
+            }
+        }
+        private void SavePresetsFromMemoryToDisk(object sender, RoutedEventArgs e)
+        {
+            DebugLogger.Log.LogFile logger = new DebugLogger.Log.LogFile();
+            App.liveLogger.ClearConsole();
+            WriteLineGeneralToLogger("Saving presets to disk...", ref logger);
+            try
+            {
+                Binary.BinDataSet data = new Binary.BinDataSet();
+                data.header = App.presetBinaryHeader;
+                data.versionCustom = App.presetReaderVersion;
+
+                List<SettingsPreset> allPresets = new List<SettingsPreset>();
+
+
+                WriteLineGeneralToLogger("Loading all preset data to memory...", ref logger);
+                foreach (SettingPresetItem presetItem in StackPanel_Presets.Children)
+                {
+                    allPresets.Add(presetItem.presetData);
+                }
+
+                WriteLineGeneralToLogger("Converting to bytes...", ref logger);
+                List<byte> bytes = new List<byte>();
+                bytes.AddRange(Binary.ConvertValueToBytes(allPresets.Count,App.presetReaderEndianness));
+                foreach(SettingsPreset preset in allPresets)
+                {
+                    bytes.AddRange(preset.ToByteArray(App.presetReaderEndianness));
+                }
+
+                WriteLineGeneralToLogger("Adding data to dataset...", ref logger);
+                data.AddSection(App.presetsSection, bytes.ToArray(), true);
+                data.RefreshRVAs();
+                data.RefreshSizes();
+                data.WriteToDisk(App.presetFileLocation, App.presetReaderEndianness);
+
+                WriteLineGeneralToLogger("Finished with code 0 (0x0)", ref logger);
+                System.Windows.Forms.MessageBox.Show("Saved presets to disk successfuly!", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
             {
                 WriteLineGeneralToLogger($"[ERROR] {ex}", ref logger, Brushes.Red);
             }
@@ -1012,6 +1183,13 @@ namespace Picture_Sorter_v_2_0_0_0
             System.Windows.Controls.TextBox tb = (System.Windows.Controls.TextBox)sender;
             if (double.TryParse(tb.Text, out double result))
                 varianceThresoldSlider.Maximum = result;
+        }
+
+        private void maximumThreads_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            System.Windows.Controls.TextBox tb = (System.Windows.Controls.TextBox)sender;
+            if (int.TryParse(tb.Text, out int result))
+                threadCount = result;
         }
 
         private void SelectImageVariance_Click(object sender, RoutedEventArgs e)
@@ -1134,6 +1312,11 @@ namespace Picture_Sorter_v_2_0_0_0
                 Debug_TabItem.Visibility = Visibility.Visible;
             }
 
+        }
+
+        private void ClearCache_Click(object sender, RoutedEventArgs e)
+        {
+            App.ClearCache();
         }
     }
 }

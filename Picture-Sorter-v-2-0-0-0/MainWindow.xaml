@@ -24,10 +24,15 @@
             <DockPanel>
                 <DockPanel DockPanel.Dock="Top">
                     <Menu DockPanel.Dock="Top">
-                        <MenuItem Header="_Folders">
+                        <MenuItem Header="_File">
+                            <MenuItem Header="_Cache">
+                                <MenuItem Header="_Clear" Click="ClearCache_Click"/>
+                            </MenuItem>
+                        </MenuItem>
+                        <MenuItem Header="_Folder">
                             <MenuItem Header="_Select Unsorted Folder" Click="PickCopyPath_Click"/>
                             <MenuItem Header="_Select Destination Folder" Click="PickDestinationPath_Click"/>
-                            <MenuItem Header="_Sort Files"/>
+                            <MenuItem Header="_Sort Files" Click="Sort_Click"/>
                         </MenuItem>
                         <MenuItem Header="_Scale">
                             <MenuItem Header="_50%" Command="{Binding SetWindowScaleCommand}" CommandParameter="{StaticResource Scale50}"/>
@@ -217,6 +222,33 @@
                                     <Button x:Name="showLiveLogger" Content="Show Live Logger" Margin="10,10,10,0" Click="ShowLiveLogger_Click"/>
                                     <Button x:Name="hideLiveLogger" Content="Hide Live Logger" Margin="10,10,10,0" Click="HideLiveLogger_Click"/>
                                     <Button x:Name="clearLogger" Content="Clear Live Logger" Margin="10,10,10,0" Click="ClearLiveLogger_Click"/>
+                                </StackPanel>
+                            </TabItem>
+                            <TabItem x:Name="Advanced_TabItem">
+                                <TabItem.Header>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Image Height="auto" Width="16" Source="/Resources/Ico/SHIDI_FLIP3D.ico" />
+                                        <TextBlock Text="Advanced" Margin="5,0,0,0"/>
+                                    </StackPanel>
+                                </TabItem.Header>
+                                <StackPanel Margin="0,0,0,0" MinHeight="200" MinWidth="300">
+                                    <Expander Margin="10,0,20,0">
+                                        <Expander.Header>
+                                            <TextBlock Text="About"/>
+                                        </Expander.Header>
+                                        <TextBlock Background="LightGray">
+                                            <Run>This tab conatins advanced options for sorting.</Run>
+                                            <LineBreak/><LineBreak/>
+                                            <Run FontWeight="SemiBold">Maximum Threads:</Run>
+                                            <Run>Sets the maximum amount of threads</Run>
+                                            <LineBreak/>
+                                            <Run>the sorter may create.</Run>
+                                        </TextBlock>
+                                    </Expander>
+                                    <DockPanel Margin="10,10,10,10">
+                                        <TextBox x:Name="threadCountTextBox" HorizontalAlignment="Left" MaxWidth="50" MinWidth="50" Text="10" TextChanged="maximumThreads_TextChanged" PreviewTextInput="IntValidationTextBox"/>
+                                        <TextBlock Text="Maximum Threads" Height="18" Margin="10,0,0,0"/>
+                                    </DockPanel>
                                 </StackPanel>
                             </TabItem>
                         </TabControl>

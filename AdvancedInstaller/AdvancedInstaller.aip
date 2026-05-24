@@ -4,12 +4,12 @@
     <ROW Property="AI_BITMAP_DISPLAY_MODE" Value="0"/>
     <ROW Property="ALLUSERS" Value="1"/>
     <ROW Property="ARPCOMMENTS" Value="This installer database contains the logic and data required to install [|ProductName]." ValueLocId="*"/>
-    <ROW Property="ARPPRODUCTICON" Value="_.exe" Type="8"/>
+    <ROW Property="ARPPRODUCTICON" Value="PictureSorterv2000.exe" Type="8"/>
     <ROW Property="Manufacturer" Value="McKeeverStudios"/>
-    <ROW Property="ProductCode" Value="1033:{EE4560FF-0507-4AC4-BFD5-450144476AA8} " Type="16"/>
+    <ROW Property="ProductCode" Value="1033:{959B312B-3B5F-41C9-8C30-D1AD8A90B049} " Type="16"/>
     <ROW Property="ProductLanguage" Value="1033"/>
     <ROW Property="ProductName" Value="PictureSorter"/>
-    <ROW Property="ProductVersion" Value="2.2.1.0" Options="32"/>
+    <ROW Property="ProductVersion" Value="2.3.0.0" Options="32"/>
     <ROW Property="SecureCustomProperties" Value="OLDPRODUCTS;AI_NEWERPRODUCTFOUND"/>
     <ROW Property="UpgradeCode" Value="{35017BC6-E786-44C8-B6C1-E24F39780B26}"/>
     <ROW Property="WindowsType9X" MultiBuildValue="DefaultBuild:Windows 9x/ME" ValueLocId="-"/>
@@ -28,47 +28,46 @@
     <ROW Directory="DesktopFolder" Directory_Parent="TARGETDIR" DefaultDir="DESKTO~1|DesktopFolder" IsPseudoRoot="1"/>
     <ROW Directory="ProgramMenuFolder" Directory_Parent="TARGETDIR" DefaultDir="PROGRA~1|ProgramMenuFolder" IsPseudoRoot="1"/>
     <ROW Directory="TARGETDIR" DefaultDir="SourceDir"/>
-    <ROW Directory="_1_Dir" Directory_Parent="publish_Dir" DefaultDir="_1" DirectoryOptions="3"/>
-    <ROW Directory="lib_2_Dir" Directory_Parent="win_2_Dir" DefaultDir="lib" DirectoryOptions="3"/>
+    <ROW Directory="_1_Dir" Directory_Parent="APPDIR" DefaultDir="_1" DirectoryOptions="3"/>
+    <ROW Directory="lib_1_Dir" Directory_Parent="win_1_Dir" DefaultDir="lib" DirectoryOptions="3"/>
     <ROW Directory="lib_Dir" Directory_Parent="win_Dir" DefaultDir="lib" DirectoryOptions="3"/>
-    <ROW Directory="linuxarm64_2_Dir" Directory_Parent="runtimes_2_Dir" DefaultDir="LINUX-~1|linux-arm64" DirectoryOptions="3"/>
+    <ROW Directory="linuxarm64_1_Dir" Directory_Parent="runtimes_1_Dir" DefaultDir="LINUX-~1|linux-arm64" DirectoryOptions="3"/>
     <ROW Directory="linuxarm64_Dir" Directory_Parent="runtimes_Dir" DefaultDir="LINUX-~1|linux-arm64" DirectoryOptions="3"/>
-    <ROW Directory="linuxmuslx64_2_Dir" Directory_Parent="runtimes_2_Dir" DefaultDir="LINUX-~2|linux-musl-x64" DirectoryOptions="3"/>
+    <ROW Directory="linuxmuslx64_1_Dir" Directory_Parent="runtimes_1_Dir" DefaultDir="LINUX-~2|linux-musl-x64" DirectoryOptions="3"/>
     <ROW Directory="linuxmuslx64_Dir" Directory_Parent="runtimes_Dir" DefaultDir="LINUX-~2|linux-musl-x64" DirectoryOptions="3"/>
-    <ROW Directory="linuxx64_2_Dir" Directory_Parent="runtimes_2_Dir" DefaultDir="LINUX-~3|linux-x64" DirectoryOptions="3"/>
+    <ROW Directory="linuxx64_1_Dir" Directory_Parent="runtimes_1_Dir" DefaultDir="LINUX-~3|linux-x64" DirectoryOptions="3"/>
     <ROW Directory="linuxx64_Dir" Directory_Parent="runtimes_Dir" DefaultDir="LINUX-~3|linux-x64" DirectoryOptions="3"/>
-    <ROW Directory="native_16_Dir" Directory_Parent="linuxmuslx64_Dir" DefaultDir="native" DirectoryOptions="3"/>
-    <ROW Directory="native_17_Dir" Directory_Parent="linuxx64_Dir" DefaultDir="native" DirectoryOptions="3"/>
-    <ROW Directory="native_18_Dir" Directory_Parent="osxarm64_Dir" DefaultDir="native" DirectoryOptions="3"/>
-    <ROW Directory="native_19_Dir" Directory_Parent="osxx64_Dir" DefaultDir="native" DirectoryOptions="3"/>
-    <ROW Directory="native_20_Dir" Directory_Parent="winarm64_Dir" DefaultDir="native" DirectoryOptions="3"/>
-    <ROW Directory="native_21_Dir" Directory_Parent="winx64_Dir" DefaultDir="native" DirectoryOptions="3"/>
-    <ROW Directory="native_22_Dir" Directory_Parent="winx86_Dir" DefaultDir="native" DirectoryOptions="3"/>
-    <ROW Directory="native_23_Dir" Directory_Parent="linuxarm64_2_Dir" DefaultDir="native" DirectoryOptions="3"/>
-    <ROW Directory="native_24_Dir" Directory_Parent="linuxmuslx64_2_Dir" DefaultDir="native" DirectoryOptions="3"/>
-    <ROW Directory="native_25_Dir" Directory_Parent="linuxx64_2_Dir" DefaultDir="native" DirectoryOptions="3"/>
-    <ROW Directory="native_26_Dir" Directory_Parent="osxarm64_2_Dir" DefaultDir="native" DirectoryOptions="3"/>
-    <ROW Directory="native_27_Dir" Directory_Parent="osxx64_2_Dir" DefaultDir="native" DirectoryOptions="3"/>
-    <ROW Directory="native_28_Dir" Directory_Parent="winarm64_2_Dir" DefaultDir="native" DirectoryOptions="3"/>
-    <ROW Directory="native_29_Dir" Directory_Parent="winx64_2_Dir" DefaultDir="native" DirectoryOptions="3"/>
-    <ROW Directory="native_30_Dir" Directory_Parent="winx86_2_Dir" DefaultDir="native" DirectoryOptions="3"/>
+    <ROW Directory="native_10_Dir" Directory_Parent="linuxx64_1_Dir" DefaultDir="native" DirectoryOptions="3"/>
+    <ROW Directory="native_11_Dir" Directory_Parent="osxarm64_1_Dir" DefaultDir="native" DirectoryOptions="3"/>
+    <ROW Directory="native_12_Dir" Directory_Parent="osxx64_1_Dir" DefaultDir="native" DirectoryOptions="3"/>
+    <ROW Directory="native_13_Dir" Directory_Parent="winarm64_1_Dir" DefaultDir="native" DirectoryOptions="3"/>
+    <ROW Directory="native_14_Dir" Directory_Parent="winx64_1_Dir" DefaultDir="native" DirectoryOptions="3"/>
+    <ROW Directory="native_15_Dir" Directory_Parent="winx86_1_Dir" DefaultDir="native" DirectoryOptions="3"/>
+    <ROW Directory="native_1_Dir" Directory_Parent="linuxmuslx64_Dir" DefaultDir="native" DirectoryOptions="3"/>
+    <ROW Directory="native_2_Dir" Directory_Parent="linuxx64_Dir" DefaultDir="native" DirectoryOptions="3"/>
+    <ROW Directory="native_3_Dir" Directory_Parent="osxarm64_Dir" DefaultDir="native" DirectoryOptions="3"/>
+    <ROW Directory="native_4_Dir" Directory_Parent="osxx64_Dir" DefaultDir="native" DirectoryOptions="3"/>
+    <ROW Directory="native_5_Dir" Directory_Parent="winarm64_Dir" DefaultDir="native" DirectoryOptions="3"/>
+    <ROW Directory="native_6_Dir" Directory_Parent="winx64_Dir" DefaultDir="native" DirectoryOptions="3"/>
+    <ROW Directory="native_7_Dir" Directory_Parent="winx86_Dir" DefaultDir="native" DirectoryOptions="3"/>
+    <ROW Directory="native_8_Dir" Directory_Parent="linuxarm64_1_Dir" DefaultDir="native" DirectoryOptions="3"/>
+    <ROW Directory="native_9_Dir" Directory_Parent="linuxmuslx64_1_Dir" DefaultDir="native" DirectoryOptions="3"/>
     <ROW Directory="native_Dir" Directory_Parent="linuxarm64_Dir" DefaultDir="native" DirectoryOptions="3"/>
-    <ROW Directory="net8.0_2_Dir" Directory_Parent="lib_2_Dir" DefaultDir="net8.0" DirectoryOptions="3"/>
+    <ROW Directory="net8.0_1_Dir" Directory_Parent="lib_1_Dir" DefaultDir="net8.0" DirectoryOptions="3"/>
     <ROW Directory="net8.0_Dir" Directory_Parent="lib_Dir" DefaultDir="net8.0" DirectoryOptions="3"/>
-    <ROW Directory="osxarm64_2_Dir" Directory_Parent="runtimes_2_Dir" DefaultDir="OSX-AR~1|osx-arm64" DirectoryOptions="3"/>
+    <ROW Directory="osxarm64_1_Dir" Directory_Parent="runtimes_1_Dir" DefaultDir="OSX-AR~1|osx-arm64" DirectoryOptions="3"/>
     <ROW Directory="osxarm64_Dir" Directory_Parent="runtimes_Dir" DefaultDir="OSX-AR~1|osx-arm64" DirectoryOptions="3"/>
-    <ROW Directory="osxx64_2_Dir" Directory_Parent="runtimes_2_Dir" DefaultDir="osx-x64" DirectoryOptions="3"/>
+    <ROW Directory="osxx64_1_Dir" Directory_Parent="runtimes_1_Dir" DefaultDir="osx-x64" DirectoryOptions="3"/>
     <ROW Directory="osxx64_Dir" Directory_Parent="runtimes_Dir" DefaultDir="osx-x64" DirectoryOptions="3"/>
-    <ROW Directory="publish_Dir" Directory_Parent="APPDIR" DefaultDir="publish" DirectoryOptions="3"/>
-    <ROW Directory="runtimes_2_Dir" Directory_Parent="_1_Dir" DefaultDir="runtimes" DirectoryOptions="3"/>
-    <ROW Directory="runtimes_Dir" Directory_Parent="publish_Dir" DefaultDir="runtimes" DirectoryOptions="3"/>
-    <ROW Directory="win_2_Dir" Directory_Parent="runtimes_2_Dir" DefaultDir="win" DirectoryOptions="3"/>
+    <ROW Directory="runtimes_1_Dir" Directory_Parent="_1_Dir" DefaultDir="runtimes" DirectoryOptions="3"/>
+    <ROW Directory="runtimes_Dir" Directory_Parent="APPDIR" DefaultDir="runtimes" DirectoryOptions="3"/>
+    <ROW Directory="win_1_Dir" Directory_Parent="runtimes_1_Dir" DefaultDir="win" DirectoryOptions="3"/>
     <ROW Directory="win_Dir" Directory_Parent="runtimes_Dir" DefaultDir="win" DirectoryOptions="3"/>
-    <ROW Directory="winarm64_2_Dir" Directory_Parent="runtimes_2_Dir" DefaultDir="WIN-AR~1|win-arm64" DirectoryOptions="3"/>
+    <ROW Directory="winarm64_1_Dir" Directory_Parent="runtimes_1_Dir" DefaultDir="WIN-AR~1|win-arm64" DirectoryOptions="3"/>
     <ROW Directory="winarm64_Dir" Directory_Parent="runtimes_Dir" DefaultDir="WIN-AR~1|win-arm64" DirectoryOptions="3"/>
-    <ROW Directory="winx64_2_Dir" Directory_Parent="runtimes_2_Dir" DefaultDir="win-x64" DirectoryOptions="3"/>
+    <ROW Directory="winx64_1_Dir" Directory_Parent="runtimes_1_Dir" DefaultDir="win-x64" DirectoryOptions="3"/>
     <ROW Directory="winx64_Dir" Directory_Parent="runtimes_Dir" DefaultDir="win-x64" DirectoryOptions="3"/>
-    <ROW Directory="winx86_2_Dir" Directory_Parent="runtimes_2_Dir" DefaultDir="win-x86" DirectoryOptions="3"/>
+    <ROW Directory="winx86_1_Dir" Directory_Parent="runtimes_1_Dir" DefaultDir="win-x86" DirectoryOptions="3"/>
     <ROW Directory="winx86_Dir" Directory_Parent="runtimes_Dir" DefaultDir="win-x86" DirectoryOptions="3"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.SideBySideGuidComponent">
@@ -77,91 +76,91 @@
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.MsiCompsComponent">
     <ROW Component="APPDIR" ComponentId="{77BE6BD3-D199-41B2-86D4-65D0A69DDE87}" Directory_="APPDIR" Attributes="0"/>
-    <ROW Component="CommunityToolkit.Mvvm.dll" ComponentId="{7EA0C27C-C628-4180-B673-F8AF939A7A49}" Directory_="publish_Dir" Attributes="0" KeyPath="CommunityToolkit.Mvvm.dll"/>
-    <ROW Component="CommunityToolkit.Mvvm.dll_2" ComponentId="{36F59B87-3000-4555-BA37-7CE0C859E6E5}" Directory_="_1_Dir" Attributes="0" KeyPath="CommunityToolkit.Mvvm.dll_2"/>
-    <ROW Component="D3DCompiler_47_cor3.dll" ComponentId="{981BEC14-2E4B-487F-9699-D9AEB9B2F91C}" Directory_="publish_Dir" Attributes="256" KeyPath="D3DCompiler_47_cor3.dll"/>
-    <ROW Component="DebugLogger.dll" ComponentId="{6924C1DD-D91A-465B-ACB5-C496D07E8813}" Directory_="publish_Dir" Attributes="256" KeyPath="DebugLogger.dll"/>
-    <ROW Component="DebugLogger.dll_2" ComponentId="{8D5484F0-8F28-4C37-BA24-71C90FA8CD19}" Directory_="_1_Dir" Attributes="256" KeyPath="DebugLogger.dll_2"/>
-    <ROW Component="Magick.NET.Core.dll" ComponentId="{F30F8DCB-7C4F-4DA5-A591-607CFE3C5402}" Directory_="publish_Dir" Attributes="0" KeyPath="Magick.NET.Core.dll"/>
-    <ROW Component="Magick.NET.Core.dll_2" ComponentId="{1CFE79C4-2C96-45B9-A3B6-837550A2463D}" Directory_="_1_Dir" Attributes="0" KeyPath="Magick.NET.Core.dll_2"/>
-    <ROW Component="Magick.NETQ8AnyCPU.dll" ComponentId="{FF1B4421-A1EC-48AA-83E1-2DE203DDE058}" Directory_="publish_Dir" Attributes="0" KeyPath="Magick.NETQ8AnyCPU.dll"/>
-    <ROW Component="Magick.NETQ8AnyCPU.dll_2" ComponentId="{B89E5452-EAB3-4FB0-908C-11663C1016FD}" Directory_="_1_Dir" Attributes="0" KeyPath="Magick.NETQ8AnyCPU.dll_2"/>
-    <ROW Component="Magick.NativeQ8arm64.dll" ComponentId="{EE955119-4036-4F02-81E1-D77B85E93734}" Directory_="native_20_Dir" Attributes="256" KeyPath="Magick.NativeQ8arm64.dll"/>
-    <ROW Component="Magick.NativeQ8arm64.dll.dylib" ComponentId="{D8761D7B-0753-4692-9286-A61638F03319}" Directory_="native_18_Dir" Attributes="0" KeyPath="Magick.NativeQ8arm64.dll.dylib" Type="0"/>
-    <ROW Component="Magick.NativeQ8arm64.dll.dylib_2" ComponentId="{551ECD89-CCBF-4439-9F9D-EEFB87716157}" Directory_="native_26_Dir" Attributes="0" KeyPath="Magick.NativeQ8arm64.dll.dylib_2" Type="0"/>
-    <ROW Component="Magick.NativeQ8arm64.dll.so" ComponentId="{4AAF2805-E354-414B-B941-B953F8438D8F}" Directory_="native_Dir" Attributes="0" KeyPath="Magick.NativeQ8arm64.dll.so" Type="0"/>
-    <ROW Component="Magick.NativeQ8arm64.dll.so_2" ComponentId="{A3863386-D2C2-4C7F-9756-4DBE08B9B0AF}" Directory_="native_23_Dir" Attributes="0" KeyPath="Magick.NativeQ8arm64.dll.so_2" Type="0"/>
-    <ROW Component="Magick.NativeQ8arm64.dll_2" ComponentId="{2B7F5801-66BB-4924-9C2C-B2F8348DC678}" Directory_="native_28_Dir" Attributes="256" KeyPath="Magick.NativeQ8arm64.dll_2"/>
-    <ROW Component="Magick.NativeQ8x64.dll" ComponentId="{3E60362C-D81A-460E-9B98-89F6ECBCA492}" Directory_="publish_Dir" Attributes="256" KeyPath="Magick.NativeQ8x64.dll"/>
-    <ROW Component="Magick.NativeQ8x64.dll.dylib" ComponentId="{A06E8681-64A7-456A-85CA-3A77F8CAC43F}" Directory_="native_19_Dir" Attributes="0" KeyPath="Magick.NativeQ8x64.dll.dylib" Type="0"/>
-    <ROW Component="Magick.NativeQ8x64.dll.dylib_2" ComponentId="{28B1BC72-A0C9-420F-B760-75AF8E08D5AF}" Directory_="native_27_Dir" Attributes="0" KeyPath="Magick.NativeQ8x64.dll.dylib_2" Type="0"/>
-    <ROW Component="Magick.NativeQ8x64.dll.so" ComponentId="{8B3E4FF6-C0B3-4E8B-9B38-7350DB92DF77}" Directory_="native_16_Dir" Attributes="0" KeyPath="Magick.NativeQ8x64.dll.so" Type="0"/>
-    <ROW Component="Magick.NativeQ8x64.dll.so_2" ComponentId="{E255515D-E266-45A6-B9C3-3D8209F50545}" Directory_="native_24_Dir" Attributes="0" KeyPath="Magick.NativeQ8x64.dll.so_5" Type="0"/>
-    <ROW Component="Magick.NativeQ8x64.dll_3" ComponentId="{B5359546-5138-40A2-B130-9F5061B5D841}" Directory_="native_21_Dir" Attributes="256" KeyPath="Magick.NativeQ8x64.dll_3"/>
-    <ROW Component="Magick.NativeQ8x64.dll_4" ComponentId="{49DF0183-48CC-4C56-ABE2-F256BFF4348F}" Directory_="native_29_Dir" Attributes="256" KeyPath="Magick.NativeQ8x64.dll_4"/>
-    <ROW Component="Magick.NativeQ8x86.dll" ComponentId="{C89E2F28-A8C2-42E7-9C4B-C5E2C0473CD4}" Directory_="native_22_Dir" Attributes="0" KeyPath="Magick.NativeQ8x86.dll"/>
-    <ROW Component="Magick.NativeQ8x86.dll_2" ComponentId="{5A091EB7-A671-45CB-90E8-8C5F28AA1804}" Directory_="native_30_Dir" Attributes="0" KeyPath="Magick.NativeQ8x86.dll_2"/>
-    <ROW Component="MetadataExtractor.dll" ComponentId="{EF99FB64-FB41-426D-8136-439CCF9E593A}" Directory_="publish_Dir" Attributes="0" KeyPath="MetadataExtractor.dll"/>
-    <ROW Component="Microsoft.Extensions.DependencyInj_2_ection.Abstractions.dll" ComponentId="{5A350668-D450-4600-898B-551FB6E9A795}" Directory_="_1_Dir" Attributes="0" KeyPath="Microsoft.Extensions.DependencyInj_2_ection.Abstractions.dll"/>
-    <ROW Component="Microsoft.Extensions.DependencyInjection.Abstractions.dll" ComponentId="{C55AE230-C3E6-49F8-A316-333841AA9131}" Directory_="publish_Dir" Attributes="0" KeyPath="Microsoft.Extensions.DependencyInjection.Abstractions.dll"/>
-    <ROW Component="Microsoft.Win32.SystemEvents.dll" ComponentId="{59AF903F-BD2A-4AE7-8858-C84EAB4492D5}" Directory_="publish_Dir" Attributes="0" KeyPath="Microsoft.Win32.SystemEvents.dll"/>
-    <ROW Component="Microsoft.Win32.SystemEvents.dll_4" ComponentId="{2751652F-8E78-48B9-ACEC-EF031392F5CE}" Directory_="net8.0_Dir" Attributes="0" KeyPath="Microsoft.Win32.SystemEvents.dll_4"/>
-    <ROW Component="Microsoft.Win32.SystemEvents.dll_5" ComponentId="{71CD7C40-6AE4-4978-8097-75F404F590E6}" Directory_="_1_Dir" Attributes="0" KeyPath="Microsoft.Win32.SystemEvents.dll_5"/>
-    <ROW Component="Microsoft.Win32.SystemEvents.dll_6" ComponentId="{646347FA-878A-4183-AE88-64C7EF794D19}" Directory_="net8.0_2_Dir" Attributes="0" KeyPath="Microsoft.Win32.SystemEvents.dll_6"/>
-    <ROW Component="Microsoft.WindowsAPICodePack.Shell.dll" ComponentId="{CD361FEB-5034-47B9-ACC0-0A100F792E77}" Directory_="publish_Dir" Attributes="0" KeyPath="Microsoft.WindowsAPICodePack.Shell.dll"/>
-    <ROW Component="Microsoft.WindowsAPICodePack.Shell.dll_2" ComponentId="{4F887BC8-FD6C-487D-9E38-99886E05B1DC}" Directory_="_1_Dir" Attributes="0" KeyPath="Microsoft.WindowsAPICodePack.Shell.dll_2"/>
-    <ROW Component="Microsoft.WindowsAPICodePack.dll" ComponentId="{91B68A35-E0C1-4648-A926-18DC48D9E479}" Directory_="publish_Dir" Attributes="0" KeyPath="Microsoft.WindowsAPICodePack.dll"/>
-    <ROW Component="Microsoft.WindowsAPICodePack.dll_2" ComponentId="{71B9316A-1216-4106-98D6-1118A0E56A54}" Directory_="_1_Dir" Attributes="0" KeyPath="Microsoft.WindowsAPICodePack.dll_2"/>
-    <ROW Component="OpenCvSharp.WpfExtensions.dll" ComponentId="{A4169250-E139-4497-A479-31937AD7B2C4}" Directory_="publish_Dir" Attributes="0" KeyPath="OpenCvSharp.WpfExtensions.dll"/>
-    <ROW Component="OpenCvSharp.WpfExtensions.dll_2" ComponentId="{2AD0645B-3E6D-4F5C-A872-5AD30A90B760}" Directory_="_1_Dir" Attributes="0" KeyPath="OpenCvSharp.WpfExtensions.dll_2"/>
-    <ROW Component="OpenCvSharp.dll" ComponentId="{76282C66-CF25-40A4-AD63-2E18806A8BBE}" Directory_="publish_Dir" Attributes="0" KeyPath="OpenCvSharp.dll"/>
-    <ROW Component="OpenCvSharp.dll_2" ComponentId="{B1EF505C-1C19-4612-8EAB-59558B381EF0}" Directory_="_1_Dir" Attributes="0" KeyPath="OpenCvSharp.dll_2"/>
-    <ROW Component="OpenCvSharpExtern.dll" ComponentId="{09A7CD27-D885-4EE6-856E-2758095548C3}" Directory_="publish_Dir" Attributes="256" KeyPath="OpenCvSharpExtern.dll"/>
-    <ROW Component="OpenCvSharpExtern.dll_3" ComponentId="{D707F717-D9B0-4514-B086-A18B0B992899}" Directory_="native_21_Dir" Attributes="256" KeyPath="OpenCvSharpExtern.dll_3"/>
-    <ROW Component="OpenCvSharpExtern.dll_4" ComponentId="{353E9DF4-F956-4177-A1BC-4A1032100649}" Directory_="native_29_Dir" Attributes="256" KeyPath="OpenCvSharpExtern.dll_4"/>
-    <ROW Component="PenImc_cor3.dll" ComponentId="{9B49D1AD-FC5C-40E8-AB4C-863C4B4DA43E}" Directory_="publish_Dir" Attributes="256" KeyPath="PenImc_cor3.dll"/>
-    <ROW Component="PictureSorterv2000.deps.json" ComponentId="{E9D7BE85-B1C0-44A7-B66E-980B8D256241}" Directory_="publish_Dir" Attributes="0" KeyPath="PictureSorterv2000.deps.json" Type="0"/>
-    <ROW Component="PictureSorterv2000.deps.json_2" ComponentId="{756EED7A-A39B-419A-B220-67AF2DF7E0F0}" Directory_="_1_Dir" Attributes="0" KeyPath="PictureSorterv2000.deps.json_2" Type="0"/>
-    <ROW Component="PictureSorterv2000.dll" ComponentId="{E526BF1E-C974-446A-9725-3142DBAE73E3}" Directory_="publish_Dir" Attributes="256" KeyPath="PictureSorterv2000.dll"/>
-    <ROW Component="PictureSorterv2000.dll_2" ComponentId="{19E773AB-61F4-4B47-96B8-4D7CB5C796B5}" Directory_="_1_Dir" Attributes="256" KeyPath="PictureSorterv2000.dll_2"/>
-    <ROW Component="PictureSorterv2000.exe" ComponentId="{2CF1839C-BA3F-4133-8033-D5574EFCB12C}" Directory_="publish_Dir" Attributes="256" KeyPath="PictureSorterv2000.exe"/>
-    <ROW Component="PictureSorterv2000.exe_2" ComponentId="{EC67F018-FD96-49BF-ABAA-647C0D2AFE92}" Directory_="_1_Dir" Attributes="256" KeyPath="PictureSorterv2000.exe_2"/>
-    <ROW Component="PresentationNative_cor3.dll" ComponentId="{35FC4773-0BCE-4690-B475-C63BFFDE5366}" Directory_="publish_Dir" Attributes="256" KeyPath="PresentationNative_cor3.dll"/>
-    <ROW Component="Prism.Container.Abstractions.dll" ComponentId="{7002B1A5-C474-4BCF-AA7A-F7C0AD5EC8A5}" Directory_="publish_Dir" Attributes="0" KeyPath="Prism.Container.Abstractions.dll"/>
-    <ROW Component="Prism.Container.Abstractions.dll_2" ComponentId="{10415D6C-B2ED-479A-9E2F-FF70DF02AE90}" Directory_="_1_Dir" Attributes="0" KeyPath="Prism.Container.Abstractions.dll_2"/>
-    <ROW Component="Prism.Events.dll" ComponentId="{134F3863-46B5-418F-8359-6134D53988F9}" Directory_="publish_Dir" Attributes="0" KeyPath="Prism.Events.dll"/>
-    <ROW Component="Prism.Events.dll_2" ComponentId="{3F8D1F01-EC9E-4EED-A903-8C1B2681C466}" Directory_="_1_Dir" Attributes="0" KeyPath="Prism.Events.dll_2"/>
-    <ROW Component="Prism.dll" ComponentId="{86E6C456-8DFE-46EE-BEC5-F1787F39BA2B}" Directory_="publish_Dir" Attributes="0" KeyPath="Prism.dll"/>
-    <ROW Component="Prism.dll_2" ComponentId="{BF90D8C0-6D70-4C1B-9171-966C877C345A}" Directory_="_1_Dir" Attributes="0" KeyPath="Prism.dll_2"/>
+    <ROW Component="CommunityToolkit.Mvvm.dll" ComponentId="{846EB8D1-958B-4352-B8D0-919DC7E1C75C}" Directory_="APPDIR" Attributes="0" KeyPath="CommunityToolkit.Mvvm.dll"/>
+    <ROW Component="CommunityToolkit.Mvvm.dll_1" ComponentId="{023ECCD0-C387-4042-97DB-CCCB394DBB49}" Directory_="_1_Dir" Attributes="0" KeyPath="CommunityToolkit.Mvvm.dll_1"/>
+    <ROW Component="D3DCompiler_47_cor3.dll" ComponentId="{D59F2094-6AE0-4EF3-BF17-76796DA068C9}" Directory_="APPDIR" Attributes="256" KeyPath="D3DCompiler_47_cor3.dll"/>
+    <ROW Component="DebugLogger.dll_1" ComponentId="{747A4E90-73BE-4DE6-BBAA-1DE88D421C64}" Directory_="_1_Dir" Attributes="256" KeyPath="DebugLogger.dll_1"/>
+    <ROW Component="DebugLogger.dll_2" ComponentId="{65C4E275-FA8E-4A14-9C89-B82FA31EB89D}" Directory_="APPDIR" Attributes="256" KeyPath="DebugLogger.dll"/>
+    <ROW Component="Magick.NET.Core.dll" ComponentId="{116B1381-EAF4-475C-88DF-D4C4FAA9963C}" Directory_="APPDIR" Attributes="0" KeyPath="Magick.NET.Core.dll"/>
+    <ROW Component="Magick.NET.Core.dll_1" ComponentId="{EFB1D11E-7160-403D-B3C4-35F5F5FB9174}" Directory_="_1_Dir" Attributes="0" KeyPath="Magick.NET.Core.dll_1"/>
+    <ROW Component="Magick.NETQ8AnyCPU.dll" ComponentId="{B0A492DB-D3AF-42E7-865F-0CAE3B989DA0}" Directory_="APPDIR" Attributes="0" KeyPath="Magick.NETQ8AnyCPU.dll"/>
+    <ROW Component="Magick.NETQ8AnyCPU.dll_1" ComponentId="{2CB45F16-9F83-467E-B5A8-57146863D47D}" Directory_="_1_Dir" Attributes="0" KeyPath="Magick.NETQ8AnyCPU.dll_1"/>
+    <ROW Component="Magick.NativeQ8arm64.dll" ComponentId="{61FAD559-48E8-4A76-A70A-6F1CE0238B1A}" Directory_="native_5_Dir" Attributes="256" KeyPath="Magick.NativeQ8arm64.dll"/>
+    <ROW Component="Magick.NativeQ8arm64.dll.dylib" ComponentId="{CD854F13-9670-408D-957E-B6CF4AE02F27}" Directory_="native_3_Dir" Attributes="0" KeyPath="Magick.NativeQ8arm64.dll.dylib" Type="0"/>
+    <ROW Component="Magick.NativeQ8arm64.dll.dylib_1" ComponentId="{FBD0B9E6-DC25-42B2-A986-8470DF6E88FF}" Directory_="native_11_Dir" Attributes="0" KeyPath="Magick.NativeQ8arm64.dll.dylib_1" Type="0"/>
+    <ROW Component="Magick.NativeQ8arm64.dll.so" ComponentId="{D8ED4E32-57DB-45E6-9F53-1370912D0A8A}" Directory_="native_Dir" Attributes="0" KeyPath="Magick.NativeQ8arm64.dll.so" Type="0"/>
+    <ROW Component="Magick.NativeQ8arm64.dll.so_1" ComponentId="{8D90315D-0FA0-4904-89EF-6D4C39502AE2}" Directory_="native_8_Dir" Attributes="0" KeyPath="Magick.NativeQ8arm64.dll.so_1" Type="0"/>
+    <ROW Component="Magick.NativeQ8arm64.dll_1" ComponentId="{A7114161-8BE0-4D79-BB77-CF0D71F8FA88}" Directory_="native_13_Dir" Attributes="256" KeyPath="Magick.NativeQ8arm64.dll_1"/>
+    <ROW Component="Magick.NativeQ8x64.dll" ComponentId="{2A39A89E-1593-45B2-86EA-5EF9684D7306}" Directory_="APPDIR" Attributes="256" KeyPath="Magick.NativeQ8x64.dll"/>
+    <ROW Component="Magick.NativeQ8x64.dll.dylib" ComponentId="{800EB8F3-7A44-42D5-9AB7-1EDB4017F4B6}" Directory_="native_4_Dir" Attributes="0" KeyPath="Magick.NativeQ8x64.dll.dylib" Type="0"/>
+    <ROW Component="Magick.NativeQ8x64.dll.dylib_1" ComponentId="{54BD1F81-C762-410B-9DB3-907988B4C061}" Directory_="native_12_Dir" Attributes="0" KeyPath="Magick.NativeQ8x64.dll.dylib_1" Type="0"/>
+    <ROW Component="Magick.NativeQ8x64.dll.so" ComponentId="{D2810205-699A-4578-8B5D-828001092DBA}" Directory_="native_1_Dir" Attributes="0" KeyPath="Magick.NativeQ8x64.dll.so" Type="0"/>
+    <ROW Component="Magick.NativeQ8x64.dll.so_1" ComponentId="{0C5B1AC0-F4E2-4156-AD14-56DCEC34492A}" Directory_="native_9_Dir" Attributes="0" KeyPath="Magick.NativeQ8x64.dll.so_2" Type="0"/>
+    <ROW Component="Magick.NativeQ8x64.dll_1" ComponentId="{212E98D8-9D7D-4192-97AE-26FC9532B8FE}" Directory_="native_6_Dir" Attributes="256" KeyPath="Magick.NativeQ8x64.dll_1"/>
+    <ROW Component="Magick.NativeQ8x64.dll_2" ComponentId="{4FD3F495-9694-440F-BA89-2841E02C6977}" Directory_="native_14_Dir" Attributes="256" KeyPath="Magick.NativeQ8x64.dll_2"/>
+    <ROW Component="Magick.NativeQ8x86.dll" ComponentId="{4AF35C47-3F70-4D52-B0F5-2CB4B76B53DC}" Directory_="native_7_Dir" Attributes="0" KeyPath="Magick.NativeQ8x86.dll"/>
+    <ROW Component="Magick.NativeQ8x86.dll_1" ComponentId="{0E437562-6B03-4AB9-A295-2072BC389D42}" Directory_="native_15_Dir" Attributes="0" KeyPath="Magick.NativeQ8x86.dll_1"/>
+    <ROW Component="MetadataExtractor.dll" ComponentId="{B0FA9D6C-CC0F-4B44-8178-636BAC8F338F}" Directory_="APPDIR" Attributes="0" KeyPath="MetadataExtractor.dll"/>
+    <ROW Component="Microsoft.Extensions.DependencyInj_1_ection.Abstractions.dll" ComponentId="{9E2E6F62-6C63-49FF-A7F6-53B921158E36}" Directory_="_1_Dir" Attributes="0" KeyPath="Microsoft.Extensions.DependencyInj_1_ection.Abstractions.dll"/>
+    <ROW Component="Microsoft.Extensions.DependencyInjection.Abstractions.dll" ComponentId="{9613A6EA-78E1-4B66-A621-AF509CB3228B}" Directory_="APPDIR" Attributes="0" KeyPath="Microsoft.Extensions.DependencyInjection.Abstractions.dll"/>
+    <ROW Component="Microsoft.Win32.SystemEvents.dll" ComponentId="{D37D2785-87CE-4BBD-AC6C-1CA8C417E249}" Directory_="APPDIR" Attributes="0" KeyPath="Microsoft.Win32.SystemEvents.dll"/>
+    <ROW Component="Microsoft.Win32.SystemEvents.dll_1" ComponentId="{230C63E8-3D60-4E56-A0EA-AEA9CB1F617D}" Directory_="net8.0_Dir" Attributes="0" KeyPath="Microsoft.Win32.SystemEvents.dll_1"/>
+    <ROW Component="Microsoft.Win32.SystemEvents.dll_2" ComponentId="{EBB96C13-44B9-489D-A930-15F78ADD8697}" Directory_="_1_Dir" Attributes="0" KeyPath="Microsoft.Win32.SystemEvents.dll_2"/>
+    <ROW Component="Microsoft.Win32.SystemEvents.dll_3" ComponentId="{2DE8B8D5-62B5-4B2A-8E7C-9779776211AE}" Directory_="net8.0_1_Dir" Attributes="0" KeyPath="Microsoft.Win32.SystemEvents.dll_3"/>
+    <ROW Component="Microsoft.WindowsAPICodePack.Shell.dll" ComponentId="{5797C969-8B42-48EF-8715-264F9CDABEB4}" Directory_="APPDIR" Attributes="0" KeyPath="Microsoft.WindowsAPICodePack.Shell.dll"/>
+    <ROW Component="Microsoft.WindowsAPICodePack.Shell.dll_1" ComponentId="{A24338EB-0511-4B20-9101-608EEC353824}" Directory_="_1_Dir" Attributes="0" KeyPath="Microsoft.WindowsAPICodePack.Shell.dll_1"/>
+    <ROW Component="Microsoft.WindowsAPICodePack.dll" ComponentId="{065DA807-5E93-40BD-A048-C71360B4B470}" Directory_="APPDIR" Attributes="0" KeyPath="Microsoft.WindowsAPICodePack.dll"/>
+    <ROW Component="Microsoft.WindowsAPICodePack.dll_1" ComponentId="{3F8B0687-076C-4F1D-B015-0FAA5935111C}" Directory_="_1_Dir" Attributes="0" KeyPath="Microsoft.WindowsAPICodePack.dll_1"/>
+    <ROW Component="OpenCvSharp.WpfExtensions.dll" ComponentId="{919C64A8-37CC-4DB6-84A3-B72925B03541}" Directory_="APPDIR" Attributes="0" KeyPath="OpenCvSharp.WpfExtensions.dll"/>
+    <ROW Component="OpenCvSharp.WpfExtensions.dll_1" ComponentId="{47039078-84D9-4BF1-86B7-FF266F7DC149}" Directory_="_1_Dir" Attributes="0" KeyPath="OpenCvSharp.WpfExtensions.dll_1"/>
+    <ROW Component="OpenCvSharp.dll" ComponentId="{B84951FA-B99A-4A16-A9EB-843E6C71CA42}" Directory_="APPDIR" Attributes="0" KeyPath="OpenCvSharp.dll"/>
+    <ROW Component="OpenCvSharp.dll_1" ComponentId="{20F7BF67-6BAA-4FA9-9CF2-CA4907062D63}" Directory_="_1_Dir" Attributes="0" KeyPath="OpenCvSharp.dll_1"/>
+    <ROW Component="OpenCvSharpExtern.dll" ComponentId="{C47425AB-64B2-49EF-88AE-9572280D9645}" Directory_="APPDIR" Attributes="256" KeyPath="OpenCvSharpExtern.dll"/>
+    <ROW Component="OpenCvSharpExtern.dll_1" ComponentId="{B0EFE9B2-5B24-4B83-92A5-127AAE78B75C}" Directory_="native_6_Dir" Attributes="256" KeyPath="OpenCvSharpExtern.dll_1"/>
+    <ROW Component="OpenCvSharpExtern.dll_2" ComponentId="{E55085FF-272F-4295-AC82-883442A2B773}" Directory_="native_14_Dir" Attributes="256" KeyPath="OpenCvSharpExtern.dll_2"/>
+    <ROW Component="PenImc_cor3.dll" ComponentId="{077B77DF-6439-4210-A6FE-6600B40E977E}" Directory_="APPDIR" Attributes="256" KeyPath="PenImc_cor3.dll"/>
+    <ROW Component="PictureSorterv2000.deps.json_1" ComponentId="{D3BEE172-949A-4215-A7FF-9A29A081E053}" Directory_="_1_Dir" Attributes="0" KeyPath="PictureSorterv2000.deps.json_1" Type="0"/>
+    <ROW Component="PictureSorterv2000.deps.json_2" ComponentId="{1D649B43-0382-493F-842A-BA4F502D5B56}" Directory_="APPDIR" Attributes="0" KeyPath="PictureSorterv2000.deps.json" Type="0"/>
+    <ROW Component="PictureSorterv2000.dll" ComponentId="{7F716F6D-5DDD-4B6E-A4BB-8EA90385C0BD}" Directory_="APPDIR" Attributes="256" KeyPath="PictureSorterv2000.dll"/>
+    <ROW Component="PictureSorterv2000.dll_1" ComponentId="{4E6BCC53-75D6-4536-9466-FBD80AE9D308}" Directory_="_1_Dir" Attributes="256" KeyPath="PictureSorterv2000.dll_1"/>
+    <ROW Component="PictureSorterv2000.exe_1" ComponentId="{728E7325-3FAC-4A40-8196-5985DB926FF8}" Directory_="_1_Dir" Attributes="256" KeyPath="PictureSorterv2000.exe_1"/>
+    <ROW Component="PictureSorterv2000.exe_2" ComponentId="{93EFA4B7-28FC-4C23-AEA7-C24C66CDD5FB}" Directory_="APPDIR" Attributes="256" KeyPath="PictureSorterv2000.exe"/>
+    <ROW Component="PresentationNative_cor3.dll" ComponentId="{B8477898-F542-433F-8371-5D5D7BDF9587}" Directory_="APPDIR" Attributes="256" KeyPath="PresentationNative_cor3.dll"/>
+    <ROW Component="Prism.Container.Abstractions.dll" ComponentId="{7EF65708-BCD8-4C9C-9FA6-3300D0AE69ED}" Directory_="APPDIR" Attributes="0" KeyPath="Prism.Container.Abstractions.dll"/>
+    <ROW Component="Prism.Container.Abstractions.dll_1" ComponentId="{FD7C869C-2CE9-483F-990A-38A11AC9CAC6}" Directory_="_1_Dir" Attributes="0" KeyPath="Prism.Container.Abstractions.dll_1"/>
+    <ROW Component="Prism.Events.dll" ComponentId="{B6AB3292-65F2-4EEB-8293-80B1AB0FABAA}" Directory_="APPDIR" Attributes="0" KeyPath="Prism.Events.dll"/>
+    <ROW Component="Prism.Events.dll_1" ComponentId="{4D7642B0-0555-4126-BBD3-456B4A1C1AD0}" Directory_="_1_Dir" Attributes="0" KeyPath="Prism.Events.dll_1"/>
+    <ROW Component="Prism.dll" ComponentId="{EB708E8B-72FB-4662-896C-266239696609}" Directory_="APPDIR" Attributes="0" KeyPath="Prism.dll"/>
+    <ROW Component="Prism.dll_1" ComponentId="{565D13B7-4FA3-49BD-9DB7-FF1F4C63EAD1}" Directory_="_1_Dir" Attributes="0" KeyPath="Prism.dll_1"/>
     <ROW Component="ProductInformation" ComponentId="{12448C1F-021B-4011-9542-442B3A4A76EA}" Directory_="APPDIR" Attributes="4" KeyPath="Version"/>
-    <ROW Component="System.Drawing.Common.dll" ComponentId="{39D77C5B-E048-4098-B653-4E87DFA69BE9}" Directory_="publish_Dir" Attributes="0" KeyPath="System.Drawing.Common.dll"/>
-    <ROW Component="System.Drawing.Common.dll_2" ComponentId="{53711E30-8AA1-4865-B573-AA43EC90866E}" Directory_="_1_Dir" Attributes="0" KeyPath="System.Drawing.Common.dll_2"/>
-    <ROW Component="System.Private.Windows.Core.dll" ComponentId="{B452374D-46DE-44E9-838D-0905522D890B}" Directory_="publish_Dir" Attributes="0" KeyPath="System.Private.Windows.Core.dll"/>
-    <ROW Component="System.Private.Windows.Core.dll_2" ComponentId="{9BC2B805-5C3F-4E91-A53D-D29DB462AA4E}" Directory_="_1_Dir" Attributes="0" KeyPath="System.Private.Windows.Core.dll_2"/>
-    <ROW Component="System.Private.Windows.GdiPlus.dll" ComponentId="{3C1FC503-DE01-4851-9B8E-59463BB39C72}" Directory_="publish_Dir" Attributes="0" KeyPath="System.Private.Windows.GdiPlus.dll"/>
-    <ROW Component="System.Private.Windows.GdiPlus.dll_2" ComponentId="{B56D07A8-A50B-4508-976B-B0CD23BB8826}" Directory_="_1_Dir" Attributes="0" KeyPath="System.Private.Windows.GdiPlus.dll_2"/>
-    <ROW Component="XmpCore.dll" ComponentId="{40E99C84-BAA3-4305-9A5B-9717E2550CE3}" Directory_="publish_Dir" Attributes="0" KeyPath="XmpCore.dll"/>
-    <ROW Component="aom.dll" ComponentId="{CE653BFB-ADEE-4DB2-8BC8-343223D93CF9}" Directory_="publish_Dir" Attributes="256" KeyPath="aom.dll"/>
-    <ROW Component="aom.dll_3" ComponentId="{EE29DC26-8EE9-4DA1-BBAC-9B7EB0192086}" Directory_="native_21_Dir" Attributes="256" KeyPath="aom.dll_3"/>
-    <ROW Component="aom.dll_4" ComponentId="{6ABD54F0-541D-4E4A-9065-CB3FB46F456E}" Directory_="native_29_Dir" Attributes="256" KeyPath="aom.dll_4"/>
-    <ROW Component="bincrtr.dll" ComponentId="{2C133584-FBA2-4A4B-9B49-9140FDDF7E46}" Directory_="publish_Dir" Attributes="0" KeyPath="bincrtr.dll"/>
-    <ROW Component="bincrtr.dll_2" ComponentId="{D09739CD-5AC8-435B-A753-BC1F92774C8F}" Directory_="_1_Dir" Attributes="0" KeyPath="bincrtr.dll_2"/>
-    <ROW Component="libde265.dll" ComponentId="{87FD7D26-8068-425D-B424-2F4887D776C5}" Directory_="publish_Dir" Attributes="256" KeyPath="libde265.dll"/>
-    <ROW Component="libde265.dll_3" ComponentId="{EC6E2070-3E0A-433B-8F87-0116645A8499}" Directory_="native_21_Dir" Attributes="256" KeyPath="libde265.dll_3"/>
-    <ROW Component="libde265.dll_4" ComponentId="{D25B0EB6-81EE-46B7-AEF7-27B15E5516EB}" Directory_="native_29_Dir" Attributes="256" KeyPath="libde265.dll_4"/>
-    <ROW Component="libheif.dll" ComponentId="{13A1AB10-8B0A-48F5-B5C0-EBA470B68EA5}" Directory_="publish_Dir" Attributes="256" KeyPath="libheif.dll"/>
-    <ROW Component="libheif.dll_3" ComponentId="{D64371B0-3713-40DE-9879-B11DEA381EF1}" Directory_="native_21_Dir" Attributes="256" KeyPath="libheif.dll_3"/>
-    <ROW Component="libheif.dll_4" ComponentId="{672E2F1D-D676-4BBF-A536-8E34905166DC}" Directory_="native_29_Dir" Attributes="256" KeyPath="libheif.dll_4"/>
-    <ROW Component="libheif.so" ComponentId="{F7BE5D17-C65A-426A-BA17-D198C889B38D}" Directory_="native_17_Dir" Attributes="0" KeyPath="libheif.so" Type="0"/>
-    <ROW Component="libheif.so_2" ComponentId="{299ACF61-9578-4B42-BE5D-1ED98050365B}" Directory_="native_25_Dir" Attributes="0" KeyPath="libheif.so_2" Type="0"/>
-    <ROW Component="libx265.dll" ComponentId="{E4E85CE0-217A-438F-AD4C-B724A45A2790}" Directory_="publish_Dir" Attributes="256" KeyPath="libx265.dll"/>
-    <ROW Component="libx265.dll_3" ComponentId="{2A183586-F122-4859-9F29-23AF9CE41D39}" Directory_="native_21_Dir" Attributes="256" KeyPath="libx265.dll_3"/>
-    <ROW Component="libx265.dll_4" ComponentId="{D13212CA-1271-4D70-9B5B-948F996A3994}" Directory_="native_29_Dir" Attributes="256" KeyPath="libx265.dll_4"/>
-    <ROW Component="opencv_videoio_ffmpeg4130_64.dll" ComponentId="{BC40C4C4-F271-46BE-B50B-C5D697EA8386}" Directory_="publish_Dir" Attributes="256" KeyPath="opencv_videoio_ffmpeg4130_64.dll"/>
-    <ROW Component="opencv_videoio_ffmpeg4130_64.dll_3" ComponentId="{9FE6EE94-3E70-4E30-9A7C-268C5E4F878A}" Directory_="native_21_Dir" Attributes="256" KeyPath="opencv_videoio_ffmpeg4130_64.dll_3"/>
-    <ROW Component="opencv_videoio_ffmpeg4130_64.dll_4" ComponentId="{618AB396-3CB1-49AA-9B18-01A8E6E94777}" Directory_="native_29_Dir" Attributes="256" KeyPath="opencv_videoio_ffmpeg4130_64.dll_4"/>
-    <ROW Component="vcruntime140_cor3.dll" ComponentId="{E07D6EAC-80D3-4DE6-BEA9-05861D31BF66}" Directory_="publish_Dir" Attributes="256" KeyPath="vcruntime140_cor3.dll"/>
-    <ROW Component="wpfgfx_cor3.dll" ComponentId="{0E87BB89-D894-440D-93D3-738225A50D0D}" Directory_="publish_Dir" Attributes="256" KeyPath="wpfgfx_cor3.dll"/>
+    <ROW Component="System.Drawing.Common.dll" ComponentId="{7B2DCC30-FFE5-4D4D-B289-45573579DB9F}" Directory_="APPDIR" Attributes="0" KeyPath="System.Drawing.Common.dll"/>
+    <ROW Component="System.Drawing.Common.dll_1" ComponentId="{B75025AB-0C91-4F78-8A5C-B09F035BCCC9}" Directory_="_1_Dir" Attributes="0" KeyPath="System.Drawing.Common.dll_1"/>
+    <ROW Component="System.Private.Windows.Core.dll" ComponentId="{FE62B405-11E6-438D-AEA5-49F98075510F}" Directory_="APPDIR" Attributes="0" KeyPath="System.Private.Windows.Core.dll"/>
+    <ROW Component="System.Private.Windows.Core.dll_1" ComponentId="{4D1C2057-3193-4964-844D-46FF1321D135}" Directory_="_1_Dir" Attributes="0" KeyPath="System.Private.Windows.Core.dll_1"/>
+    <ROW Component="System.Private.Windows.GdiPlus.dll" ComponentId="{D0339EC9-3226-4436-9183-7D072D37A395}" Directory_="APPDIR" Attributes="0" KeyPath="System.Private.Windows.GdiPlus.dll"/>
+    <ROW Component="System.Private.Windows.GdiPlus.dll_1" ComponentId="{4FE2D19B-14C7-4B0A-8ECA-0A91D45B466E}" Directory_="_1_Dir" Attributes="0" KeyPath="System.Private.Windows.GdiPlus.dll_1"/>
+    <ROW Component="XmpCore.dll" ComponentId="{0ACC9203-5451-4358-8014-7D4804F8188F}" Directory_="APPDIR" Attributes="0" KeyPath="XmpCore.dll"/>
+    <ROW Component="aom.dll" ComponentId="{02F793FC-A4CC-416F-9B1F-0EC7F9DE091E}" Directory_="APPDIR" Attributes="256" KeyPath="aom.dll"/>
+    <ROW Component="aom.dll_1" ComponentId="{CA98550C-A991-44A9-B4E0-B8F8DA92FD72}" Directory_="native_6_Dir" Attributes="256" KeyPath="aom.dll_1"/>
+    <ROW Component="aom.dll_2" ComponentId="{7AB27494-0F1B-4D36-90BA-32A1EB8BB3AA}" Directory_="native_14_Dir" Attributes="256" KeyPath="aom.dll_2"/>
+    <ROW Component="bincrtr.dll" ComponentId="{9CD1BB3B-7AD0-4192-943D-DBC56043975F}" Directory_="APPDIR" Attributes="0" KeyPath="bincrtr.dll"/>
+    <ROW Component="bincrtr.dll_1" ComponentId="{05873999-224E-496B-9660-01363D7413F1}" Directory_="_1_Dir" Attributes="0" KeyPath="bincrtr.dll_1"/>
+    <ROW Component="libde265.dll" ComponentId="{A17609CB-A5C6-451C-81E8-7DD2CEE14314}" Directory_="APPDIR" Attributes="256" KeyPath="libde265.dll"/>
+    <ROW Component="libde265.dll_1" ComponentId="{F5AFB1D3-D897-4BF8-9247-645F3F894BF9}" Directory_="native_6_Dir" Attributes="256" KeyPath="libde265.dll_1"/>
+    <ROW Component="libde265.dll_2" ComponentId="{838019B2-6F14-40F3-931A-BAF81E65241E}" Directory_="native_14_Dir" Attributes="256" KeyPath="libde265.dll_2"/>
+    <ROW Component="libheif.dll" ComponentId="{EE19CD6B-4957-4375-AA7A-0803A5FFB6F8}" Directory_="APPDIR" Attributes="256" KeyPath="libheif.dll"/>
+    <ROW Component="libheif.dll_1" ComponentId="{C286556C-1EB9-40EB-9A08-39B739CCFF7A}" Directory_="native_6_Dir" Attributes="256" KeyPath="libheif.dll_1"/>
+    <ROW Component="libheif.dll_2" ComponentId="{EF482585-34E2-45D2-8D87-045FCDA4A883}" Directory_="native_14_Dir" Attributes="256" KeyPath="libheif.dll_2"/>
+    <ROW Component="libheif.so" ComponentId="{FFB215B4-04BD-4C3C-9E96-2676A3F4129E}" Directory_="native_2_Dir" Attributes="0" KeyPath="libheif.so" Type="0"/>
+    <ROW Component="libheif.so_1" ComponentId="{39CC3128-9357-4533-B249-25831BDE91DC}" Directory_="native_10_Dir" Attributes="0" KeyPath="libheif.so_1" Type="0"/>
+    <ROW Component="libx265.dll" ComponentId="{80FAA12C-9DFB-401A-9A22-0CCD778E809C}" Directory_="APPDIR" Attributes="256" KeyPath="libx265.dll"/>
+    <ROW Component="libx265.dll_1" ComponentId="{FB3726CD-94B6-4488-AAAD-E5B1E493F2D6}" Directory_="native_6_Dir" Attributes="256" KeyPath="libx265.dll_1"/>
+    <ROW Component="libx265.dll_2" ComponentId="{7C675570-B3F6-4309-A7AC-AA5DBA0B0B3E}" Directory_="native_14_Dir" Attributes="256" KeyPath="libx265.dll_2"/>
+    <ROW Component="opencv_videoio_ffmpeg4130_64.dll" ComponentId="{A8A2D6B6-96A8-4803-B012-D5D7FECD7CE8}" Directory_="APPDIR" Attributes="256" KeyPath="opencv_videoio_ffmpeg4130_64.dll"/>
+    <ROW Component="opencv_videoio_ffmpeg4130_64.dll_1" ComponentId="{E330C98C-FF72-4AD7-8DCC-1CB7DEEC5ECA}" Directory_="native_6_Dir" Attributes="256" KeyPath="opencv_videoio_ffmpeg4130_64.dll_1"/>
+    <ROW Component="opencv_videoio_ffmpeg4130_64.dll_2" ComponentId="{1788FAFE-C499-4E09-8266-E255343AEEB9}" Directory_="native_14_Dir" Attributes="256" KeyPath="opencv_videoio_ffmpeg4130_64.dll_2"/>
+    <ROW Component="vcruntime140_cor3.dll" ComponentId="{4684B498-8966-4C80-8C39-F544B6D78A8E}" Directory_="APPDIR" Attributes="256" KeyPath="vcruntime140_cor3.dll"/>
+    <ROW Component="wpfgfx_cor3.dll" ComponentId="{3ABFC01D-C432-477E-92B9-6DA354C2FEEC}" Directory_="APPDIR" Attributes="256" KeyPath="wpfgfx_cor3.dll"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.MsiFeatsComponent">
     <ROW Feature="MainFeature" Title="MainFeature" Description="Description" Display="1" Level="1" Directory_="APPDIR" Attributes="0"/>
@@ -172,30 +171,30 @@
     <ROW File="bincrtr.dll" Component_="bincrtr.dll" FileName="bincrtr.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\bincrtr.dll" SelfReg="false"/>
     <ROW File="CommunityToolkit.Mvvm.dll" Component_="CommunityToolkit.Mvvm.dll" FileName="COMMUN~1.DLL|CommunityToolkit.Mvvm.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\CommunityToolkit.Mvvm.dll" SelfReg="false"/>
     <ROW File="D3DCompiler_47_cor3.dll" Component_="D3DCompiler_47_cor3.dll" FileName="D3DCOM~1.DLL|D3DCompiler_47_cor3.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\D3DCompiler_47_cor3.dll" SelfReg="false"/>
-    <ROW File="DebugLogger.dll" Component_="DebugLogger.dll" FileName="DEBUGL~1.DLL|DebugLogger.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\DebugLogger.dll" SelfReg="false"/>
-    <ROW File="DebugLogger.pdb" Component_="DebugLogger.dll" FileName="DEBUGL~1.PDB|DebugLogger.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\DebugLogger.pdb" SelfReg="false"/>
+    <ROW File="DebugLogger.dll" Component_="DebugLogger.dll_2" FileName="DEBUGL~1.DLL|DebugLogger.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\DebugLogger.dll" SelfReg="false"/>
+    <ROW File="DebugLogger.pdb" Component_="DebugLogger.dll_2" FileName="DEBUGL~1.PDB|DebugLogger.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\DebugLogger.pdb" SelfReg="false"/>
     <ROW File="libde265.dll" Component_="libde265.dll" FileName="libde265.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\libde265.dll" SelfReg="false"/>
     <ROW File="libheif.dll" Component_="libheif.dll" FileName="libheif.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\libheif.dll" SelfReg="false"/>
     <ROW File="libx265.dll" Component_="libx265.dll" FileName="libx265.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\libx265.dll" SelfReg="false"/>
     <ROW File="Magick.NativeQ8x64.dll" Component_="Magick.NativeQ8x64.dll" FileName="MAGICK~1.DLL|Magick.Native-Q8-x64.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\Magick.Native-Q8-x64.dll" SelfReg="false"/>
-    <ROW File="Magick.NETQ8AnyCPU.dll" Component_="Magick.NETQ8AnyCPU.dll" FileName="MAGICK~2.DLL|Magick.NET-Q8-AnyCPU.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\Magick.NET-Q8-AnyCPU.dll" SelfReg="false"/>
-    <ROW File="Magick.NET.Core.dll" Component_="Magick.NET.Core.dll" FileName="MAGICK~3.DLL|Magick.NET.Core.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\Magick.NET.Core.dll" SelfReg="false"/>
+    <ROW File="Magick.NETQ8AnyCPU.dll" Component_="Magick.NETQ8AnyCPU.dll" FileName="MAGICK~3.DLL|Magick.NET-Q8-AnyCPU.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\Magick.NET-Q8-AnyCPU.dll" SelfReg="false"/>
+    <ROW File="Magick.NET.Core.dll" Component_="Magick.NET.Core.dll" FileName="MAGICK~2.DLL|Magick.NET.Core.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\Magick.NET.Core.dll" SelfReg="false"/>
     <ROW File="MetadataExtractor.dll" Component_="MetadataExtractor.dll" FileName="METADA~1.DLL|MetadataExtractor.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\MetadataExtractor.dll" SelfReg="false"/>
     <ROW File="Microsoft.Extensions.DependencyInjection.Abstractions.dll" Component_="Microsoft.Extensions.DependencyInjection.Abstractions.dll" FileName="MICROS~1.DLL|Microsoft.Extensions.DependencyInjection.Abstractions.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\Microsoft.Extensions.DependencyInjection.Abstractions.dll" SelfReg="false"/>
     <ROW File="Microsoft.Win32.SystemEvents.dll" Component_="Microsoft.Win32.SystemEvents.dll" FileName="MICROS~2.DLL|Microsoft.Win32.SystemEvents.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\Microsoft.Win32.SystemEvents.dll" SelfReg="false"/>
     <ROW File="Microsoft.WindowsAPICodePack.dll" Component_="Microsoft.WindowsAPICodePack.dll" FileName="MICROS~3.DLL|Microsoft.WindowsAPICodePack.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\Microsoft.WindowsAPICodePack.dll" SelfReg="false"/>
     <ROW File="Microsoft.WindowsAPICodePack.Shell.dll" Component_="Microsoft.WindowsAPICodePack.Shell.dll" FileName="MICROS~4.DLL|Microsoft.WindowsAPICodePack.Shell.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\Microsoft.WindowsAPICodePack.Shell.dll" SelfReg="false"/>
-    <ROW File="OpenCvSharp.dll" Component_="OpenCvSharp.dll" FileName="OPENCV~1.DLL|OpenCvSharp.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\OpenCvSharp.dll" SelfReg="false"/>
-    <ROW File="OpenCvSharp.WpfExtensions.dll" Component_="OpenCvSharp.WpfExtensions.dll" FileName="OPENCV~2.DLL|OpenCvSharp.WpfExtensions.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\OpenCvSharp.WpfExtensions.dll" SelfReg="false"/>
-    <ROW File="OpenCvSharpExtern.dll" Component_="OpenCvSharpExtern.dll" FileName="OPENCV~3.DLL|OpenCvSharpExtern.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\OpenCvSharpExtern.dll" SelfReg="false"/>
-    <ROW File="opencv_videoio_ffmpeg4130_64.dll" Component_="opencv_videoio_ffmpeg4130_64.dll" FileName="OPENCV~4.DLL|opencv_videoio_ffmpeg4130_64.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\opencv_videoio_ffmpeg4130_64.dll" SelfReg="false"/>
+    <ROW File="OpenCvSharp.dll" Component_="OpenCvSharp.dll" FileName="OPENCV~2.DLL|OpenCvSharp.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\OpenCvSharp.dll" SelfReg="false"/>
+    <ROW File="OpenCvSharp.WpfExtensions.dll" Component_="OpenCvSharp.WpfExtensions.dll" FileName="OPENCV~3.DLL|OpenCvSharp.WpfExtensions.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\OpenCvSharp.WpfExtensions.dll" SelfReg="false"/>
+    <ROW File="OpenCvSharpExtern.dll" Component_="OpenCvSharpExtern.dll" FileName="OPENCV~4.DLL|OpenCvSharpExtern.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\OpenCvSharpExtern.dll" SelfReg="false"/>
+    <ROW File="opencv_videoio_ffmpeg4130_64.dll" Component_="opencv_videoio_ffmpeg4130_64.dll" FileName="OPENCV~1.DLL|opencv_videoio_ffmpeg4130_64.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\opencv_videoio_ffmpeg4130_64.dll" SelfReg="false"/>
     <ROW File="PenImc_cor3.dll" Component_="PenImc_cor3.dll" FileName="PENIMC~1.DLL|PenImc_cor3.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\PenImc_cor3.dll" SelfReg="false"/>
-    <ROW File="PictureSorterv2000.deps.json" Component_="PictureSorterv2000.deps.json" FileName="PICTUR~1.JSO|Picture-Sorter-v-2-0-0-0.deps.json" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\Picture-Sorter-v-2-0-0-0.deps.json" SelfReg="false"/>
+    <ROW File="PictureSorterv2000.deps.json" Component_="PictureSorterv2000.deps.json_2" FileName="PICTUR~1.JSO|Picture-Sorter-v-2-0-0-0.deps.json" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\Picture-Sorter-v-2-0-0-0.deps.json" SelfReg="false"/>
     <ROW File="PictureSorterv2000.dll" Component_="PictureSorterv2000.dll" FileName="PICTUR~1.DLL|Picture-Sorter-v-2-0-0-0.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\Picture-Sorter-v-2-0-0-0.dll" SelfReg="false"/>
-    <ROW File="PictureSorterv2000.dll.config" Component_="PictureSorterv2000.deps.json" FileName="PICTUR~1.CON|Picture-Sorter-v-2-0-0-0.dll.config" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\Picture-Sorter-v-2-0-0-0.dll.config" SelfReg="false"/>
-    <ROW File="PictureSorterv2000.exe" Component_="PictureSorterv2000.exe" FileName="PICTUR~1.EXE|Picture-Sorter-v-2-0-0-0.exe" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\Picture-Sorter-v-2-0-0-0.exe" SelfReg="false" DigSign="true"/>
-    <ROW File="PictureSorterv2000.pdb" Component_="PictureSorterv2000.exe" FileName="PICTUR~1.PDB|Picture-Sorter-v-2-0-0-0.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\Picture-Sorter-v-2-0-0-0.pdb" SelfReg="false"/>
-    <ROW File="PictureSorterv2000.runtimeconfig.json" Component_="PictureSorterv2000.deps.json" FileName="PICTUR~2.JSO|Picture-Sorter-v-2-0-0-0.runtimeconfig.json" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\Picture-Sorter-v-2-0-0-0.runtimeconfig.json" SelfReg="false"/>
+    <ROW File="PictureSorterv2000.dll.config" Component_="PictureSorterv2000.deps.json_2" FileName="PICTUR~1.CON|Picture-Sorter-v-2-0-0-0.dll.config" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\Picture-Sorter-v-2-0-0-0.dll.config" SelfReg="false"/>
+    <ROW File="PictureSorterv2000.exe" Component_="PictureSorterv2000.exe_2" FileName="PICTUR~1.EXE|Picture-Sorter-v-2-0-0-0.exe" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\Picture-Sorter-v-2-0-0-0.exe" SelfReg="false" DigSign="true"/>
+    <ROW File="PictureSorterv2000.pdb" Component_="PictureSorterv2000.exe_2" FileName="PICTUR~1.PDB|Picture-Sorter-v-2-0-0-0.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\Picture-Sorter-v-2-0-0-0.pdb" SelfReg="false"/>
+    <ROW File="PictureSorterv2000.runtimeconfig.json" Component_="PictureSorterv2000.deps.json_2" FileName="PICTUR~2.JSO|Picture-Sorter-v-2-0-0-0.runtimeconfig.json" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\Picture-Sorter-v-2-0-0-0.runtimeconfig.json" SelfReg="false"/>
     <ROW File="PresentationNative_cor3.dll" Component_="PresentationNative_cor3.dll" FileName="PRESEN~1.DLL|PresentationNative_cor3.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\PresentationNative_cor3.dll" SelfReg="false"/>
     <ROW File="Prism.Container.Abstractions.dll" Component_="Prism.Container.Abstractions.dll" FileName="PRISMC~1.DLL|Prism.Container.Abstractions.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\Prism.Container.Abstractions.dll" SelfReg="false"/>
     <ROW File="Prism.dll" Component_="Prism.dll" FileName="Prism.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\Prism.dll" SelfReg="false"/>
@@ -204,18 +203,18 @@
     <ROW File="Magick.NativeQ8x64.dll.so" Component_="Magick.NativeQ8x64.dll.so" FileName="MAGICK~1.SO|Magick.Native-Q8-x64.dll.so" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\runtimes\linux-musl-x64\native\Magick.Native-Q8-x64.dll.so" SelfReg="false"/>
     <ROW File="libheif.so" Component_="libheif.so" FileName="libheif.so" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\runtimes\linux-x64\native\libheif.so" SelfReg="false"/>
     <ROW File="libx265.so.206" Component_="libheif.so" FileName="LIBX26~1.206|libx265.so.206" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\runtimes\linux-x64\native\libx265.so.206" SelfReg="false"/>
-    <ROW File="Magick.NativeQ8x64.dll.so_4" Component_="libheif.so" FileName="MAGICK~1.SO|Magick.Native-Q8-x64.dll.so" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\runtimes\linux-x64\native\Magick.Native-Q8-x64.dll.so" SelfReg="false"/>
+    <ROW File="Magick.NativeQ8x64.dll.so_1" Component_="libheif.so" FileName="MAGICK~1.SO|Magick.Native-Q8-x64.dll.so" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\runtimes\linux-x64\native\Magick.Native-Q8-x64.dll.so" SelfReg="false"/>
     <ROW File="Magick.NativeQ8arm64.dll.dylib" Component_="Magick.NativeQ8arm64.dll.dylib" FileName="MAGICK~1.DYL|Magick.Native-Q8-arm64.dll.dylib" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\runtimes\osx-arm64\native\Magick.Native-Q8-arm64.dll.dylib" SelfReg="false"/>
     <ROW File="Magick.NativeQ8x64.dll.dylib" Component_="Magick.NativeQ8x64.dll.dylib" FileName="MAGICK~1.DYL|Magick.Native-Q8-x64.dll.dylib" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\runtimes\osx-x64\native\Magick.Native-Q8-x64.dll.dylib" SelfReg="false"/>
-    <ROW File="Microsoft.Win32.SystemEvents.dll_4" Component_="Microsoft.Win32.SystemEvents.dll_4" FileName="MICROS~1.DLL|Microsoft.Win32.SystemEvents.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\runtimes\win\lib\net8.0\Microsoft.Win32.SystemEvents.dll" SelfReg="false"/>
+    <ROW File="Microsoft.Win32.SystemEvents.dll_1" Component_="Microsoft.Win32.SystemEvents.dll_1" FileName="MICROS~1.DLL|Microsoft.Win32.SystemEvents.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\runtimes\win\lib\net8.0\Microsoft.Win32.SystemEvents.dll" SelfReg="false"/>
     <ROW File="Magick.NativeQ8arm64.dll" Component_="Magick.NativeQ8arm64.dll" FileName="MAGICK~1.DLL|Magick.Native-Q8-arm64.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\runtimes\win-arm64\native\Magick.Native-Q8-arm64.dll" SelfReg="false"/>
-    <ROW File="aom.dll_3" Component_="aom.dll_3" FileName="aom.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\runtimes\win-x64\native\aom.dll" SelfReg="false"/>
-    <ROW File="libde265.dll_3" Component_="libde265.dll_3" FileName="libde265.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\runtimes\win-x64\native\libde265.dll" SelfReg="false"/>
-    <ROW File="libheif.dll_3" Component_="libheif.dll_3" FileName="libheif.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\runtimes\win-x64\native\libheif.dll" SelfReg="false"/>
-    <ROW File="libx265.dll_3" Component_="libx265.dll_3" FileName="libx265.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\runtimes\win-x64\native\libx265.dll" SelfReg="false"/>
-    <ROW File="Magick.NativeQ8x64.dll_3" Component_="Magick.NativeQ8x64.dll_3" FileName="MAGICK~1.DLL|Magick.Native-Q8-x64.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\runtimes\win-x64\native\Magick.Native-Q8-x64.dll" SelfReg="false"/>
-    <ROW File="OpenCvSharpExtern.dll_3" Component_="OpenCvSharpExtern.dll_3" FileName="OPENCV~1.DLL|OpenCvSharpExtern.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\runtimes\win-x64\native\OpenCvSharpExtern.dll" SelfReg="false"/>
-    <ROW File="opencv_videoio_ffmpeg4130_64.dll_3" Component_="opencv_videoio_ffmpeg4130_64.dll_3" FileName="OPENCV~2.DLL|opencv_videoio_ffmpeg4130_64.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\runtimes\win-x64\native\opencv_videoio_ffmpeg4130_64.dll" SelfReg="false"/>
+    <ROW File="aom.dll_1" Component_="aom.dll_1" FileName="aom.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\runtimes\win-x64\native\aom.dll" SelfReg="false"/>
+    <ROW File="libde265.dll_1" Component_="libde265.dll_1" FileName="libde265.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\runtimes\win-x64\native\libde265.dll" SelfReg="false"/>
+    <ROW File="libheif.dll_1" Component_="libheif.dll_1" FileName="libheif.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\runtimes\win-x64\native\libheif.dll" SelfReg="false"/>
+    <ROW File="libx265.dll_1" Component_="libx265.dll_1" FileName="libx265.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\runtimes\win-x64\native\libx265.dll" SelfReg="false"/>
+    <ROW File="Magick.NativeQ8x64.dll_1" Component_="Magick.NativeQ8x64.dll_1" FileName="MAGICK~1.DLL|Magick.Native-Q8-x64.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\runtimes\win-x64\native\Magick.Native-Q8-x64.dll" SelfReg="false"/>
+    <ROW File="OpenCvSharpExtern.dll_1" Component_="OpenCvSharpExtern.dll_1" FileName="OPENCV~1.DLL|OpenCvSharpExtern.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\runtimes\win-x64\native\OpenCvSharpExtern.dll" SelfReg="false"/>
+    <ROW File="opencv_videoio_ffmpeg4130_64.dll_1" Component_="opencv_videoio_ffmpeg4130_64.dll_1" FileName="OPENCV~2.DLL|opencv_videoio_ffmpeg4130_64.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\runtimes\win-x64\native\opencv_videoio_ffmpeg4130_64.dll" SelfReg="false"/>
     <ROW File="Magick.NativeQ8x86.dll" Component_="Magick.NativeQ8x86.dll" FileName="MAGICK~1.DLL|Magick.Native-Q8-x86.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\runtimes\win-x86\native\Magick.Native-Q8-x86.dll" SelfReg="false"/>
     <ROW File="System.Drawing.Common.dll" Component_="System.Drawing.Common.dll" FileName="SYSTEM~1.DLL|System.Drawing.Common.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\System.Drawing.Common.dll" SelfReg="false"/>
     <ROW File="System.Private.Windows.Core.dll" Component_="System.Private.Windows.Core.dll" FileName="SYSTEM~2.DLL|System.Private.Windows.Core.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\System.Private.Windows.Core.dll" SelfReg="false"/>
@@ -223,47 +222,47 @@
     <ROW File="vcruntime140_cor3.dll" Component_="vcruntime140_cor3.dll" FileName="VCRUNT~1.DLL|vcruntime140_cor3.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\vcruntime140_cor3.dll" SelfReg="false"/>
     <ROW File="wpfgfx_cor3.dll" Component_="wpfgfx_cor3.dll" FileName="WPFGFX~1.DLL|wpfgfx_cor3.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\wpfgfx_cor3.dll" SelfReg="false"/>
     <ROW File="XmpCore.dll" Component_="XmpCore.dll" FileName="XmpCore.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\XmpCore.dll" SelfReg="false"/>
-    <ROW File="bincrtr.dll_2" Component_="bincrtr.dll_2" FileName="bincrtr.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\bincrtr.dll" SelfReg="false"/>
-    <ROW File="CommunityToolkit.Mvvm.dll_2" Component_="CommunityToolkit.Mvvm.dll_2" FileName="COMMUN~1.DLL|CommunityToolkit.Mvvm.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\CommunityToolkit.Mvvm.dll" SelfReg="false"/>
-    <ROW File="DebugLogger.dll_2" Component_="DebugLogger.dll_2" FileName="DEBUGL~1.DLL|DebugLogger.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\DebugLogger.dll" SelfReg="false"/>
-    <ROW File="DebugLogger.pdb_2" Component_="DebugLogger.dll_2" FileName="DEBUGL~1.PDB|DebugLogger.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\DebugLogger.pdb" SelfReg="false"/>
-    <ROW File="Magick.NETQ8AnyCPU.dll_2" Component_="Magick.NETQ8AnyCPU.dll_2" FileName="MAGICK~1.DLL|Magick.NET-Q8-AnyCPU.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\Magick.NET-Q8-AnyCPU.dll" SelfReg="false"/>
-    <ROW File="Magick.NET.Core.dll_2" Component_="Magick.NET.Core.dll_2" FileName="MAGICK~2.DLL|Magick.NET.Core.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\Magick.NET.Core.dll" SelfReg="false"/>
-    <ROW File="Microsoft.Extensions.DependencyInj_2_ection.Abstractions.dll" Component_="Microsoft.Extensions.DependencyInj_2_ection.Abstractions.dll" FileName="MICROS~1.DLL|Microsoft.Extensions.DependencyInjection.Abstractions.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\Microsoft.Extensions.DependencyInjection.Abstractions.dll" SelfReg="false"/>
-    <ROW File="Microsoft.Win32.SystemEvents.dll_5" Component_="Microsoft.Win32.SystemEvents.dll_5" FileName="MICROS~2.DLL|Microsoft.Win32.SystemEvents.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\Microsoft.Win32.SystemEvents.dll" SelfReg="false"/>
-    <ROW File="Microsoft.WindowsAPICodePack.dll_2" Component_="Microsoft.WindowsAPICodePack.dll_2" FileName="MICROS~3.DLL|Microsoft.WindowsAPICodePack.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\Microsoft.WindowsAPICodePack.dll" SelfReg="false"/>
-    <ROW File="Microsoft.WindowsAPICodePack.Shell.dll_2" Component_="Microsoft.WindowsAPICodePack.Shell.dll_2" FileName="MICROS~4.DLL|Microsoft.WindowsAPICodePack.Shell.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\Microsoft.WindowsAPICodePack.Shell.dll" SelfReg="false"/>
-    <ROW File="OpenCvSharp.dll_2" Component_="OpenCvSharp.dll_2" FileName="OPENCV~1.DLL|OpenCvSharp.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\OpenCvSharp.dll" SelfReg="false"/>
-    <ROW File="OpenCvSharp.WpfExtensions.dll_2" Component_="OpenCvSharp.WpfExtensions.dll_2" FileName="OPENCV~2.DLL|OpenCvSharp.WpfExtensions.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\OpenCvSharp.WpfExtensions.dll" SelfReg="false"/>
-    <ROW File="PictureSorterv2000.deps.json_2" Component_="PictureSorterv2000.deps.json_2" FileName="PICTUR~1.JSO|Picture-Sorter-v-2-0-0-0.deps.json" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\Picture-Sorter-v-2-0-0-0.deps.json" SelfReg="false"/>
-    <ROW File="PictureSorterv2000.dll_2" Component_="PictureSorterv2000.dll_2" FileName="PICTUR~1.DLL|Picture-Sorter-v-2-0-0-0.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\Picture-Sorter-v-2-0-0-0.dll" SelfReg="false"/>
-    <ROW File="PictureSorterv2000.dll.config_2" Component_="PictureSorterv2000.deps.json_2" FileName="PICTUR~1.CON|Picture-Sorter-v-2-0-0-0.dll.config" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\Picture-Sorter-v-2-0-0-0.dll.config" SelfReg="false"/>
-    <ROW File="PictureSorterv2000.exe_2" Component_="PictureSorterv2000.exe_2" FileName="PICTUR~1.EXE|Picture-Sorter-v-2-0-0-0.exe" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\Picture-Sorter-v-2-0-0-0.exe" SelfReg="false" DigSign="true"/>
-    <ROW File="PictureSorterv2000.pdb_2" Component_="PictureSorterv2000.exe_2" FileName="PICTUR~1.PDB|Picture-Sorter-v-2-0-0-0.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\Picture-Sorter-v-2-0-0-0.pdb" SelfReg="false"/>
-    <ROW File="PictureSorterv2000.runtimeconfig.json_2" Component_="PictureSorterv2000.deps.json_2" FileName="PICTUR~2.JSO|Picture-Sorter-v-2-0-0-0.runtimeconfig.json" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\Picture-Sorter-v-2-0-0-0.runtimeconfig.json" SelfReg="false"/>
-    <ROW File="Prism.Container.Abstractions.dll_2" Component_="Prism.Container.Abstractions.dll_2" FileName="PRISMC~1.DLL|Prism.Container.Abstractions.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\Prism.Container.Abstractions.dll" SelfReg="false"/>
-    <ROW File="Prism.dll_2" Component_="Prism.dll_2" FileName="Prism.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\Prism.dll" SelfReg="false"/>
-    <ROW File="Prism.Events.dll_2" Component_="Prism.Events.dll_2" FileName="PRISME~1.DLL|Prism.Events.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\Prism.Events.dll" SelfReg="false"/>
-    <ROW File="Magick.NativeQ8arm64.dll.so_2" Component_="Magick.NativeQ8arm64.dll.so_2" FileName="MAGICK~1.SO|Magick.Native-Q8-arm64.dll.so" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\linux-arm64\native\Magick.Native-Q8-arm64.dll.so" SelfReg="false"/>
-    <ROW File="Magick.NativeQ8x64.dll.so_5" Component_="Magick.NativeQ8x64.dll.so_2" FileName="MAGICK~1.SO|Magick.Native-Q8-x64.dll.so" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\linux-musl-x64\native\Magick.Native-Q8-x64.dll.so" SelfReg="false"/>
-    <ROW File="libheif.so_2" Component_="libheif.so_2" FileName="libheif.so" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\linux-x64\native\libheif.so" SelfReg="false"/>
-    <ROW File="libx265.so.206_2" Component_="libheif.so_2" FileName="LIBX26~1.206|libx265.so.206" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\linux-x64\native\libx265.so.206" SelfReg="false"/>
-    <ROW File="Magick.NativeQ8x64.dll.so_6" Component_="libheif.so_2" FileName="MAGICK~1.SO|Magick.Native-Q8-x64.dll.so" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\linux-x64\native\Magick.Native-Q8-x64.dll.so" SelfReg="false"/>
-    <ROW File="Magick.NativeQ8arm64.dll.dylib_2" Component_="Magick.NativeQ8arm64.dll.dylib_2" FileName="MAGICK~1.DYL|Magick.Native-Q8-arm64.dll.dylib" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\osx-arm64\native\Magick.Native-Q8-arm64.dll.dylib" SelfReg="false"/>
-    <ROW File="Magick.NativeQ8x64.dll.dylib_2" Component_="Magick.NativeQ8x64.dll.dylib_2" FileName="MAGICK~1.DYL|Magick.Native-Q8-x64.dll.dylib" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\osx-x64\native\Magick.Native-Q8-x64.dll.dylib" SelfReg="false"/>
-    <ROW File="Microsoft.Win32.SystemEvents.dll_6" Component_="Microsoft.Win32.SystemEvents.dll_6" FileName="MICROS~1.DLL|Microsoft.Win32.SystemEvents.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\win\lib\net8.0\Microsoft.Win32.SystemEvents.dll" SelfReg="false"/>
-    <ROW File="Magick.NativeQ8arm64.dll_2" Component_="Magick.NativeQ8arm64.dll_2" FileName="MAGICK~1.DLL|Magick.Native-Q8-arm64.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\win-arm64\native\Magick.Native-Q8-arm64.dll" SelfReg="false"/>
-    <ROW File="aom.dll_4" Component_="aom.dll_4" FileName="aom.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\win-x64\native\aom.dll" SelfReg="false"/>
-    <ROW File="libde265.dll_4" Component_="libde265.dll_4" FileName="libde265.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\win-x64\native\libde265.dll" SelfReg="false"/>
-    <ROW File="libheif.dll_4" Component_="libheif.dll_4" FileName="libheif.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\win-x64\native\libheif.dll" SelfReg="false"/>
-    <ROW File="libx265.dll_4" Component_="libx265.dll_4" FileName="libx265.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\win-x64\native\libx265.dll" SelfReg="false"/>
-    <ROW File="Magick.NativeQ8x64.dll_4" Component_="Magick.NativeQ8x64.dll_4" FileName="MAGICK~1.DLL|Magick.Native-Q8-x64.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\win-x64\native\Magick.Native-Q8-x64.dll" SelfReg="false"/>
-    <ROW File="OpenCvSharpExtern.dll_4" Component_="OpenCvSharpExtern.dll_4" FileName="OPENCV~1.DLL|OpenCvSharpExtern.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\win-x64\native\OpenCvSharpExtern.dll" SelfReg="false"/>
-    <ROW File="opencv_videoio_ffmpeg4130_64.dll_4" Component_="opencv_videoio_ffmpeg4130_64.dll_4" FileName="OPENCV~2.DLL|opencv_videoio_ffmpeg4130_64.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\win-x64\native\opencv_videoio_ffmpeg4130_64.dll" SelfReg="false"/>
-    <ROW File="Magick.NativeQ8x86.dll_2" Component_="Magick.NativeQ8x86.dll_2" FileName="MAGICK~1.DLL|Magick.Native-Q8-x86.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\win-x86\native\Magick.Native-Q8-x86.dll" SelfReg="false"/>
-    <ROW File="System.Drawing.Common.dll_2" Component_="System.Drawing.Common.dll_2" FileName="SYSTEM~1.DLL|System.Drawing.Common.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\System.Drawing.Common.dll" SelfReg="false"/>
-    <ROW File="System.Private.Windows.Core.dll_2" Component_="System.Private.Windows.Core.dll_2" FileName="SYSTEM~2.DLL|System.Private.Windows.Core.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\System.Private.Windows.Core.dll" SelfReg="false"/>
-    <ROW File="System.Private.Windows.GdiPlus.dll_2" Component_="System.Private.Windows.GdiPlus.dll_2" FileName="SYSTEM~3.DLL|System.Private.Windows.GdiPlus.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\System.Private.Windows.GdiPlus.dll" SelfReg="false"/>
+    <ROW File="bincrtr.dll_1" Component_="bincrtr.dll_1" FileName="bincrtr.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\bincrtr.dll" SelfReg="false"/>
+    <ROW File="CommunityToolkit.Mvvm.dll_1" Component_="CommunityToolkit.Mvvm.dll_1" FileName="COMMUN~1.DLL|CommunityToolkit.Mvvm.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\CommunityToolkit.Mvvm.dll" SelfReg="false"/>
+    <ROW File="DebugLogger.dll_1" Component_="DebugLogger.dll_1" FileName="DEBUGL~1.DLL|DebugLogger.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\DebugLogger.dll" SelfReg="false"/>
+    <ROW File="DebugLogger.pdb_1" Component_="DebugLogger.dll_1" FileName="DEBUGL~1.PDB|DebugLogger.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\DebugLogger.pdb" SelfReg="false"/>
+    <ROW File="Magick.NETQ8AnyCPU.dll_1" Component_="Magick.NETQ8AnyCPU.dll_1" FileName="MAGICK~1.DLL|Magick.NET-Q8-AnyCPU.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\Magick.NET-Q8-AnyCPU.dll" SelfReg="false"/>
+    <ROW File="Magick.NET.Core.dll_1" Component_="Magick.NET.Core.dll_1" FileName="MAGICK~2.DLL|Magick.NET.Core.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\Magick.NET.Core.dll" SelfReg="false"/>
+    <ROW File="Microsoft.Extensions.DependencyInj_1_ection.Abstractions.dll" Component_="Microsoft.Extensions.DependencyInj_1_ection.Abstractions.dll" FileName="MICROS~1.DLL|Microsoft.Extensions.DependencyInjection.Abstractions.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\Microsoft.Extensions.DependencyInjection.Abstractions.dll" SelfReg="false"/>
+    <ROW File="Microsoft.Win32.SystemEvents.dll_2" Component_="Microsoft.Win32.SystemEvents.dll_2" FileName="MICROS~2.DLL|Microsoft.Win32.SystemEvents.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\Microsoft.Win32.SystemEvents.dll" SelfReg="false"/>
+    <ROW File="Microsoft.WindowsAPICodePack.dll_1" Component_="Microsoft.WindowsAPICodePack.dll_1" FileName="MICROS~3.DLL|Microsoft.WindowsAPICodePack.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\Microsoft.WindowsAPICodePack.dll" SelfReg="false"/>
+    <ROW File="Microsoft.WindowsAPICodePack.Shell.dll_1" Component_="Microsoft.WindowsAPICodePack.Shell.dll_1" FileName="MICROS~4.DLL|Microsoft.WindowsAPICodePack.Shell.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\Microsoft.WindowsAPICodePack.Shell.dll" SelfReg="false"/>
+    <ROW File="OpenCvSharp.dll_1" Component_="OpenCvSharp.dll_1" FileName="OPENCV~1.DLL|OpenCvSharp.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\OpenCvSharp.dll" SelfReg="false"/>
+    <ROW File="OpenCvSharp.WpfExtensions.dll_1" Component_="OpenCvSharp.WpfExtensions.dll_1" FileName="OPENCV~2.DLL|OpenCvSharp.WpfExtensions.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\OpenCvSharp.WpfExtensions.dll" SelfReg="false"/>
+    <ROW File="PictureSorterv2000.deps.json_1" Component_="PictureSorterv2000.deps.json_1" FileName="PICTUR~1.JSO|Picture-Sorter-v-2-0-0-0.deps.json" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\Picture-Sorter-v-2-0-0-0.deps.json" SelfReg="false"/>
+    <ROW File="PictureSorterv2000.dll_1" Component_="PictureSorterv2000.dll_1" FileName="PICTUR~1.DLL|Picture-Sorter-v-2-0-0-0.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\Picture-Sorter-v-2-0-0-0.dll" SelfReg="false"/>
+    <ROW File="PictureSorterv2000.dll.config_1" Component_="PictureSorterv2000.deps.json_1" FileName="PICTUR~1.CON|Picture-Sorter-v-2-0-0-0.dll.config" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\Picture-Sorter-v-2-0-0-0.dll.config" SelfReg="false"/>
+    <ROW File="PictureSorterv2000.exe_1" Component_="PictureSorterv2000.exe_1" FileName="PICTUR~1.EXE|Picture-Sorter-v-2-0-0-0.exe" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\Picture-Sorter-v-2-0-0-0.exe" SelfReg="false" DigSign="true"/>
+    <ROW File="PictureSorterv2000.pdb_1" Component_="PictureSorterv2000.exe_1" FileName="PICTUR~1.PDB|Picture-Sorter-v-2-0-0-0.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\Picture-Sorter-v-2-0-0-0.pdb" SelfReg="false"/>
+    <ROW File="PictureSorterv2000.runtimeconfig.json_1" Component_="PictureSorterv2000.deps.json_1" FileName="PICTUR~2.JSO|Picture-Sorter-v-2-0-0-0.runtimeconfig.json" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\Picture-Sorter-v-2-0-0-0.runtimeconfig.json" SelfReg="false"/>
+    <ROW File="Prism.Container.Abstractions.dll_1" Component_="Prism.Container.Abstractions.dll_1" FileName="PRISMC~1.DLL|Prism.Container.Abstractions.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\Prism.Container.Abstractions.dll" SelfReg="false"/>
+    <ROW File="Prism.dll_1" Component_="Prism.dll_1" FileName="Prism.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\Prism.dll" SelfReg="false"/>
+    <ROW File="Prism.Events.dll_1" Component_="Prism.Events.dll_1" FileName="PRISME~1.DLL|Prism.Events.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\Prism.Events.dll" SelfReg="false"/>
+    <ROW File="Magick.NativeQ8arm64.dll.so_1" Component_="Magick.NativeQ8arm64.dll.so_1" FileName="MAGICK~1.SO|Magick.Native-Q8-arm64.dll.so" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\linux-arm64\native\Magick.Native-Q8-arm64.dll.so" SelfReg="false"/>
+    <ROW File="Magick.NativeQ8x64.dll.so_2" Component_="Magick.NativeQ8x64.dll.so_1" FileName="MAGICK~1.SO|Magick.Native-Q8-x64.dll.so" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\linux-musl-x64\native\Magick.Native-Q8-x64.dll.so" SelfReg="false"/>
+    <ROW File="libheif.so_1" Component_="libheif.so_1" FileName="libheif.so" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\linux-x64\native\libheif.so" SelfReg="false"/>
+    <ROW File="libx265.so.206_1" Component_="libheif.so_1" FileName="LIBX26~1.206|libx265.so.206" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\linux-x64\native\libx265.so.206" SelfReg="false"/>
+    <ROW File="Magick.NativeQ8x64.dll.so_3" Component_="libheif.so_1" FileName="MAGICK~1.SO|Magick.Native-Q8-x64.dll.so" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\linux-x64\native\Magick.Native-Q8-x64.dll.so" SelfReg="false"/>
+    <ROW File="Magick.NativeQ8arm64.dll.dylib_1" Component_="Magick.NativeQ8arm64.dll.dylib_1" FileName="MAGICK~1.DYL|Magick.Native-Q8-arm64.dll.dylib" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\osx-arm64\native\Magick.Native-Q8-arm64.dll.dylib" SelfReg="false"/>
+    <ROW File="Magick.NativeQ8x64.dll.dylib_1" Component_="Magick.NativeQ8x64.dll.dylib_1" FileName="MAGICK~1.DYL|Magick.Native-Q8-x64.dll.dylib" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\osx-x64\native\Magick.Native-Q8-x64.dll.dylib" SelfReg="false"/>
+    <ROW File="Microsoft.Win32.SystemEvents.dll_3" Component_="Microsoft.Win32.SystemEvents.dll_3" FileName="MICROS~1.DLL|Microsoft.Win32.SystemEvents.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\win\lib\net8.0\Microsoft.Win32.SystemEvents.dll" SelfReg="false"/>
+    <ROW File="Magick.NativeQ8arm64.dll_1" Component_="Magick.NativeQ8arm64.dll_1" FileName="MAGICK~1.DLL|Magick.Native-Q8-arm64.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\win-arm64\native\Magick.Native-Q8-arm64.dll" SelfReg="false"/>
+    <ROW File="aom.dll_2" Component_="aom.dll_2" FileName="aom.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\win-x64\native\aom.dll" SelfReg="false"/>
+    <ROW File="libde265.dll_2" Component_="libde265.dll_2" FileName="libde265.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\win-x64\native\libde265.dll" SelfReg="false"/>
+    <ROW File="libheif.dll_2" Component_="libheif.dll_2" FileName="libheif.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\win-x64\native\libheif.dll" SelfReg="false"/>
+    <ROW File="libx265.dll_2" Component_="libx265.dll_2" FileName="libx265.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\win-x64\native\libx265.dll" SelfReg="false"/>
+    <ROW File="Magick.NativeQ8x64.dll_2" Component_="Magick.NativeQ8x64.dll_2" FileName="MAGICK~1.DLL|Magick.Native-Q8-x64.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\win-x64\native\Magick.Native-Q8-x64.dll" SelfReg="false"/>
+    <ROW File="OpenCvSharpExtern.dll_2" Component_="OpenCvSharpExtern.dll_2" FileName="OPENCV~1.DLL|OpenCvSharpExtern.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\win-x64\native\OpenCvSharpExtern.dll" SelfReg="false"/>
+    <ROW File="opencv_videoio_ffmpeg4130_64.dll_2" Component_="opencv_videoio_ffmpeg4130_64.dll_2" FileName="OPENCV~2.DLL|opencv_videoio_ffmpeg4130_64.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\win-x64\native\opencv_videoio_ffmpeg4130_64.dll" SelfReg="false"/>
+    <ROW File="Magick.NativeQ8x86.dll_1" Component_="Magick.NativeQ8x86.dll_1" FileName="MAGICK~1.DLL|Magick.Native-Q8-x86.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\runtimes\win-x86\native\Magick.Native-Q8-x86.dll" SelfReg="false"/>
+    <ROW File="System.Drawing.Common.dll_1" Component_="System.Drawing.Common.dll_1" FileName="SYSTEM~1.DLL|System.Drawing.Common.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\System.Drawing.Common.dll" SelfReg="false"/>
+    <ROW File="System.Private.Windows.Core.dll_1" Component_="System.Private.Windows.Core.dll_1" FileName="SYSTEM~2.DLL|System.Private.Windows.Core.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\System.Private.Windows.Core.dll" SelfReg="false"/>
+    <ROW File="System.Private.Windows.GdiPlus.dll_1" Component_="System.Private.Windows.GdiPlus.dll_1" FileName="SYSTEM~3.DLL|System.Private.Windows.GdiPlus.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\_1\System.Private.Windows.GdiPlus.dll" SelfReg="false"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.custcomp.MsiShortcutPropertyComponent">
     <ROW MsiShortcutProperty="PictureSorterv20000" Shortcut_="PictureSorterv2000" PropertyKey="System.AppUserModel.PreventPinning" PropVariantValue="1"/>
@@ -340,7 +339,6 @@
     <ROW Feature_="MainFeature" Component_="bincrtr.dll"/>
     <ROW Feature_="MainFeature" Component_="CommunityToolkit.Mvvm.dll"/>
     <ROW Feature_="MainFeature" Component_="D3DCompiler_47_cor3.dll"/>
-    <ROW Feature_="MainFeature" Component_="DebugLogger.dll"/>
     <ROW Feature_="MainFeature" Component_="libde265.dll"/>
     <ROW Feature_="MainFeature" Component_="libheif.dll"/>
     <ROW Feature_="MainFeature" Component_="libx265.dll"/>
@@ -357,9 +355,7 @@
     <ROW Feature_="MainFeature" Component_="OpenCvSharpExtern.dll"/>
     <ROW Feature_="MainFeature" Component_="opencv_videoio_ffmpeg4130_64.dll"/>
     <ROW Feature_="MainFeature" Component_="PenImc_cor3.dll"/>
-    <ROW Feature_="MainFeature" Component_="PictureSorterv2000.deps.json"/>
     <ROW Feature_="MainFeature" Component_="PictureSorterv2000.dll"/>
-    <ROW Feature_="MainFeature" Component_="PictureSorterv2000.exe"/>
     <ROW Feature_="MainFeature" Component_="PresentationNative_cor3.dll"/>
     <ROW Feature_="MainFeature" Component_="Prism.Container.Abstractions.dll"/>
     <ROW Feature_="MainFeature" Component_="Prism.dll"/>
@@ -369,15 +365,15 @@
     <ROW Feature_="MainFeature" Component_="libheif.so"/>
     <ROW Feature_="MainFeature" Component_="Magick.NativeQ8arm64.dll.dylib"/>
     <ROW Feature_="MainFeature" Component_="Magick.NativeQ8x64.dll.dylib"/>
-    <ROW Feature_="MainFeature" Component_="Microsoft.Win32.SystemEvents.dll_4"/>
+    <ROW Feature_="MainFeature" Component_="Microsoft.Win32.SystemEvents.dll_1"/>
     <ROW Feature_="MainFeature" Component_="Magick.NativeQ8arm64.dll"/>
-    <ROW Feature_="MainFeature" Component_="aom.dll_3"/>
-    <ROW Feature_="MainFeature" Component_="libde265.dll_3"/>
-    <ROW Feature_="MainFeature" Component_="libheif.dll_3"/>
-    <ROW Feature_="MainFeature" Component_="libx265.dll_3"/>
-    <ROW Feature_="MainFeature" Component_="Magick.NativeQ8x64.dll_3"/>
-    <ROW Feature_="MainFeature" Component_="OpenCvSharpExtern.dll_3"/>
-    <ROW Feature_="MainFeature" Component_="opencv_videoio_ffmpeg4130_64.dll_3"/>
+    <ROW Feature_="MainFeature" Component_="aom.dll_1"/>
+    <ROW Feature_="MainFeature" Component_="libde265.dll_1"/>
+    <ROW Feature_="MainFeature" Component_="libheif.dll_1"/>
+    <ROW Feature_="MainFeature" Component_="libx265.dll_1"/>
+    <ROW Feature_="MainFeature" Component_="Magick.NativeQ8x64.dll_1"/>
+    <ROW Feature_="MainFeature" Component_="OpenCvSharpExtern.dll_1"/>
+    <ROW Feature_="MainFeature" Component_="opencv_videoio_ffmpeg4130_64.dll_1"/>
     <ROW Feature_="MainFeature" Component_="Magick.NativeQ8x86.dll"/>
     <ROW Feature_="MainFeature" Component_="System.Drawing.Common.dll"/>
     <ROW Feature_="MainFeature" Component_="System.Private.Windows.Core.dll"/>
@@ -385,45 +381,47 @@
     <ROW Feature_="MainFeature" Component_="vcruntime140_cor3.dll"/>
     <ROW Feature_="MainFeature" Component_="wpfgfx_cor3.dll"/>
     <ROW Feature_="MainFeature" Component_="XmpCore.dll"/>
-    <ROW Feature_="MainFeature" Component_="bincrtr.dll_2"/>
-    <ROW Feature_="MainFeature" Component_="CommunityToolkit.Mvvm.dll_2"/>
+    <ROW Feature_="MainFeature" Component_="bincrtr.dll_1"/>
+    <ROW Feature_="MainFeature" Component_="CommunityToolkit.Mvvm.dll_1"/>
+    <ROW Feature_="MainFeature" Component_="DebugLogger.dll_1"/>
+    <ROW Feature_="MainFeature" Component_="Magick.NETQ8AnyCPU.dll_1"/>
+    <ROW Feature_="MainFeature" Component_="Magick.NET.Core.dll_1"/>
+    <ROW Feature_="MainFeature" Component_="Microsoft.Extensions.DependencyInj_1_ection.Abstractions.dll"/>
+    <ROW Feature_="MainFeature" Component_="Microsoft.Win32.SystemEvents.dll_2"/>
+    <ROW Feature_="MainFeature" Component_="Microsoft.WindowsAPICodePack.dll_1"/>
+    <ROW Feature_="MainFeature" Component_="Microsoft.WindowsAPICodePack.Shell.dll_1"/>
+    <ROW Feature_="MainFeature" Component_="OpenCvSharp.dll_1"/>
+    <ROW Feature_="MainFeature" Component_="OpenCvSharp.WpfExtensions.dll_1"/>
+    <ROW Feature_="MainFeature" Component_="PictureSorterv2000.deps.json_1"/>
+    <ROW Feature_="MainFeature" Component_="PictureSorterv2000.dll_1"/>
+    <ROW Feature_="MainFeature" Component_="PictureSorterv2000.exe_1"/>
+    <ROW Feature_="MainFeature" Component_="Prism.Container.Abstractions.dll_1"/>
+    <ROW Feature_="MainFeature" Component_="Prism.dll_1"/>
+    <ROW Feature_="MainFeature" Component_="Prism.Events.dll_1"/>
+    <ROW Feature_="MainFeature" Component_="Magick.NativeQ8arm64.dll.so_1"/>
+    <ROW Feature_="MainFeature" Component_="Magick.NativeQ8x64.dll.so_1"/>
+    <ROW Feature_="MainFeature" Component_="libheif.so_1"/>
+    <ROW Feature_="MainFeature" Component_="Magick.NativeQ8arm64.dll.dylib_1"/>
+    <ROW Feature_="MainFeature" Component_="Magick.NativeQ8x64.dll.dylib_1"/>
+    <ROW Feature_="MainFeature" Component_="Microsoft.Win32.SystemEvents.dll_3"/>
+    <ROW Feature_="MainFeature" Component_="Magick.NativeQ8arm64.dll_1"/>
+    <ROW Feature_="MainFeature" Component_="aom.dll_2"/>
+    <ROW Feature_="MainFeature" Component_="libde265.dll_2"/>
+    <ROW Feature_="MainFeature" Component_="libheif.dll_2"/>
+    <ROW Feature_="MainFeature" Component_="libx265.dll_2"/>
+    <ROW Feature_="MainFeature" Component_="Magick.NativeQ8x64.dll_2"/>
+    <ROW Feature_="MainFeature" Component_="OpenCvSharpExtern.dll_2"/>
+    <ROW Feature_="MainFeature" Component_="opencv_videoio_ffmpeg4130_64.dll_2"/>
+    <ROW Feature_="MainFeature" Component_="Magick.NativeQ8x86.dll_1"/>
+    <ROW Feature_="MainFeature" Component_="System.Drawing.Common.dll_1"/>
+    <ROW Feature_="MainFeature" Component_="System.Private.Windows.Core.dll_1"/>
+    <ROW Feature_="MainFeature" Component_="System.Private.Windows.GdiPlus.dll_1"/>
     <ROW Feature_="MainFeature" Component_="DebugLogger.dll_2"/>
-    <ROW Feature_="MainFeature" Component_="Magick.NETQ8AnyCPU.dll_2"/>
-    <ROW Feature_="MainFeature" Component_="Magick.NET.Core.dll_2"/>
-    <ROW Feature_="MainFeature" Component_="Microsoft.Extensions.DependencyInj_2_ection.Abstractions.dll"/>
-    <ROW Feature_="MainFeature" Component_="Microsoft.Win32.SystemEvents.dll_5"/>
-    <ROW Feature_="MainFeature" Component_="Microsoft.WindowsAPICodePack.dll_2"/>
-    <ROW Feature_="MainFeature" Component_="Microsoft.WindowsAPICodePack.Shell.dll_2"/>
-    <ROW Feature_="MainFeature" Component_="OpenCvSharp.dll_2"/>
-    <ROW Feature_="MainFeature" Component_="OpenCvSharp.WpfExtensions.dll_2"/>
     <ROW Feature_="MainFeature" Component_="PictureSorterv2000.deps.json_2"/>
-    <ROW Feature_="MainFeature" Component_="PictureSorterv2000.dll_2"/>
     <ROW Feature_="MainFeature" Component_="PictureSorterv2000.exe_2"/>
-    <ROW Feature_="MainFeature" Component_="Prism.Container.Abstractions.dll_2"/>
-    <ROW Feature_="MainFeature" Component_="Prism.dll_2"/>
-    <ROW Feature_="MainFeature" Component_="Prism.Events.dll_2"/>
-    <ROW Feature_="MainFeature" Component_="Magick.NativeQ8arm64.dll.so_2"/>
-    <ROW Feature_="MainFeature" Component_="Magick.NativeQ8x64.dll.so_2"/>
-    <ROW Feature_="MainFeature" Component_="libheif.so_2"/>
-    <ROW Feature_="MainFeature" Component_="Magick.NativeQ8arm64.dll.dylib_2"/>
-    <ROW Feature_="MainFeature" Component_="Magick.NativeQ8x64.dll.dylib_2"/>
-    <ROW Feature_="MainFeature" Component_="Microsoft.Win32.SystemEvents.dll_6"/>
-    <ROW Feature_="MainFeature" Component_="Magick.NativeQ8arm64.dll_2"/>
-    <ROW Feature_="MainFeature" Component_="aom.dll_4"/>
-    <ROW Feature_="MainFeature" Component_="libde265.dll_4"/>
-    <ROW Feature_="MainFeature" Component_="libheif.dll_4"/>
-    <ROW Feature_="MainFeature" Component_="libx265.dll_4"/>
-    <ROW Feature_="MainFeature" Component_="Magick.NativeQ8x64.dll_4"/>
-    <ROW Feature_="MainFeature" Component_="OpenCvSharpExtern.dll_4"/>
-    <ROW Feature_="MainFeature" Component_="opencv_videoio_ffmpeg4130_64.dll_4"/>
-    <ROW Feature_="MainFeature" Component_="Magick.NativeQ8x86.dll_2"/>
-    <ROW Feature_="MainFeature" Component_="System.Drawing.Common.dll_2"/>
-    <ROW Feature_="MainFeature" Component_="System.Private.Windows.Core.dll_2"/>
-    <ROW Feature_="MainFeature" Component_="System.Private.Windows.GdiPlus.dll_2"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.MsiIconsComponent">
     <ROW Name="PictureSorterv2000.exe" SourcePath="..\Picture-Sorter-v-2-0-0-0\bin\Release\net8.0-windows\publish\Picture-Sorter-v-2-0-0-0.exe" Index="0"/>
-    <ROW Name="_.exe" SourcePath="..\Resources\Ico\278.ico" Index="0"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.MsiInstExSeqComponent">
     <ROW Action="AI_DOWNGRADE" Condition="AI_NEWERPRODUCTFOUND AND (UILevel &lt;&gt; 5)" Sequence="210"/>
@@ -455,8 +453,8 @@
     <ROW Registry="Version" Root="-1" Key="Software\[Manufacturer]\[ProductName]" Name="Version" Value="[ProductVersion]" Component_="ProductInformation"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.MsiShortsComponent">
-    <ROW Shortcut="PictureSorterv2000" Directory_="ProgramMenuFolder" Name="PICTUR~1.0|Picture Sorter V2.2.1.0" Component_="PictureSorterv2000.exe" Target="[#PictureSorterv2000.exe]" Hotkey="0" Icon_="PictureSorterv2000.exe" IconIndex="0" ShowCmd="1" WkDir="publish_Dir"/>
-    <ROW Shortcut="PictureSorterv2000_1" Directory_="DesktopFolder" Name="PICTUR~1.0|Picture Sorter V2.2.1.0" Component_="PictureSorterv2000.exe" Target="[#PictureSorterv2000.exe]" Hotkey="0" Icon_="PictureSorterv2000.exe" IconIndex="0" ShowCmd="1" WkDir="publish_Dir"/>
+    <ROW Shortcut="PictureSorterv2000" Directory_="ProgramMenuFolder" Name="PICTUR~1.0|Picture Sorter v2.3.0.0" Component_="PictureSorterv2000.exe_2" Target="[#PictureSorterv2000.exe]" Hotkey="0" Icon_="PictureSorterv2000.exe" IconIndex="0" ShowCmd="1" WkDir="APPDIR"/>
+    <ROW Shortcut="PictureSorterv2000_1" Directory_="DesktopFolder" Name="PICTUR~1.0|Picture Sorter v2.3.0.0" Component_="PictureSorterv2000.exe_2" Target="[#PictureSorterv2000.exe]" Hotkey="0" Icon_="PictureSorterv2000.exe" IconIndex="0" ShowCmd="1" WkDir="APPDIR"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.MsiThemeComponent">
     <ATTRIBUTE name="UsedTheme" value="classic"/>
